@@ -1,0 +1,4 @@
+.tenkacloud/
+.wrangler/
+dist/
+node_modules/

@@ -1,0 +1,9 @@
+# Short addresses that people type or guess when the site is shared abroad.
+/en  /index.en.html  302
+/es  /stop-the-leak/es/  302
+
+# An address that an earlier talk was shared with.
+/landing/acp2026/*  /acp2026/  301
+
+# The demos route in the browser. A rule here would also answer for their scripts, so a reload
+# of a path inside a demo goes to 404.html, which leads back into the demo.

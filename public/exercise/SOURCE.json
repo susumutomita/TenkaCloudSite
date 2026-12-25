@@ -1,0 +1,17 @@
+{
+  "commit": "75dd3e7cde97aaf392eae2d0be63143c2213ec07",
+  "folder": "dce7202af5fd",
+  "files": {
+    "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "PYTHON-NOTICES.txt": "82dad663657a24338a4d4a450d75bc9b0743d99e6e9acdb515a45926145acc14",
+    "RUST-STANDARD-LIBRARY-NOTICES.html": "0a65bb747c49c7bb816cbc7188319bd6e4e8d08091c1190b8a3c0971c47968ed",
+    "THIRD-PARTY-NOTICES.txt": "55ae9a5e282c441167b7e8b43880005def2708ddf28382f30e656ab4c405104f",
+    "exercise.js": "01f5401ad3e3c4b4d52862bbf046aa35e5b5ddbc1354b3bb9ea3d0ae96ecb076",
+    "exercise_bg.wasm": "6ff0139686f591bb1e5dda6b122418b26887073c18db3e8092e89a3c221c2df1",
+    "kintone-aruaru/metadata.json": "f5cdb0a366860047e832fd2128d9c882604ccb698e1f33978c9d89c5bd812072",
+    "kintone-aruaru/template.yaml": "aafa9a4d1bd1ffea9a72c843d16c041d86549d2f00257aba16607979911b514d",
+    "play.js": "2b52b91dbe16e526bd69bc7a4eed208e0f087388b7abd85900570b6225fe7531",
+    "snippets/tenkacloud-python-c79d42846c48523e/inline0.js": "ef06fd0a13ecc7d7f376d76bd0dc8c34bcf4452fc38943666bcc75f7234cd74b",
+    "worker.js": "08c8d5d5eb44d51d4b7ab5b15f6c714beb8e80fbc7f409ed0af3704e38c47df8"
+  }
+}

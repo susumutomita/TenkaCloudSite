@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<script>
+  // This address has no language of its own; the visitor's choice or browser decides.
+  (() => {
+    let kept = null;
+    try { kept = localStorage.getItem("tenkacloud.lang"); } catch {}
+    const asked = new URLSearchParams(location.search).get("lang") ?? kept;
+    const spoken = navigator.language.toLowerCase().startsWith("ja") ? "ja" : "en";
+    if ((asked ?? spoken) === "en") location.replace("./index.en.html" + location.hash);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6WQ914PCKT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6WQ914PCKT');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TenkaCloud | クラウドの演習を大会にするオープンソース</title>
+<meta name="description" content="TenkaCloud は、チームで問題を解き、その場で採点するクラウド演習の大会を開くための OSS です。実際の問題を 1 問、登録もインストールもなしで、このページの中で解けます。" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="author" content="合同会社BULL (BULL LLC)" />
+<link rel="canonical" href="https://tenkacloud.com/?lang=ja" />
+<link rel="alternate" hreflang="ja" href="https://tenkacloud.com/?lang=ja" />
+<link rel="alternate" hreflang="en" href="https://tenkacloud.com/index.en.html" />
+<link rel="alternate" hreflang="x-default" href="https://tenkacloud.com/" />
+<meta property="og:title" content="TenkaCloud | クラウドの演習を大会にするオープンソース" />
+<meta property="og:description" content="チームで問題を解き、その場で採点する演習大会を開くための OSS。実際の問題を 1 問、ブラウザだけで解けます。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tenkacloud.com/?lang=ja" />
+<meta property="og:site_name" content="TenkaCloud" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image" content="https://tenkacloud.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#07111f" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tenkacloud.com/#organization",
+      "name": "BULL LLC",
+      "alternateName": "合同会社BULL",
+      "url": "https://tenkacloud.com/",
+      "logo": { "@type": "ImageObject", "url": "https://tenkacloud.com/assets/apple-touch-icon.png" },
+      "sameAs": ["https://github.com/susumutomita/TenkaCloud"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tenkacloud.com/#website",
+      "name": "TenkaCloud",
+      "url": "https://tenkacloud.com/",
+      "inLanguage": ["ja", "en"],
+      "publisher": { "@id": "https://tenkacloud.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://tenkacloud.com/#software",
+      "name": "TenkaCloud",
+      "url": "https://tenkacloud.com/?lang=ja",
+      "description": "チームで問題を解き、その場で採点するクラウド演習の大会を開くための、Apache 2.0 のソフトウェア。",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "macOS, Linux",
+      "isAccessibleForFree": true,
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "publisher": { "@id": "https://tenkacloud.com/#organization" }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono&family=Noto+Sans+JP:wght@400;700&display=swap" />
+<link rel="stylesheet" href="./site.css?v=35bee1411b" />
+<script type="module" src="./play.js?v=d4ed0d47d9"></script>
+</head>
+<body>
+<a class="skip" href="#play">問題へ進む</a>
+
+<div class="bar">
+  <div class="wide">
+    <a class="brand" href="./?lang=ja">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="24" width="68" height="12" rx="6" fill="currentColor"/><path d="M26 90 60 48l34 42" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      TenkaCloud
+    </a>
+    <nav aria-label="このサイト">
+      <a href="#host">大会を開く</a>
+      <a href="#author">問題を作る</a>
+      <a href="./docs/">ドキュメント</a>
+      <a href="./pricing.html">料金</a>
+      <a href="https://github.com/susumutomita/TenkaCloud">GitHub</a>
+    </nav>
+      <a class="language" href="./index.en.html" hreflang="en" lang="en">English</a>
+    <p class="score"><span>あなたの得点</span> <b id="score">0</b> / 100</p>
+  </div>
+</div>
+
+<main>
+<section class="poster">
+  <div class="wide">
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="24" width="68" height="12" rx="6" fill="currentColor"/><path d="M26 90 60 48l34 42" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>クラウドの演習を、<br />大会にする。</h1>
+    <p>TenkaCloud は、チームで問題を解き、その場で採点する演習大会を開くためのオープンソースです。どんな問題が出るのかは、説明より先に 1 問どうぞ。</p>
+    <div class="actions">
+      <a class="button" href="#play" data-open>1 問解いてみる</a>
+      <a class="plain" href="#host">大会の開き方を見る</a>
+    </div>
+    <p class="small">登録もインストールも要りません。めやすは 3 分です。</p>
+  </div>
+</section>
+
+<section class="play" id="play"
+  data-loading="問題を準備しています。初回だけ約 8 MB を読み込みます。"
+  data-failed="問題を開けませんでした。通信を確かめて、もう一度押してください。"
+  data-first="先に問題を開いて、合言葉を手に入れてください。"
+  data-wrong="違います。大会なら 1 回につき 5 点の減点です。"
+  data-right="正解です。100 点。大会では、この得点がすぐに順位へ反映されます。"
+  data-hint="ヒントを見る（大会なら {points} 点の減点）"
+  data-seconds="{took} 秒"
+  data-runs="{runs} 回（直近は {took} 秒）">
+  <div class="wide">
+    <div class="stage">
+      <header>
+        <h2>守ったつもりの受付アプリ</h2>
+        <p>入門 / 約 3 分 / 100 点</p>
+      </header>
+      <div class="view">
+        <img src="./images/problem.ja.webp" width="2236" height="1280" alt="問題の最初の画面。個人情報を守ったつもりの受付アプリで、3 人が困っています。" />
+        <iframe title="問題: 守ったつもりの受付アプリ" hidden></iframe>
+        <div class="open" data-part="cover">
+          <button class="button" type="button" data-part="open">問題を開く</button>
+          <p data-part="state" role="status">このタブの中だけで動きます。</p>
+        </div>
+      </div>
+      <div class="answer">
+        <form>
+          <label>合言葉
+            <input name="flag" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TC{…}" required />
+          </label>
+          <button class="button" type="submit">提出する</button>
+        </form>
+        <output data-part="verdict"></output>
+        <details class="hints" data-part="hints" hidden>
+          <summary>ヒント</summary>
+          <ol></ol>
+        </details>
+      </div>
+    </div>
+    <div class="behind">
+      <div>
+        <p>大会で配るのと同じファイルを、そのまま動かしています。AWS の一部をまねる TenkaCloud Simulator がこのタブの中に環境を作り、ボタンを押すたびに問題の Python の関数が動きます。</p>
+        <p class="fine">kintone を題材にした、非公式の教材です。サイボウズ株式会社とは関係ありません。解いた内容と答えを、このタブの外へは送りません。演習に含まれる<a href="./exercise/dce7202af5fd/THIRD-PARTY-NOTICES.txt">ソフトウェア</a>と <a href="./exercise/dce7202af5fd/PYTHON-NOTICES.txt">Python</a>、<a href="./exercise/dce7202af5fd/RUST-STANDARD-LIBRARY-NOTICES.html">Rust</a> のライセンス。</p>
+      </div>
+      <dl class="facts">
+        <div><dt>環境を作るのにかかった時間</dt><dd data-part="deployed">–</dd></div>
+        <div><dt>関数が動いた回数</dt><dd data-part="runs">–</dd></div>
+        <div><dt>AWS への接続</dt><dd>なし</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="host">
+  <div class="wide">
+    <h2>これを、チームで<wbr />競います。</h2>
+    <ol class="steps">
+      <li><h3>問題とチームを選ぶ</h3><p>カタログから問題を選び、チームの数を決めます。</p></li>
+      <li><h3>参加用のリンクを配る</h3><p>チームごとの環境は TenkaCloud が用意します。参加者はブラウザで開くだけです。</p></li>
+      <li><h3>順位を見守る</h3><p>答えはその場で採点されます。終わったら、環境をまとめて片付けます。</p></li>
+    </ol>
+    <div class="screens">
+      <figure><img src="./images/host.ja.webp" width="1408" height="1160" loading="lazy" alt="主催者の画面。5 チームの大会が競技中で、経過時間と進み具合が見えます。" /><figcaption>主催者の画面</figcaption></figure>
+      <figure><img src="./images/score.ja.webp" width="1408" height="1160" loading="lazy" alt="参加者の画面。5 チームの順位と得点が並んでいます。" /><figcaption>参加者のスコアボード（撮影用の大会です）</figcaption></figure>
+    </div>
+
+    <div class="places">
+      <div>
+        <h3>パソコン 1 台で開く</h3>
+        <p>勉強会や部署の中の大会に。実行ファイル 1 つで動き、データはそのパソコンに残ります。macOS と Linux、Windows は WSL2 で使えます。AWS アカウントは要りません。</p>
+        <a href="./docs/getting-started/#local-start">始め方を読む</a>
+      </div>
+      <div>
+        <h3>共有サービスとして開く</h3>
+        <p>いくつもの組織で使い続けるときに。Cloudflare Workers と、Turso などのデータベースに置きます。それぞれの利用料金がかかります。</p>
+        <a href="./docs/manual/organizer/">開催者マニュアルを読む</a>
+      </div>
+    </div>
+
+    <table class="where">
+      <caption>参加者が操作する環境</caption>
+      <thead><tr><th scope="col">環境</th><th scope="col">動くもの</th><th scope="col">知っておくこと</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Simulator</th><td>AWS の一部をまねるプログラム。上の問題もこれで動いています。</td><td>AWS にはつながらず、料金もかかりません。使える操作は一部だけです。</td></tr>
+        <tr><th scope="row">Docker</th><td>主催者のパソコンで動くコンテナ。</td><td>主催者のパソコンに Docker が要ります。</td></tr>
+        <tr><th scope="row">実 AWS</th><td>チームごとに分けた AWS アカウントの、本物の環境。</td><td>AWS の利用料金がかかります。開催の前にリハーサルをしてください。</td></tr>
+      </tbody>
+    </table>
+    <p class="links"><a href="./docs/reference/runtime-matrix/">問題の種類ごとに、確認できた範囲を見る</a></p>
+  </div>
+</section>
+
+<section class="part" id="author">
+  <div class="wide">
+    <h2>問題は、2 つの<wbr />ファイルです。</h2>
+    <p class="lead">上で解いた問題も、問題文と採点を書いた <code>metadata.json</code> と、環境を書いた <code>template.yaml</code> でできています。自社の構成や、実際にあった障害を題材にできます。</p>
+    <div class="files">
+      <figure><figcaption>metadata.json（抜粋）</figcaption><pre><code>{
+  "id": "kintone-aruaru",
+  "name": "kintoneあるある：守ったつもりの受付アプリ",
+  "difficulty": 1,
+  "estimatedDuration": "約3分",
+  "scoring": {
+    "kind": "flag",
+    "flagOutputKey": "SmileCode",
+    "points": 100,
+    "wrongAnswerPenalty": 5
+  }
+}</code></pre></figure>
+      <figure><figcaption>template.yaml（抜粋）</figcaption><pre><code>Resources:
+  Reception:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+Outputs:
+  PlayUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com/${ApiStage}/"
+  SmileCode:
+    Value: !Sub "TC{smile_${FlagSeed}}"</code></pre></figure>
+    </div>
+    <p class="links"><a href="./docs/manual/problem-author/">問題の作り方を読む</a><a href="https://github.com/susumutomita/TenkaCloudChallenge">公開中の問題を見る</a><a href="https://zenn.dev/bull/books/cloud-competition">書籍「自分で作るクラウド競技」</a></p>
+  </div>
+</section>
+
+<section class="order" id="contact">
+  <div class="wide">
+    <h2>運営ごと、<wbr />頼みたいときは。</h2>
+    <div>
+      <p>TenkaCloud 本体は Apache 2.0 で、無料で使えます。準備から当日の進行までを任せたい会社には、開発元の合同会社BULL が運営を引き受けます。1 回 50 万円からです。</p>
+      <p class="links"><a href="https://forms.gle/djVprYmq3hFgJA7P9">相談する</a><a href="./pricing.html">料金と範囲を見る</a><a href="./sales/">法人向けの資料を見る</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wide">
+    <div class="groups">
+      <div><h2>ほかにも遊べます</h2><ul>
+        <li><a href="./stop-the-leak/">情報漏洩を止める</a></li>
+        <li><a href="./cloud-master/">目指せクラウドマスター</a></li>
+        <li><a href="./mail-detective/">メールの間違いさがし</a></li>
+        <li><a href="./trace-lab/">資金追跡ラボ</a></li>
+        <li><a href="./work-dm/">そのお願い、聞いていい？</a></li>
+      </ul></div>
+      <div><h2>くわしく知る</h2><ul>
+        <li><a href="./docs/">ドキュメント</a></li>
+        <li><a href="./presentations/">発表資料</a></li>
+        <li><a href="https://youtu.be/k3087kMJmgI">1 分の紹介動画</a></li>
+        <li><a href="./gameday/ja/">障害対応訓練の始め方</a></li>
+        <li><a href="./llms-full.txt">AI エージェント向けの説明</a></li>
+      </ul></div>
+      <div><h2>開発に参加する</h2><ul>
+        <li><a href="https://github.com/susumutomita/TenkaCloud">GitHub</a></li>
+        <li><a href="https://github.com/susumutomita/TenkaCloud/discussions">Discussions</a></li>
+        <li><a href="https://x.com/tenkacloud">X</a></li>
+        <li><a href="https://www.instagram.com/tenkacloud/">Instagram</a></li>
+      </ul></div>
+      <div><h2>運営者について</h2><ul>
+        <li><a href="./privacy.html">プライバシーポリシー</a></li>
+        <li><a href="./terms.html">利用規約</a></li>
+        <li><a href="./legal.html">特定商取引法に基づく表記</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p>TenkaCloud は独立したオープンソースのプロジェクトです。Amazon Web Services, Inc. との提携や、同社の承認、後援はありません。AWS と関連する商標は、Amazon.com, Inc. またはその関連会社の商標です。</p>
+      <p>© 2026 合同会社BULL</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
