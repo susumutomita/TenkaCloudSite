@@ -10,7 +10,6 @@ This guide is a map to current sources, not a substitute for checking the code o
 
 | User goal | Read first | First observable result |
 | --- | --- | --- |
-| Solve a problem on the TenkaCloud Simulator, in the browser | [Front page](https://tenkacloud.com/index.en.html#play) or [トップページ](https://tenkacloud.com/?lang=ja#play) | The page says how long the environment took to build, and the right code gives 100 points; everything runs inside the tab, without AWS |
 | Try another exercise, in the browser | [Stop the leak](https://tenkacloud.com/stop-the-leak/en/), [Detén la fuga](https://tenkacloud.com/stop-the-leak/es/) or [情報漏洩を止める1問](https://tenkacloud.com/stop-the-leak/?lang=ja) | The check reports that other members are refused and owners can still read; the server is a program inside the browser tab, not AWS or the Simulator |
 | Plan a cloud resilience game day | [English guide](https://tenkacloud.com/gameday/) or [日本語ガイド](https://tenkacloud.com/gameday/ja/) | A dry run demonstrates the recovery criteria, scoring, and cleanup |
 | Try locally, no AWS | [Organizer manual](https://tenkacloud.com/docs/manual/organizer/index.en.html) | Portal opens, a supported drill starts, and the requested answer produces a result |

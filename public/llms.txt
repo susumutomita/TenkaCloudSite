@@ -19,8 +19,7 @@
 
 ## Choose by the user's goal
 
-- Solve a problem on the TenkaCloud Simulator, in the browser: [front page](https://tenkacloud.com/index.en.html#play) · [トップページ](https://tenkacloud.com/?lang=ja#play). The same two files that a competition uses run inside the tab: a CloudFormation template and its Python function. No account, no install, no connection to AWS. The kintone-themed material is unofficial.
-- Try another exercise in the browser: [Stop the leak](https://tenkacloud.com/stop-the-leak/en/) · [Detén la fuga](https://tenkacloud.com/stop-the-leak/es/) · [情報漏洩を止める1問](https://tenkacloud.com/stop-the-leak/?lang=ja). No account or install. The server is a program inside the browser tab, not AWS and not the TenkaCloud Simulator; all data is fictional.
+- Try an exercise in the browser: [Stop the leak](https://tenkacloud.com/stop-the-leak/en/) · [Detén la fuga](https://tenkacloud.com/stop-the-leak/es/) · [情報漏洩を止める1問](https://tenkacloud.com/stop-the-leak/?lang=ja). No account or install. The server is a program inside the browser tab, not AWS and not the TenkaCloud Simulator; all data is fictional.
 - Plan a cloud resilience drill: [English game day guide](https://tenkacloud.com/gameday/) · [クラウド障害対応訓練（ゲームデイ）の始め方](https://tenkacloud.com/gameday/ja/). Defines recovery checks, isolated team environments, scoring, and cleanup.
 - [Local practice](https://tenkacloud.com/docs/manual/organizer/index.en.html): `make local` / `make down`, Docker requirements, and state-preserving stop/resume.
 - [Host in the cloud](https://tenkacloud.com/docs/operate/deploy-paths/index.en.html#shared-service): deployment, AWS exercises, sign-in, backups and removal.
