@@ -1,8 +1,9 @@
-# このリポジトリの規則
+# Rules of this repository
 
-- アプリの仕様はここで決めません。TenkaCloud の `main` で確かめた動作だけを書きます。確かめていないことは、確かめていないと書きます。
-- 日本語と英語のページは同じ構成にします。片方だけを直しません。
-- 料金を変えるときは、料金ページと特定商取引法の表示を同じ PR で直します。
-- 発表資料に、話す人だけが読むメモを入れません。
-- `public/stop-the-leak/access-policy.mjs` は TenkaCloudChallenge のファイルそのものです。整形もしません。
-- commit の前に `bun run check` を通します。テストを通すためだけに弱めません。
+- This repository does not decide how the application behaves. Describe only behaviour that was confirmed on TenkaCloud's `main`. Say so where something was not confirmed.
+- Keep the Japanese and English pages the same in structure. Never change only one of them.
+- When a price changes, change the pricing page and the legal page in the same pull request.
+- Put no notes that only the speaker should read into a talk.
+- `public/stop-the-leak/access-policy.mjs` is TenkaCloudChallenge's own file, unchanged. Do not even format it.
+- Write documents in English. A `README.ja.md` is the Japanese version of the `README.md` beside it; change both together.
+- Run `bun run check` before you commit. Do not weaken a test only to make it pass.

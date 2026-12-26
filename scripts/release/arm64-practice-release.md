@@ -1,21 +1,21 @@
-# Keep It Cold 上級編の ARM64 版を配布する
+# Releasing the ARM64 edition of the advanced exercise
 
-32 ビット版は既存の手順のままです。64 ビット版の配布候補を作る処理、GitHub Releases で配る処理、Pages で使い始める処理を分けます。この変更では公開先を切り替えません。
+The 32-bit edition keeps its existing steps. For the 64-bit edition, three things are separate: making a release candidate, distributing it through GitHub Releases, and starting to use it in Pages. This change does not switch what is published.
 
-1. [配布候補の組み立て手順](./arm64-practice-candidate.md)に従う。実ブラウザーの動作確認と対応ソースの確認は、アップロードの前に行う。
-2. `main` への push で正常終了したこのリポジトリの `ci.yml` から、`keep-it-cold-arm64-candidate` という Actions artifact を取得する。ZIP に入れるファイルは `keep-it-cold-arm64.tar.gz` だけである。この名前でアップロードするジョブは、この公開処理には含まれていない。
-3. `arm64-practice-release-request.example.json` を `arm64-practice-release-request.json` にコピーする。run ID、コミット、artifact ID、ZIP のサイズと SHA-256 を記録し、候補の組み立てで得た `expected` を使って別の PR にする。ZIP の値は GitHub の artifact メタデータとも一致させる。検証用のファイルや 32 ビット版の値で埋めない。
-4. PR で実物の ZIP、配布アーカイブ、ファイル一覧、対応ソースのレビューを読み取り専用で照合する。アーカイブのコードは実行しない。必須 CI がすべて成功した `main` への push だけが、確定したリクエストで公開できる。公開タグとアセット名には tar.gz 全体の SHA-256 を使い、添付の上書きや最新リリースの変更はしない。
-5. 公開結果が immutable であることを確認し、認証情報なしで公開 URL から取得してハッシュを照合する。その後、別の PR で Pages を切り替える。切り替えの PR に新しい配布リクエストを混ぜない。
+1. Follow the [steps for assembling a candidate](./arm64-practice-candidate.md). Check it in a real browser and check the corresponding source before uploading.
+2. Take the Actions artifact `keep-it-cold-arm64-candidate` from this repository's `ci.yml`, from a run for a push to `main` that ended successfully. The ZIP holds only `keep-it-cold-arm64.tar.gz`. The job that uploads it under this name is not part of this release process.
+3. Copy `arm64-practice-release-request.example.json` to `arm64-practice-release-request.json`. Record the run ID, commit, artifact ID, and the size and SHA-256 of the ZIP, and use the `expected` value from the assembly. Make this a separate pull request. The ZIP values must also match GitHub's artifact metadata. Do not fill them with test files or values of the 32-bit edition.
+4. The pull request compares the real ZIP, the release archive, the file list and the review of the corresponding source, read-only. It runs no code from the archive. Only a push to `main` whose required CI has all passed can publish, with the settled request. The public tag and asset name use the SHA-256 of the whole tar.gz. Attachments are never overwritten, and the latest release is not changed.
+5. Confirm that the published result is immutable, download it from the public URL without credentials, and compare the hash. Then switch Pages in another pull request. Do not mix a new release request into the pull request that switches.
 
-公開ステップが変更するには、GitHub のリポジトリ設定でリリースに変更不可の設定が有効だと確認できることが必要です。
-[GitHub の設定確認 API](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository) には Administration の読み取り権限が必要で、ワークフローの `permissions` には指定できません。
-通常のジョブトークンでこの読み取りが拒否される場合、PR での配布物の検証が成功しても公開は始まりません。設定変更や権限追加はここでは行いません。
-古いリリースが変更不可だったことは、現在の設定の証明にはなりません。
+Before the release step changes anything, it must be able to confirm that immutable releases are turned on in the repository's GitHub settings.
+[GitHub's API for checking this](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository) needs read access to Administration, which a workflow's `permissions` cannot grant.
+If the normal job token is refused this read, the release does not start even when the pull request verified the file. No setting is changed and no permission is added here.
+That an older release was immutable does not prove what the setting is now.
 
-配布候補の検査には最大で約 3.1 GiB の空き容量が必要です。
-ZIP を保存して展開し、ZIP を削除してから、アーカイブと展開後のファイルを検査します。
-公開 URL の確認ではハッシュを取りながら読み出し、もう 1 つのアーカイブは保存しません。
-Pages では ARM64 配布ファイルを配置する作業領域が別途必要です。
+Checking a candidate needs up to about 3.1 GiB of free space.
+The job saves and unpacks the ZIP, deletes it, and then checks the archive and the unpacked files.
+When it checks the public URL, it hashes while reading and does not save a second archive.
+Pages needs its own working space for placing the ARM64 release files.
 
-リクエストファイルがない限り、公開ジョブは実行されず、既存の公開物と Pages 設定には影響しません。
+Without a request file, the release job does not run, and existing releases and Pages settings are not affected.

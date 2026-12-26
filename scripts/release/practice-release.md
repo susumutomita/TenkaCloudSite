@@ -1,38 +1,38 @@
-# Keep It Cold上級編の配布
+# Releasing the advanced exercise of Keep It Cold
 
-新しい配布ファイルを GitHub Releases に載せてから、Cloudflare Pages の参照先を切り替えます。
-ファイルが存在しないまま Pages をビルドしないよう、配布と切り替えは別々の PR にします。
+First put the new release file on GitHub Releases, then switch the file that Cloudflare Pages refers to.
+Release and switch are separate pull requests, so that Pages never builds while the file does not exist.
 
-## 1. GitHub Actionsでアーカイブを作成する
+## 1. Build the archive in GitHub Actions
 
-`practice-release-request.example.json`は未入力のひな形です。`practice-release-request.json`にコピーし、値を埋めて PR を作ります。
-`base`には`scripts/landing/stamp-pages-assets.sh`が選ぶ公開済みアーカイブのリポジトリ、タグ末尾、サイズ、SHA-256 を指定します。
-`simulator`には配布したいコミット、対応ソースの SHA-256、展開後の Linux 386 実行ファイルのサイズと SHA-256 を指定します。
-ビルド中にだけ作業用のソースへ新しい値を適用します。この PR では、現在の Pages が読む値や URL は変更しません。
-同じ Simulator を使うときは、元の配布ファイルから一致するバイナリと対応ソースを引き継ぎます。更新するときは、固定コミットから Go 1.26.3 で再ビルドして照合します。異なるバイナリは受け付けません。
+`practice-release-request.example.json` is an empty template. Copy it to `practice-release-request.json`, fill in the values and open a pull request.
+In `base`, give the repository, tag suffix, size and SHA-256 of the published archive that `scripts/landing/stamp-pages-assets.sh` selects.
+In `simulator`, give the commit to release, the SHA-256 of its corresponding source, and the size and SHA-256 of the unpacked Linux 386 executable.
+The new values are applied to a working copy of the source, only during the build. This pull request does not change the values or URLs that Pages reads now.
+If the Simulator stays the same, the matching binary and its corresponding source are taken over from the base release. If it changes, it is rebuilt from the pinned commit with Go 1.26.3 and compared. A different binary is not accepted.
 
-`expected`を`null`にして PR を出すと、書き込み権限を持たない CI がアーカイブを組み立てます。
-公式に配布した VM と対応ソースのみを再利用し、演習のコードとゲストツールは PR のソースから作ります。
-未確定のままマージできないよう、この時点では CI が失敗します。
-CI のサマリーに出る`bytes`と`sha256`を`expected`に記入して、その PR をもう一度検査します。
-CI マージ前にゲーム側と同じブラウザ検証を別途行うときは、使用するファイルがこの結果と一致するか確認してください。
+When the pull request has `expected` set to `null`, a CI job without write access assembles the archive.
+It reuses only the officially released VM and its corresponding source; the exercise code and the guest tools are built from the source in the pull request.
+CI fails at this point, so that an unsettled request cannot be merged.
+Copy `bytes` and `sha256` from the CI summary into `expected`, and let CI check the pull request again.
+If you also run the same browser check as the game before merging, make sure that the file you use matches this result.
 
-対象のリクエストがマージされると、通常の CI がすべて成功したあとに、公開ジョブが同じアーカイブを再現して照合します。
-公開ジョブは同じリポジトリの`main`への push だけで動作し、そのジョブの`GITHUB_TOKEN`を使います。個人トークンは不要です。
-新しい push で待機中の CI が置き換わっても、後続の CI が同じリクエストを検出し、リクエストを確定したコミットを使って公開を再開します。
-通常の push では読み取り専用ジョブが公開メタデータと HEAD 応答だけを確認します。すでに公開済みなら、書き込み権限のあるジョブは起動せず、アーカイブ本体も取得しません。
-公開されていないと確認できたときだけ公開ジョブに進みます。認証エラー、レート制限、一時障害は未公開扱いにしません。
-前のリクエストが公開されるまで、次のリクエストに置き換えられません。
-GitHub での最新リリースは変更しません。同じタグ・同じバイト列での再実行は何も書き換えません。異なる内容や余分な添付がある場合は停止します。
-公開ジョブの最後に、ログイン情報なしで配布 URL から取り直してサイズと SHA-256 を検査します。
+After the request is merged and all of the normal CI has passed, the release job reproduces the same archive and compares it.
+The release job runs only for a push to `main` in the same repository and uses that job's `GITHUB_TOKEN`. No personal token is needed.
+If a new push replaces a waiting CI run, the next run finds the same request and continues the release with the commit that settled the request.
+On a normal push, a read-only job checks only the public metadata and a HEAD response. If the file is already published, no job with write access starts and the archive is not downloaded.
+The release job starts only when it is certain that the file is not published. Authentication errors, rate limits and temporary failures do not count as "not published".
+A request cannot be replaced by the next one until it has been published.
+The latest release on GitHub is not changed. Running again with the same tag and the same bytes writes nothing. Different content or an extra attachment stops the job.
+At the end, the release job downloads the file again from its public URL without signing in, and checks its size and SHA-256.
 
-## 2. Pagesが読む配布ファイルを切り替える
+## 2. Switch the release file that Pages reads
 
-公開ジョブが成功したら別の PR を作ります。`scripts/landing/stamp-pages-assets.sh`の URL・サイズ・SHA-256 と、そこから取り出す Simulator 対応ソースのファイル名を新しい配布物に揃えます。
-同じ PR で`shared-practice.mjs`、`bundle-console.sh`、`build/package-recovery-runtime.py`、`build/release-source-inventory.md`もリクエストの Simulator に揃えます。
-PR の CI は Pages の取り込みスクリプトを直接実行してから通過します。リリースのリクエストと、Pages の振り分けを同じ PR に入れると CI が止めます。
-Preview で冷蔵庫上級編が起動し、ログを読んでから復旧できるところまで確認します。マージ後は公開サイトでも確認します。
+When the release job has succeeded, open another pull request. Set the URL, size and SHA-256 in `scripts/landing/stamp-pages-assets.sh`, and the file name of the Simulator's corresponding source taken from the archive, to the new release.
+In the same pull request, set `shared-practice.mjs`, `bundle-console.sh`, `build/package-recovery-runtime.py` and `build/release-source-inventory.md` to the Simulator of the request.
+CI on the pull request passes only after it has run the Pages import script itself. If a release request and the switch of Pages are in the same pull request, CI stops it.
+In the preview, confirm that the advanced exercise starts, and that you can read the logs and then recover. Confirm it on the public site too after merging.
 
-2026 年 12 月までのアーカイブは TenkaCloud のリリースにあり、移動していません。新しいアーカイブはこのリポジトリのリリースになります。
+Archives up to December 2026 are on TenkaCloud's releases and were not moved. New archives become releases of this repository.
 
-最初のワークフロー導入だけでは新しいリリースは作られません。例示用のファイルを既存のリリースへ添付したり、既存の Pages 設定を消したりする必要はありません。
+Adding the workflow alone creates no release. You do not need to attach the example file to an existing release, or to delete existing Pages settings.

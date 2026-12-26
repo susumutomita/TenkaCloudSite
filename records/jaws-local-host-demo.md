@@ -1,14 +1,14 @@
-# ローカル開催の操作動画
+# Video of hosting on one PC
 
-この旧動画は現在のスライドでは使用していない。MP4 は Git 管理から削除済み。現行の [YouTube 動画](https://www.youtube.com/watch?v=o39ZWxEbrzA)と編集の記録は `recorded-demo.md` を参照。
+The current slides no longer use this older video, and the MP4 was removed from Git. The current [YouTube video](https://www.youtube.com/watch?v=o39ZWxEbrzA) and its editing are described in [its own record](jaws-recorded-demo.md).
 
-- 録画日: 2026-09-15
-- 実装: [PR #3234](https://github.com/susumutomita/TenkaCloud/pull/3234)、commit `f1b2faafb136facd7e4b311b2e8f5b3748d99241`。録画時点で開発中。
-- 問題: TenkaCloudChallenge `6f8a53f850a9cd5f8c0e34e69a3b5ca311d09cf8` の `sqli-demo`。
-- 実行: Bun、SQLite、Docker。既存の `vite.host.config.ts` で両 UI をビルドし、`bun start --data /private/tmp/jaws-host-state --admin-port 5274 --participant-port 5275` で起動。
-- 確認: 管理画面でイベント・2 チームを作成し、実 Docker 環境 2 件を準備。競技開始、チームキーによる参加者ログイン、問題一覧、実コンテナの問題画面を確認。
-- 境界: AWS への配置、AWS フェデレーション、クラウド Turso、暗号バトルの開催を検証した動画ではない。SQL 問題の正解提出・得点更新はこの動画の対象外。
-- 編集: 実操作録画から待ち時間、主催者・参加者キーの入力と配布画面を除外。問題画面のみ同じ実環境で追撮。画面の状態や成功表示は作成・差し替えしていない。
-- 形式: H.264 MP4、1440 × 900、約 41 秒、音声なし、日本語 WebVTT 字幕。MP4 を LP と同じ配信経路へ直接配置。
-- 再現時の注意: Bun 1.3.11 では既存 build ラッパーがヘルプのみを出力したため、各アプリの既存 Vite 設定で直接ビルドした。問題リンクは 60 秒で失効し、参加者画面で更新してから開く。
-- 公開前確認: 41 枚の毎秒フレームを OCR で検査し、発行済みキー・ticket URL が含まれないことを確認。編集点を含む画面の目視確認も実施。録画に使った問題コンテナ 2 件は撤収済み。
+- Recorded: 2026-09-15
+- Code: [TenkaCloud pull request 3234](https://github.com/susumutomita/TenkaCloud/pull/3234), commit `f1b2faafb136facd7e4b311b2e8f5b3748d99241`, in development at that time.
+- Problem: `sqli-demo` of TenkaCloudChallenge `6f8a53f850a9cd5f8c0e34e69a3b5ca311d09cf8`.
+- Run with: Bun, SQLite and Docker. Both UIs were built with the existing `vite.host.config.ts` and started with `bun start --data /private/tmp/jaws-host-state --admin-port 5274 --participant-port 5275`.
+- Confirmed: an event with 2 teams created on the organizer screen, 2 real Docker environments prepared, the event started, a participant signed in with the team key, the problem list, and the problem's page in a real container.
+- Limits: the video does not check deployment to AWS, AWS federation, Turso in the cloud or hosting the Cryptography Battle. Submitting the answer to the SQL problem and the change of the score are not part of it.
+- Editing: waiting time and the screens where organizer and participant keys are typed or handed out were cut from the real recording. Only the problem's page was recorded afterwards, in the same environment. No screen state or success message was made up or replaced.
+- Format: H.264 MP4, 1440 × 900, about 41 seconds, silent, Japanese WebVTT subtitles. The MP4 was served directly with the landing page.
+- To reproduce it: with Bun 1.3.11 the existing build wrapper only printed its help, so each application was built directly with its own Vite configuration. A link to a problem expires after 60 seconds; refresh it on the participant's screen before opening it.
+- Check before publication: 41 frames, one per second, were read by OCR, and none contains an issued key or a ticket URL. The screens, edit points included, were also looked at. The 2 problem containers used for the recording have been removed.

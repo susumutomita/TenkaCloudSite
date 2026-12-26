@@ -1,17 +1,17 @@
-# 現行 Local UI の連続操作実演
+# Continuous demo of the current local UI
 
-[動画を開く](./tenkacloud-local-ui-continuous.mp4)
+[Open the video](./tenkacloud-local-ui-continuous.mp4)
 
-約 45 秒、1280 × 840、H.264。静止画 4 枚のレビュー版とは別の、専用 headless browser で収録した連続操作映像です。主催者の問題選択・大会作成・開始、参加者の URL とチームキーによるサインイン・解答提出・得点確認、主催者の終了・撤収・Removed 確認を順に示します。待ち時間を編集し、日本語の手順見出しを焼き込んでいます。音声はありません。
+About 45 seconds, 1280 × 840, H.264. It is a continuous recording from a dedicated headless browser, and separate from the review version made of four stills. In order, it shows the organizer choosing a problem and creating and starting an event; a participant signing in with the URL and team key, submitting an answer and checking the score; and the organizer ending the event, tearing it down and confirming Removed. Waiting time is cut, and Japanese step headings are burned in. There is no sound.
 
-新しい一時 SQLite、合成チーム、test-only exercise adapter を使います。認証キーと解答は収録時に塗りつぶします。実ユーザーデータ、既存の開催環境、Mac の現画面は使いません。全編の注記にあるとおり、実 AWS・Docker への配置の成功証拠ではありません。既存 Cloud 動画と YouTube リンクは置換せず保持します。
+It uses a new temporary SQLite database, made-up teams and a test-only exercise adapter. Keys and answers were painted over while recording. It uses no real user data, no existing event environment and nothing from the Mac's own screen. As the note shown throughout says, it is no proof that deployment to real AWS or Docker works. The existing cloud video and its YouTube link are kept, not replaced.
 
-## 検証
+## Checks
 
-- 隔離 browser rehearsal：大会作成、2 チームの独立した解答提出・各 100 点、終了・撤収を検証して成功。
-- 映像：全 1129 フレームを含む連番シートを確認。説明・学習目標、認証キーと解答のマスク、解答提出、team-1 の 100 点、Removed を拡大画面でも確認。録画中のエラー通知と未処理例外は 0 件。
-- ffmpeg による全デコード、編集スクリプトの lint と scripts/host 型検査に成功。
+- Rehearsal in an isolated browser: creating the event, separate submissions by 2 teams with 100 points each, ending and tearing down all passed.
+- Picture: a contact sheet of all 1129 frames was checked. The description and learning goals, the masks over keys and answers, the submission, team-1's 100 points and Removed were also checked enlarged. There were no error notices and no uncaught exceptions during the recording.
+- Full decoding with ffmpeg, lint of the editing script and the type check of scripts/host passed.
 
-Cloud UI の実演と実 AWS の操作録画は、この動画の対象に含みません。
+This video does not cover the cloud UI or a recording on real AWS.
 
-旧版には 5.68〜6.04 秒に問題説明欠落の赤いエラーがありました。合成 fixture の主催者向け内容不足が原因でした。説明待ちを外していた収録側の誤りを修正し、原因を直して全操作を再録画しました。
+An older version showed a red error about a missing problem description between seconds 5.68 and 6.04. The made-up fixture lacked content for the organizer. The recording side had wrongly stopped waiting for the description; that was corrected, the cause was fixed, and all steps were recorded again.

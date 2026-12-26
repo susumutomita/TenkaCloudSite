@@ -1,65 +1,65 @@
-# JAWS-UG 横浜向け実操作動画
+# Recorded demo for JAWS-UG Yokohama
 
-2026 年 9 月 15 日に撮影者から提供された `battle.mp4`（459.526 秒）を、開催操作 20 秒と暗号バトル 40 秒に編集した。
+`battle.mp4` (459.526 seconds), supplied by the person who recorded it on 15 September 2026, was edited into 20 seconds of hosting and 40 seconds of the Cryptography Battle.
 
-- 元録画の SHA-256: `7eb3c4ebef4e945e5b4889ee340aefad169fdc46673ef2436e590f65dfad1bcb`
-- 環境: 撮影者がデプロイした AWS 上の TenkaCloud。管理画面と参加者画面の実操作。デプロイ済みアプリの commit は特定していない。
-- 映像にある操作: 登録済みの問題、競技開始時刻の設定、お知らせの入力と受信、暗号バトルの回答、正解による 30 点の加点、別のお題の時間切れによる 15 点の減点、管理画面と参加者画面への得点反映。
-- 抜粋に含まない操作: イベント作成、AWS リソースの配置処理、キー配布、AWS フェデレーション、公開（LEAK）と HUNT の成功。HUNT は遊び方の説明画面で紹介する。
-- 実際の画面状態と成功・失敗表示は作成・差し替えしていない。以前のローカル実演動画も混ぜていない。
-- 編集: 下表の実映像のカット、時刻入力だけ 2 倍速、操作領域の切り抜き、要点の字幕、合成音声。元録画の無音トラックを除去。
-- 公開確認: 最終映像を毎秒 1 枚、合計 60 枚の静止画にして OCR で検査し、編集点を含めて目視確認。参加キーと AWS アカウント ID が表示される作成直後の区間を除外。認証情報・メールアドレス・参加キーを含む画面、ブラウザの URL 欄は掲載しない。
-- 形式: H.264 / AAC、1440 × 900、30fps、48kHz モノラル、faststart MP4。YouTube で公開し、LP のスライドに埋め込む。
+- SHA-256 of the original recording: `7eb3c4ebef4e945e5b4889ee340aefad169fdc46673ef2436e590f65dfad1bcb`
+- Environment: TenkaCloud on AWS, deployed by the person who recorded it. Real use of the organizer and participant screens. The commit of the deployed application was not identified.
+- Shown in the video: registered problems, setting the start time, writing and receiving an announcement, answering in the Cryptography Battle, +30 points for a correct answer, −15 points when another task runs out of time, and both changes on the organizer and participant screens.
+- Not in the excerpt: creating an event, deploying AWS resources, handing out keys, AWS federation, and a successful LEAK or HUNT. HUNT appears only on the screen that explains the rules.
+- No screen state, success or failure message was made up or replaced. No footage of the earlier local demo was mixed in.
+- Editing: the cuts in the table below, double speed only while the time is typed, crops of the working area, captions of the main points, and a synthetic voice. The silent audio track of the original was removed.
+- Check before publication: one still per second of the final video, 60 in total, was read by OCR and looked at, edit points included. The part right after creation, which shows the participation key and the AWS account ID, was left out. No screen with credentials, email addresses or participation keys is shown, and no browser address bar.
+- Format: H.264 / AAC, 1440 × 900, 30 fps, 48 kHz mono, faststart MP4. Published on YouTube and embedded in the slides.
 
-## 編集範囲
+## Edits
 
-元録画の先頭を 0 秒とする。抜粋間の待ち時間・画面移動を省略している。
+Second 0 is the start of the original recording. Waiting time and moves between screens are left out between the excerpts.
 
-| 動画 | 元の開始（秒） | 元の長さ（秒） | 速度 | 掲載時間（秒） | 画面の要点 |
+| Video | Original start (s) | Original length (s) | Speed | Time in the video (s) | What the screen shows |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 開催 | 10 | 4 | 1倍 | 4 | 準備したイベントを開始する |
-| 開催 | 16 | 10 | 2倍 | 5 | 開催時刻を設定する（2倍速） |
-| 開催 | 128 | 5 | 1倍 | 5 | 参加者へ開始の案内を送る |
-| 開催 | 145 | 3 | 1倍 | 3 | 参加者の画面に案内が届く |
-| 開催 | 204 | 3 | 1倍 | 3 | 参加者の画面で問題を開く |
-| 暗号バトル | 360 | 6 | 1倍 | 6 | 暗号化して +30点 / 公開して +10点 |
-| 暗号バトル | 369 | 7 | 1倍 | 7 | ずらし暗号を計算して回答 |
-| 暗号バトル | 376 | 5 | 1倍 | 5 | 正解で +30点 |
-| 暗号バトル | 389 | 4 | 1倍 | 4 | 別のお題は時間切れで −15点 |
-| 暗号バトル | 393 | 3 | 1倍 | 3 | 公開情報から相手の秘密を狙う HUNT |
-| 暗号バトル | 407 | 7 | 1倍 | 7 | 主催者の画面にも得点の増減を反映 |
-| 暗号バトル | 433 | 8 | 1倍 | 8 | 参加者の順位と結果にも反映 |
+| Hosting | 10 | 4 | 1× | 4 | Start the prepared event |
+| Hosting | 16 | 10 | 2× | 5 | Set the start time (double speed) |
+| Hosting | 128 | 5 | 1× | 5 | Send the start announcement to the participants |
+| Hosting | 145 | 3 | 1× | 3 | The announcement arrives on the participant's screen |
+| Hosting | 204 | 3 | 1× | 3 | Open a problem on the participant's screen |
+| Cryptography Battle | 360 | 6 | 1× | 6 | Encrypt for +30 points / publish for +10 points |
+| Cryptography Battle | 369 | 7 | 1× | 7 | Work out the shift cipher and answer |
+| Cryptography Battle | 376 | 5 | 1× | 5 | Correct: +30 points |
+| Cryptography Battle | 389 | 4 | 1× | 4 | Another task runs out of time: −15 points |
+| Cryptography Battle | 393 | 3 | 1× | 3 | HUNT: go for an opponent's secret from published information |
+| Cryptography Battle | 407 | 7 | 1× | 7 | The changes reach the organizer's screen too |
+| Cryptography Battle | 433 | 8 | 1× | 8 | They also reach the participants' ranking and results |
 
-## 音声と字幕
+## Voice and captions
 
-**音声：VOICEVOX:ずんだもん（ノーマル）**。キャラクター画像は使用していない。各動画内とスライドにクレジットを表示する。
+**Voice: VOICEVOX:ずんだもん (Zundamon, normal style)**. The character's picture is not used. The credit is shown in each video and on the slides.
 
-- [VOICEVOX 利用規約](https://voicevox.hiroshiba.jp/term/)
-- [東北ずん子・ずんだもんプロジェクトの音声利用規約](https://zunko.jp/con_ongen_kiyaku.html)
-- [VOICEVOX CORE 公式配布](https://github.com/VOICEVOX/voicevox_core/releases)
+- [VOICEVOX terms of use](https://voicevox.hiroshiba.jp/term/) (Japanese)
+- [Voice terms of the Tohoku Zunko and Zundamon project](https://zunko.jp/con_ongen_kiyaku.html) (Japanese)
+- [Official releases of VOICEVOX CORE](https://github.com/VOICEVOX/voicevox_core/releases)
 
-音声を再利用するときも `VOICEVOX:ずんだもん` のクレジットと音声の利用規約に従う。リポジトリのソースコードのライセンスだけで、音声の利用条件が置き換わるものではない。
+Anyone who reuses the voice must also give the credit `VOICEVOX:ずんだもん` and follow the terms of the voice. The license of this repository's source code does not replace them.
 
-生成環境は VOICEVOX CORE 0.17.0、VOICEVOX ONNX Runtime 1.17.3、VVM 配布版 0.16.4 の `0.vvm`（話者メタ情報 0.16.0）、スタイル ID 3、Open JTalk 辞書 1.11。CPU でローカル合成し、話速 1.08、発話ごとの間を調整した。エンジンやモデルはリポジトリに同梱していない。
+The voice was made with VOICEVOX CORE 0.17.0, VOICEVOX ONNX Runtime 1.17.3, `0.vvm` of VVM release 0.16.4 (speaker metadata 0.16.0), style ID 3 and the Open JTalk dictionary 1.11. It was synthesized locally on a CPU at speed 1.08, with the pause after each sentence adjusted. The engine and the model are not in this repository.
 
-読み上げ全文と時刻は `recorded-demo.ja.vtt` に収録し、YouTube に日本語字幕として掲載。画面内には要点の字幕も焼き込んでいる。スライドのプレイヤーで音量・ミュート・字幕を選べる。
+The full text and its times are in `recorded-demo.ja.vtt`, published on YouTube as Japanese subtitles. Captions of the main points are also burned into the picture. The player on the slides offers volume, mute and subtitles.
 
-## YouTube での配信
+## On YouTube
 
-- [公開動画：TenkaCloud でイベントを開催して暗号バトルを遊ぶ](https://www.youtube.com/watch?v=o39ZWxEbrzA)
-- チャンネル: TenkaCloud Official（`UCluVYVeQeapu3AQxKDKoAIg`）。撮影者の指定で公開設定は「公開」。
-- アップロードファイル: `TenkaCloud-demo-60s-20260915.mp4`。60.021 秒（末尾の音声パディングを含む）、1440 × 900。YouTube の表示では切り上げで 1:01。
+- [Public video: hosting an event with TenkaCloud and playing the Cryptography Battle](https://www.youtube.com/watch?v=o39ZWxEbrzA)
+- Channel: TenkaCloud Official (`UCluVYVeQeapu3AQxKDKoAIg`). Public, as the person who recorded it asked.
+- Uploaded file: `TenkaCloud-demo-60s-20260915.mp4`. 60.021 seconds, including audio padding at the end, 1440 × 900. YouTube rounds it up to 1:01.
 - SHA-256: `f13a237fad665115f63c482a1c31017bfc5445e0f6cf212fde26a3527db2aaf2`
-- 音声の使用を説明欄と動画内に記載し、YouTube の AI 使用欄でも開示している。
-- スライド 11 は先頭から 20 秒まで、スライド 12 は 20 秒から 60 秒までを指定。YouTube の開始位置はキーフレームにより多少前後する。
-- 再生ボタンを押してから埋め込みを読み込む。スライドを離れると iframe を除去して再生を止める。
-- MP4 を Git 管理から削除し、今後は動画をリポジトリに追加しない。以前のコミットには残る。Git 履歴は書き換えない。
+- The use of the voice is stated in the description and in the video, and declared in YouTube's field on AI use.
+- Slide 11 plays from the start to second 20, slide 12 from second 20 to second 60. YouTube starts at a key frame, so the start can be slightly off.
+- The embed loads only after the play button is pressed. Leaving the slide removes the iframe and stops playback.
+- The MP4 was removed from Git, and videos are no longer added to the repository. Earlier commits still hold it. The Git history is not rewritten.
 
-## 旧配信ファイル
+## Files served before
 
-以下は編集時の記録。MP4 の直接配信は YouTube に置き換えた。
+This is the record from the time of editing. YouTube has replaced the direct delivery of the MP4 files.
 
-| ファイル | 秒数 | サイズ（bytes） | SHA-256 |
+| File | Seconds | Size (bytes) | SHA-256 |
 | --- | ---: | ---: | --- |
 | `event-host-demo.mp4` | 20 | 803628 | `c3c67497788ee41abe146744c31f76b69ee06baec7d0e577e558684a43c03f96` |
 | `crypto-battle-live-demo.mp4` | 40 | 2037493 | `bed1efff710dc886ac96c2e4307108ff2c2831ab8829000838a500cf587b4e19` |

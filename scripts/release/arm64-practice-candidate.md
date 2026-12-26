@@ -1,39 +1,39 @@
-# 上級編の ARM64 配布候補を組み立てる
+# Assembling an ARM64 release candidate of the advanced exercise
 
-この処理は配布候補を作るだけです。公開、Pages の切り替え、ブラウザーでの動作確認は含みません。
-[main CI の候補作成ジョブ](./arm64-practice-producer.md)は、別経路で承認した素材と、同じアーカイブでの検証結果が揃った場合だけ使います。
-外部入力の収集だけでは必要なソースはそろいません。依存ライブラリの出所や配布条件が不明な間は、レビューを完了扱いにしないでください。
+This process only makes a release candidate. Publishing, switching Pages and checking it in a browser are not included.
+Use the [candidate job in main CI](./arm64-practice-producer.md) only when the materials approved through another channel and the verification of the same archive are both complete.
+Collecting the external inputs alone does not provide all the source that is needed. While the origin or the redistribution terms of a dependency are unknown, do not treat the review as finished.
 
-## 入力
+## Inputs
 
-ビルドと対応ソースの確認が終わった候補を読み取り専用で用意します。
+Prepare, read-only, a candidate whose build and corresponding source have been checked.
 
-- `runtime/` と `disk/` は `stage-arm64-pages-release.mjs` の配布形式に合わせる。実際に検証したペイロードとディスクを分割した状態である。Debian CLI 用のスキーマ 2 の 7 ファイルと対応する通知が必要である。スキーマ 1 または旧インストーラー付きの候補は拒否する。
-- `sources/external-inputs.tar` は外部入力の収集処理で検証した USTAR アーカイブである。先頭に `pins/profile.json`、次に固定済みの Debian CLI パッケージ一覧を置く。Simulator のコミットとツリーはレビューの記録と一致させる。AWS 配布のインストーラーを対象にした旧アーカイブは使用しない。
-- `sources/TenkaCloud.tar.gz` と `sources/TenkaCloudSimulator.tar.gz` には、実際にビルドした各リビジョンのソースを入れる。
-- `sources/guest-dpkg.tsv` には最終ゲストのインストール済みパッケージを記録する。
-- `sources/build-recipes.tar.gz` にはビルド時の変更、ツールチェイン、設定、再現用スクリプト、ライセンスの記録を含める。`sources/README.md` には再構築手順を記載する。
-- コンソールの通知の組み立ては[別の手順](./arm64-console-notices.md)に従う。外部ソースの収集には未修正の通知を使い、配布候補にだけ修正版を反映する。原文と生成手順は既存の `build-recipes.tar.gz` に含める。アーカイブの形式を機械的に検査するが、必要なファイルがすべて揃っているかは別途レビューする。
-- 残りの対応ソースがある場合は、`sources/remaining-sources.tar.gz` に格納する。不明な依存先や欠落しているソースの代わりにはできない。
+- `runtime/` and `disk/` follow the release layout of `stage-arm64-pages-release.mjs`: the payload that was really verified, and its disk split into parts. The 7 files of schema 2 for the Debian CLI, with their notices, are required. A candidate of schema 1, or with the old installer, is refused.
+- `sources/external-inputs.tar` is the USTAR archive verified while collecting the external inputs. It starts with `pins/profile.json`, followed by the pinned list of Debian CLI packages. The Simulator's commit and tree must match the review. Older archives made for the installer that AWS distributes are not used.
+- `sources/TenkaCloud.tar.gz` and `sources/TenkaCloudSimulator.tar.gz` hold the source of the revisions that were really built.
+- `sources/guest-dpkg.tsv` lists the packages installed in the final guest.
+- `sources/build-recipes.tar.gz` holds the changes made for the build, the toolchain, the settings, the scripts for reproducing it and the license records. `sources/README.md` describes how to rebuild.
+- The console notices have [their own steps](./arm64-console-notices.md). Collect the external source with the uncorrected notices, and put the corrected ones only into the release candidate. The original text and the generation steps go into the existing `build-recipes.tar.gz`. The archive format is checked by machine; whether every necessary file is there is a separate review.
+- If corresponding source remains, put it into `sources/remaining-sources.tar.gz`. It cannot stand in for an unknown dependency or for missing source.
 
-別途レビューした `review.json` は配布物にも含まれるため、公開できる情報だけを記載します。
+`review.json`, reviewed separately, is also part of the release, so it may contain only information that can be public.
 
-- `format`: 数値の `3`
+- `format`: the number `3`
 - `scope`: `complete-arm64-corresponding-sources`
 - `profile`: `debian-awscli-2.23.6-1-arm64`
-- `baseRecipeReviewSha256`: [ビルド手順の独立レビュー](./arm64-base-recipes/README.md)の SHA-256。過去の証拠だけを保管したアーカイブは、名前を変えても受け付けません。
-- `productCommit`、`productTree`、`simulatorCommit`、`simulatorTree`: 実際にビルドして検証したプロダクトと Simulator のコミット・ツリーの 40 桁の SHA。
-- `packagerCommit`、`packagerTree`: このアーカイブを組み立てるための、変更のない checkout のコミット・ツリー。GitHub Actions の候補 artifact はこの梱包元のコミットに対応する。ネイティブバイナリのコミットを梱包元で上書きしない。
-- `files`: 上記ディレクトリを含む相対パスから、バイト数 `bytes` と小文字の `sha256` へのマップ。各 `runtime/` と `disk/` の行には、対応するソースのアーカイブ名を `sources` 配列に記載する。名前は `sources/` を除いたファイル名で、ビルド手順は全体に適用する。
+- `baseRecipeReviewSha256`: the SHA-256 of the [independent review of the build recipes](./arm64-base-recipes/README.md). An archive that only keeps past evidence is refused, even under another name.
+- `productCommit`, `productTree`, `simulatorCommit`, `simulatorTree`: the 40-digit SHAs of the commits and trees of the product and the Simulator that were really built and verified.
+- `packagerCommit`, `packagerTree`: the commit and tree of an unchanged checkout used to assemble this archive. The candidate artifact in GitHub Actions belongs to this packager commit. Do not replace the commit of the native binaries with it.
+- `files`: a map from each relative path, directories above included, to its size `bytes` and its lower-case `sha256`. Each `runtime/` and `disk/` row lists the archives with its source in the array `sources`. The names are file names without `sources/`. The build recipes apply to everything.
 
-一覧にない入力は取り込みません。ハッシュで独立レビュー済みの入力との一致を確かめます。
-検証では、手順アーカイブにある外部入力、最終 DPKG 表、Debian の通知、ペイロードを配布候補と照合します。再展開後はディスクをパーツ順に読み、検証実行のディスクと同じ SHA-256 か確認します。
-再現性、対応ソースの充足性、再配布の可否は組み立てだけでは判定できません。
+Inputs that are not listed are not taken in. The hashes confirm that they are the independently reviewed ones.
+The verification compares the external inputs in the recipe archive, the final DPKG table, the Debian notices and the payload with the candidate. After unpacking it again, it reads the disk parts in order and checks that they have the same SHA-256 as the disk of the verification run.
+Assembly alone cannot decide whether the result is reproducible, whether the corresponding source is complete or whether it may be redistributed.
 
-## Linux の読み取り専用 CI で実行
+## Run it in read-only CI on Linux
 
-Python 3.12、zlib、Node.js 24 の同一バージョンを固定し、製品の検証済みコミットとツリーをチェックアウトします。
-`REVIEW_SHA256` は入力を取得する前に別途確定したレビューの値です。取得直後のファイルから計算して渡さないでください。
+Pin the same versions of Python 3.12, zlib and Node.js 24, and check out the verified commit and tree of the product.
+`REVIEW_SHA256` is the value of the review settled separately, before the inputs are fetched. Do not calculate it from the files you have just fetched.
 
 ```bash
 set -eu
@@ -43,12 +43,12 @@ python3 -I -B scripts/release/arm64-practice-candidate.py build \
   > "$RUNNER_TEMP/candidate-receipt.json"
 ```
 
-読み取り専用 CI には、出力ディレクトリとは別の変更のない梱包元 checkout と、ビルド元の正確な Git オブジェクトが必要です。
-配布アーカイブを作成後、一時作業ツリーを破棄し、実際の Pages 用の展開処理とファイル検査を再実行します。
-再展開した対応ソースのレビューも検査します。検査に成功した場合だけ、出力先に `keep-it-cold-arm64.tar.gz` を作ります。
-対応ソースは 20 MiB ごとに直接分割します。入力とは別に、作業ツリーと配布アーカイブを同時に置ける空き容量が必要です。
+The read-only CI needs an unchanged packager checkout, separate from the output directory, and the exact Git objects of the build.
+After making the release archive, it discards the temporary working tree and runs the real unpacking and file checks of Pages again.
+It also checks the review of the corresponding source unpacked again. Only when these checks pass does it write `keep-it-cold-arm64.tar.gz` to the output.
+The corresponding source is split directly into parts of 20 MiB. Besides the inputs, there must be room for the working tree and the release archive at the same time.
 
-最終候補のブラウザー検証にも成功したら、同じリポジトリの `main` への push で動く `ci.yml` から、
-このファイルだけを `keep-it-cold-arm64-candidate` という名前の Actions artifact に含めます。
-標準出力の `expected` が公開リクエストの検証値です。Actions が発行する ZIP のサイズ、ダイジェスト、ID は別に確認します。
-候補の取得とアップロードを行うジョブは、この組み立て処理には含まれていません。
+When the browser check of the final candidate has passed too, `ci.yml`, running for a push to `main` in the same repository,
+puts only this file into the Actions artifact `keep-it-cold-arm64-candidate`.
+`expected` on the standard output is the value for the release request. Check the size, digest and ID of the ZIP issued by Actions separately.
+The jobs that fetch and upload the candidate are not part of this assembly.
