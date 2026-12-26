@@ -18,6 +18,14 @@ function assertClickTargets(window: DOMWindow, gallery: Element) {
 }
 
 describe("clickable exercise scenes and clear first impressions", () => {
+  it("keeps the video id in every YouTube watch link", () => {
+    for (const name of ["index.html", "index.en.html", "app.js"]) {
+      const links = read(name).match(/https:\/\/www\.youtube\.com\/watch[^"'&<\s]*/g) ?? [];
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) expect(new URL(link).searchParams.get("v")).toMatch(/^[\w-]{11}$/);
+    }
+  });
+
   it("never lets hidden-until-found panels intercept a selected link", () => {
     const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
     const { window } = dom;

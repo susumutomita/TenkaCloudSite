@@ -485,7 +485,7 @@
         'Claude Code や Codex に下のプロンプトを貼り付けると、エージェントが TenkaCloud の説明から「遊ぶ / 立てる」の案内までやってくれます。中身は LLM 向けブリーフィング <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a> です。',
       "extend.agent_copy": "プロンプトをコピー",
       "extend.agent_video": "▶ YouTube で見る",
-      "extend.agent_video_href": "https://www.youtube.com/watchnLsSJ3npdfw",
+      "extend.agent_video_href": "https://www.youtube.com/watch?v=nLsSJ3npdfw",
       "extend.agent_video_embed_src": "https://www.youtube.com/embed/nLsSJ3npdfw",
       "extend.agent_video_title": "ローカル起動の紹介動画（現行手順は体験版・ガイド参照）",
       "extend.agent_tutorial": "ブラウザ体験版で進める →",
@@ -952,7 +952,7 @@
         'Paste the prompt below into Claude Code or Codex and the agent will explain TenkaCloud and guide you through playing or hosting. It reads the LLM briefing <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a>.',
       "extend.agent_copy": "Copy prompt",
       "extend.agent_video": "▶ Watch on YouTube",
-      "extend.agent_video_href": "https://www.youtube.com/watchGDu9FhWrQns",
+      "extend.agent_video_href": "https://www.youtube.com/watch?v=GDu9FhWrQns",
       "extend.agent_video_embed_src": "https://www.youtube.com/embed/GDu9FhWrQns",
       "extend.agent_video_title":
         "Local startup introduction; use the walkthrough and guide for current steps",
