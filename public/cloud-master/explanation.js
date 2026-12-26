@@ -1,6 +1,6 @@
-import { API_COPY, EVIDENCE_HEADLINES } from "./explanation-copy.js?v=cf94cc81f4";
-import { explanationTitle } from "./explanation-titles.js?v=cf94cc81f4";
-import { questionView } from "./question-locales.js?v=cf94cc81f4";
+import { API_COPY, EVIDENCE_HEADLINES } from "./explanation-copy.js?v=3638284e92";
+import { explanationTitle } from "./explanation-titles.js?v=3638284e92";
+import { questionView } from "./question-locales.js?v=3638284e92";
 
 const value = (x) => (typeof x === "string" ? x : JSON.stringify(x));
 const MEANING = {

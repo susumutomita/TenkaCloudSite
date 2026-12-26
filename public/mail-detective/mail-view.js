@@ -1,9 +1,9 @@
-import { inspectionRow } from "./cases.js?v=4a6f4b8fcf";
-import { COPY } from "./copy.js?v=4a6f4b8fcf";
-import { element as node } from "./dom.js?v=4a6f4b8fcf";
-import { createIdnExplanation } from "./idn-explanation.js?v=4a6f4b8fcf";
+import { inspectionRow } from "./cases.js?v=09ce225f20";
+import { COPY } from "./copy.js?v=09ce225f20";
+import { element as node } from "./dom.js?v=09ce225f20";
+import { createIdnExplanation } from "./idn-explanation.js?v=09ce225f20";
 
-import { createOriginal } from "./message-headers.js?v=4a6f4b8fcf";
+import { createOriginal } from "./message-headers.js?v=09ce225f20";
 
 const presentations = {
   invoice: {

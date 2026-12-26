@@ -6,8 +6,7 @@
   "scripts": {
     "build": "bun test && bun scripts/build.ts",
     "preview": "bun scripts/build.ts --quick && bun scripts/serve.ts dist",
-    "stamp": "bun scripts/stamp.ts",
-    "refresh:exercise": "bun scripts/refresh-exercise.ts",
+    "stamp": "bun scripts/stamp.ts && bun scripts/locales.ts",
     "check": "biome check --error-on-warnings && tsc && bun test",
     "fix": "biome check --write"
   },

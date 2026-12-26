@@ -1,5 +1,5 @@
-import { COPY, shareHref } from "./copy.js?v=a4552399ab";
-import { choose, elapse, hits, ROUND_MS, score, start, TASKS } from "./model.js?v=a4552399ab";
+import { COPY, shareHref } from "./copy.js?v=f21bf31672";
+import { choose, elapse, hits, ROUND_MS, score, start, TASKS } from "./model.js?v=f21bf31672";
 
 let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ja";
 let state = start();

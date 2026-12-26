@@ -1,4 +1,4 @@
-import { element as node } from "./dom.js?v=4a6f4b8fcf";
+import { element as node } from "./dom.js?v=09ce225f20";
 
 // Names verified against UnicodeData.txt, not inferred from the glyph's appearance.
 const japaneseNames = { a: "ラテン文字の小文字 a", а: "キリル文字の小文字 а" };

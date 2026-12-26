@@ -1,6 +1,6 @@
 // Runs the exercise server in its own thread. One worker holds one visit; ending the worker
 // destroys the records, the rule and the result together.
-import { createExerciseServer } from "./exercise-server.js?v=67bf2918e6";
+import { createExerciseServer } from "./exercise-server.js?v=fac72cd656";
 
 let server = null;
 

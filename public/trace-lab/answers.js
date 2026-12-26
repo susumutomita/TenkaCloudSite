@@ -1,6 +1,6 @@
-import { fill } from "./copy.js?v=45203f7802";
-import { box, button, element, externalLink } from "./dom.js?v=45203f7802";
-import { graphOf, outgoing, planCost } from "./engine.js?v=45203f7802";
+import { fill } from "./copy.js?v=aac25d202e";
+import { box, button, element, externalLink } from "./dom.js?v=aac25d202e";
+import { graphOf, outgoing, planCost } from "./engine.js?v=aac25d202e";
 
 // 描き直したあとも同じ欄にフォーカスを戻せるように、id は中身から決める。
 const fieldId = ({ phase }, part, key) => `answer-${phase}-${part.id}-${key}`;

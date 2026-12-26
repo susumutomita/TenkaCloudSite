@@ -6,20 +6,39 @@ import { writeExercisePages } from "./stop-the-leak-pages.mjs";
 /**
  * Cloudflare can keep a changed file for a while in each region. So a page names the content of
  * what it loads in a `?v=`: a changed file gets another address, an unchanged one stays cached.
- * Run `bun run stamp` after a change to a script, a style sheet or a film; the tests check it.
+ * Run `bun run stamp` after a change to a script, a style sheet, a film or a text; the tests check it.
  */
 const site = join(import.meta.dir, "../public");
 
 /** Not a security control: it only has to change when the bytes do. */
 export function assetVersion(content: string | Buffer): string {
-  return createHash("sha256").update(content).digest("hex").slice(0, 10);
+  return createHash("sha1").update(content).digest("hex").slice(0, 10);
 }
 
 /** The games load their modules from each other, so all files of a game share one version. */
 export const GAMES = ["cloud-master", "mail-detective", "work-dm", "stop-the-leak", "trace-lab"];
 
 /** Other files that pages load, from the root of the site. */
-const ASSETS = ["site.css", "play.js", "videos/lp/tenkacloud-60s.mp4"];
+const ASSETS = [
+  "styles/main.css",
+  "styles/incident.css",
+  "styles/platform.css",
+  "styles/pricing.css",
+  "app.js",
+  "entry-scenes.js",
+  "incident-story.js",
+  "install-app.js",
+  "platform-motion.js",
+  "platform-page.js",
+  "pricing-page.js",
+  "videos/lp/tenkacloud-60s.mp4",
+  "videos/lp/stop-the-leak.ja.mp4",
+  "videos/lp/stop-the-leak.en.mp4",
+  "assets/lp-motion/participant.mp4",
+  "assets/lp-motion/organizer.mp4",
+  "assets/lp-motion/game.mp4",
+  "assets/lp-motion/simulator.mp4",
+];
 export const PAGES = [
   "index.html",
   "index.en.html",

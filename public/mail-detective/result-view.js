@@ -1,8 +1,8 @@
-import { button, element } from "./dom.js?v=4a6f4b8fcf";
-import { levelCase } from "./levels.js?v=4a6f4b8fcf";
-import { currentCase, currentLevel, totals } from "./model.js?v=4a6f4b8fcf";
-import { createMailShareLink, createNextStep } from "./next-step.js?v=4a6f4b8fcf";
-import { createReview } from "./review.js?v=4a6f4b8fcf";
+import { button, element } from "./dom.js?v=09ce225f20";
+import { levelCase } from "./levels.js?v=09ce225f20";
+import { currentCase, currentLevel, totals } from "./model.js?v=09ce225f20";
+import { createMailShareLink, createNextStep } from "./next-step.js?v=09ce225f20";
+import { createReview } from "./review.js?v=09ce225f20";
 
 export function createResultsView({ t, run, lang, guideOpen, onReplay, onRestart }) {
   const fragment = document.createDocumentFragment();

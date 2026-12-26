@@ -425,7 +425,9 @@ describe("miss explanations, races and farming guards", () => {
     expect(url.origin + url.pathname).toBe("https://x.com/intent/tweet");
     expect(url.searchParams.get("text")).toContain("125 pt");
     expect(url.searchParams.get("text")).toContain("プレビュー");
-    expect(url.searchParams.get("url")).toBe("https://tenkacloud.com/cloud-master/");
+    expect(url.searchParams.get("url")).toBe(
+      "https://feat-cloud-master-game.tenkacloud-www.pages.dev/cloud-master/",
+    );
     expect(buildShare(s, { hostname: "tenkacloud.com" }).url).toBe(
       "https://tenkacloud.com/cloud-master/",
     );

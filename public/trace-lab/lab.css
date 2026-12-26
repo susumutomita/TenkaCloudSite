@@ -1,4 +1,4 @@
-/* LP の色と書体（styles/main.css）に合わせる。書体の追加読み込みはしない。 */
+/* LP の色と書体（landing/styles/main.css）に合わせる。書体の追加読み込みはしない。 */
 :root {
   --ink: #07111f;
   --ink-2: #263241;

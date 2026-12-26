@@ -1,5 +1,5 @@
 // The Japanese strings are also the static text of index.html; a test keeps the two equal.
-// en/index.html and es/index.html are generated from it by scripts/stop-the-leak-pages.mjs.
+// en/index.html and es/index.html are generated from it by generate-landing-locales.ts.
 export const COPY = {
   ja: {
     pageTitle: "情報漏洩を止める1問 | TenkaCloud",
@@ -75,7 +75,7 @@ export const COPY = {
     nextTitle: "次にできること",
     nextLong: "同じ題材の長い演習を見る（主催者が Docker で開くもの）",
     nextHost: "自分のPCでチームの演習を開く",
-    nextPlay: "Simulator で動く問題を、ブラウザーで解く",
+    nextCompare: "ブラウザー・Simulator・実 AWS の違いを見る",
     description:
       "架空の会員サイトで、他人の住所や連絡先が見えてしまう。原因の設定を自分で直し、漏洩が止まって本人は使えることまで確かめる1問。ブラウザーだけで始められ、登録は不要です。",
     imageAlt: "番号を1つ変えただけで、他人の住所が返ってきた画面",
@@ -187,7 +187,7 @@ export const COPY = {
     nextTitle: "What you can do next",
     nextLong: "See the full-length exercise on this topic (an organizer runs it with Docker)",
     nextHost: "Host a team exercise on your own PC",
-    nextPlay: "Solve a problem on the Simulator, also in the browser",
+    nextCompare: "Compare the browser, the Simulator and real AWS",
     description:
       "A fictional membership site shows you someone else’s address. Fix the rule behind it, then prove the leak stopped and owners can still get in. One exercise in your browser, no signup.",
     imageAlt: "Changing one number in a request returned another member’s address",
@@ -300,7 +300,7 @@ export const COPY = {
     nextLong:
       "Ver el ejercicio completo sobre este tema (en inglés; lo abre un organizador con Docker)",
     nextHost: "Organizar un ejercicio en equipo en tu propia computadora (en inglés)",
-    nextPlay: "Resolver un problema en el Simulator, también en el navegador (en inglés)",
+    nextCompare: "Comparar el navegador, el Simulator y AWS real (en inglés)",
     description:
       "Un sitio ficticio te muestra la dirección de otra persona. Corrige la regla y comprueba que la fuga se detuvo y que los dueños siguen entrando. Un ejercicio en tu navegador, sin registrarte.",
     imageAlt: "Cambiar un número en una petición devolvió la dirección de otro miembro",

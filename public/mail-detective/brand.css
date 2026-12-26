@@ -1,4 +1,4 @@
-/* LP tokens and type stack from styles/main.css; no new font requests. */
+/* LP tokens and type stack from landing/styles/main.css; no new font requests. */
 :root{--ink:#07111f;--ink-2:#263241;--ink-3:#5d6877;--blue:#0969da;--green:#008a55;--line:#d9dee8;--line-soft:#edf0f5;--paper:#fff;--paper-2:#fbfcfe;--paper-3:#f5f7fb;--muted:#5d6877;--font-sans:"Inter","Noto Sans JP",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-family:var(--font-sans);color:var(--ink);background:var(--paper)}
 body{background:radial-gradient(circle at 50% 0%,rgba(243,246,251,.92),rgba(255,255,255,0) 360px),var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .site-header{max-width:1280px;min-height:56px;padding:8px 28px;border-bottom:1px solid var(--line-soft)}

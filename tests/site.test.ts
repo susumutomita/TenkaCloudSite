@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
-import source from "../public/exercise/SOURCE.json";
 import { brokenLinks, htmlFiles } from "../scripts/links";
-import { folder, hashes, sha256 } from "../scripts/refresh-exercise";
+import { generateEnglishLanding, generatePricingPage } from "../scripts/locales";
 import {
   assetVersion,
   currentVersions,
@@ -22,6 +22,7 @@ import {
 } from "../scripts/stop-the-leak-pages.mjs";
 
 const SITE = join(import.meta.dir, "../public");
+const sha256 = (content: Buffer) => createHash("sha256").update(content).digest("hex");
 const read = (path: string) => readFileSync(join(SITE, path), "utf8");
 const page = (path: string) => new JSDOM(read(path)).window.document;
 /** What the build adds from TenkaCloud. The build checks the links again with these in place. */
@@ -68,8 +69,9 @@ describe("the front page and the prices, in both languages", () => {
             .querySelector(`link[rel="alternate"][hreflang="${language}"]`)
             ?.getAttribute("href"),
         ).toBe(href as string);
-    // The excerpts of the problem and the names of other pages stay as they are.
-    for (const node of english.querySelectorAll("pre, footer, [hreflang]")) node.remove();
+    // What only the Japanese page shows, the title of the Japanese book and names of other pages.
+    const kept = "pre, footer, [hreflang], script, .only-ja, .book-edition-title";
+    for (const node of english.querySelectorAll(kept)) node.remove();
     expect(english.body.textContent).not.toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/);
   });
 
@@ -80,6 +82,7 @@ describe("the front page and the prices, in both languages", () => {
       expect(graph.map((entry) => entry["@type"]).sort()).toEqual([
         "Organization",
         "SoftwareApplication",
+        "WebPage",
         "WebSite",
       ]);
     }
@@ -97,43 +100,11 @@ describe("the front page and the prices, in both languages", () => {
   });
 });
 
-describe("the exercise of the front page", () => {
-  const directory = join(SITE, "exercise", source.folder);
-
-  test("is what its record says, in a folder named after its content", () => {
-    expect(readdirSync(join(SITE, "exercise")).sort()).toEqual(
-      ["SOURCE.json", source.folder].sort(),
-    );
-    expect(hashes(directory)).toEqual(source.files);
-    expect(folder(source.files)).toBe(source.folder);
-    expect(source.commit).toMatch(/^[0-9a-f]{40}$/);
-  });
-
-  test("is loaded from that folder, and brings the licenses of what it contains", () => {
-    const loads = [...read("play.js").matchAll(/\.\/exercise\/([^/]+)\//g)].map(([, name]) => name);
-    expect(new Set(loads)).toEqual(new Set([source.folder]));
-    for (const path of ["index.html", "index.en.html"])
-      for (const name of ["THIRD-PARTY", "PYTHON", "RUST-STANDARD-LIBRARY"])
-        expect(read(path)).toContain(`./exercise/${source.folder}/${name}-NOTICES.`);
-    expect(readFileSync(join(directory, "THIRD-PARTY-NOTICES.txt"), "utf8")).toContain(
-      "wasm-bindgen",
-    );
-  });
-
-  test("loads nothing before the visitor asks for it", () => {
-    for (const path of ["index.html", "index.en.html"]) {
-      const document = page(path);
-      const loaded = [...document.querySelectorAll("script[src], link[rel~=preload], iframe[src]")];
-      expect(loaded.map((node) => node.outerHTML).join()).not.toContain("exercise");
-    }
-  });
-});
-
 describe("caches", () => {
   test("pages name the current content of what they load", () => {
     const versions = currentVersions();
     for (const path of PAGES) expect(stampPage(read(path), versions), path).toBe(read(path));
-    expect(read("index.html")).toContain(`site.css?v=${versions["site.css"]}`);
+    expect(read("index.html")).toContain(`styles/main.css?v=${versions["styles/main.css"]}`);
     expect(assetVersion("a")).toMatch(/^[0-9a-f]{10}$/);
   });
 
@@ -147,7 +118,10 @@ describe("caches", () => {
       expect(stampGameFile(text, name, files, version), name).toBe(text);
   });
 
-  test("the pages of the exercise in other languages match their source", () => {
+  test("pages in other languages match their source", () => {
+    expect(read("index.en.html")).toBe(generateEnglishLanding());
+    expect(read("pricing.html")).toBe(generatePricingPage("ja"));
+    expect(read("pricing.en.html")).toBe(generatePricingPage("en"));
     for (const locale of EXERCISE_LOCALES)
       expect(readFileSync(exercisePagePath(locale), "utf8")).toBe(generateExercisePage(locale));
   });

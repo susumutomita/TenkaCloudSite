@@ -1,6 +1,6 @@
-import { COPY } from "./copy.js?v=67bf2918e6";
-import { policyFor, SCOPES } from "./exercise-server.js?v=67bf2918e6";
-import { openSession } from "./session.js?v=67bf2918e6";
+import { COPY } from "./copy.js?v=fac72cd656";
+import { policyFor, SCOPES } from "./exercise-server.js?v=fac72cd656";
+import { openSession } from "./session.js?v=fac72cd656";
 
 const byId = (id) => document.getElementById(id);
 // The rule in force comes first; the rest are listed without hinting at the right one.
@@ -229,7 +229,7 @@ function render() {
   byId("games").href = `/portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${site}`)}`;
   byId("next-host").href =
     `/docs/getting-started/${site === "ja" ? "" : "index.en.html"}#local-start`;
-  byId("next-play").href = `${top}#play`;
+  byId("next-compare").href = `${top}#environments`;
 
   const observed = view.sawOwn && view.sawLeak;
   byId("lost").hidden = !view.lost;

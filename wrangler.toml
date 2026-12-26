@@ -1,5 +1,5 @@
 # Cloudflare Pages reads the name of the project and the folder that it publishes here.
 # The build command is `bun run build`.
-name = "tenkacloud-site"
+name = "tenkacloud-www"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-16"

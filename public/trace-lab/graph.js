@@ -1,6 +1,6 @@
-import { box, button, element, svg } from "./dom.js?v=45203f7802";
-import { isOpened, outgoing, revealedNodes } from "./engine.js?v=45203f7802";
-import { dataTable } from "./evidence.js?v=45203f7802";
+import { box, button, element, svg } from "./dom.js?v=aac25d202e";
+import { isOpened, outgoing, revealedNodes } from "./engine.js?v=aac25d202e";
+import { dataTable } from "./evidence.js?v=aac25d202e";
 
 export const RADIUS = 18;
 const ARROWS = {

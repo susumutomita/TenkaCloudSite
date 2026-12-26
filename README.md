@@ -17,13 +17,12 @@ bun run preview
 
 | 直したいもの | 場所 |
 | --- | --- |
-| トップページと料金 | `public/index.html`、`public/pricing.html` と、それぞれの英語版 `*.en.html`。見た目は `public/site.css` |
+| トップページと料金 | 構成は `public/index.html` と `public/pricing.html`、日英の文は `public/app.js`、見た目は `public/styles/`。英語版 `*.en.html` は `bun run stamp` が作る |
 | 発表資料 | `public/presentations/` の一覧と、資料ごとのフォルダ |
 | ゲーム | `public/cloud-master/`、`mail-detective/`、`stop-the-leak/`、`trace-lab/`、`work-dm/` |
 | マニュアル | TenkaCloud の `docs/site/`。直したあとで `tenkacloud.json` のコミットを進める |
-| トップページで解ける問題と Simulator | `bun run refresh:exercise <TenkaCloud のチェックアウト>` |
 
-CSS、JavaScript、動画を変えたら `bun run stamp` を実行します。読み込む側のアドレスに内容のハッシュが入り、古いファイルと混ざらなくなります。
+文、CSS、JavaScript、動画を変えたら `bun run stamp` を実行します。読み込む側のアドレスに内容のハッシュが入り、古いファイルと混ざらなくなります。
 
 commit の前に `bun run check` を通します。日本語と英語の構成の一致、料金と特定商取引法の表示の一致、すべてのリンク先の存在なども調べます。
 
@@ -33,7 +32,7 @@ commit の前に `bun run check` を通します。日本語と英語の構成�
 
 | 設定 | 値 |
 | --- | --- |
-| プロジェクト名 | `tenkacloud-site`(`wrangler.toml` の `name` と同じにします) |
+| プロジェクト名 | `tenkacloud-www`(`wrangler.toml` の `name` と同じにします) |
 | 環境変数 | `BUN_VERSION` = `1.4.4` |
 | ビルドコマンド | `bun install --frozen-lockfile && bun run build` |
 | 出力フォルダ | `dist`(`wrangler.toml` に書いてあります) |
@@ -46,4 +45,4 @@ commit の前に `bun run check` を通します。日本語と英語の構成�
 
 ## ライセンス
 
-[Apache License 2.0](LICENSE)。`public/exercise/` には第三者のソフトウェアも入っています。その表記は同じフォルダの `*-NOTICES.*` にあります。
+[Apache License 2.0](LICENSE)。
