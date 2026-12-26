@@ -1,59 +1,59 @@
-# 1 分でわかる TenkaCloud (紹介動画)
+# TenkaCloud in one minute (introduction video)
 
-[動画を開く](../public/videos/lp/tenkacloud-60s.mp4)
+[Open the video](../public/videos/lp/tenkacloud-60s.mp4)
 
-61 秒、1920 × 1080、30 fps、H.264 + AAC。音楽と効果音があり、ナレーションはありません。見出しは日本語です。トップページ、TenkaCloud の両 README、BootCamp #4 発表資料の Appendix から参照します。
+61 seconds, 1920 × 1080, 30 fps, H.264 + AAC. It has music and sound effects, and no narration. The headlines are in Japanese. The landing page, TenkaCloud's README files and the appendix of the BootCamp #4 talk refer to it.
 
 SHA-256: `5436e60b31113c6261131d16dcb91c8f9f0abd1efe9cdf2c3bf326bdef3c1f8b`
 
-## 構成
+## Contents
 
-| 秒 | 画面 |
+| Seconds | Screen |
 | --- | --- |
-| 0〜9 | 「社員のクラウド研修を、実践型に」「手を動かして、成果は点数で見える」 |
-| 9〜13 | ロゴ |
-| 13〜26 | 参加者ポータル。問題を開く、Flag を入力して提出、正解で +100 pt、順位が 2 位から 1 位へ |
-| 26〜37 | 主催者。`make local`、大会の作成、競技中 |
-| 37〜48 | TenkaCloud Simulator。接続先、パラメータの値、ローカル環境。「開発中・非公式」を常に表示 |
-| 48〜52 | 勉強会、社内 CTF、企業研修、個人の復習 |
-| 52〜61 | 「次の研修は、あなたの手で」、ロゴ、tenkacloud.com |
+| 0–9 | "Make your employees' cloud training hands-on", "People learn by doing, and the results show up as scores" |
+| 9–13 | Logo |
+| 13–26 | Participant portal: open a problem, enter and submit the flag, +100 pt for the correct answer, from second to first place |
+| 26–37 | Organizer: `make local`, creating an event, the event running |
+| 37–48 | TenkaCloud Simulator: the connection, the value of a parameter, the local environment. "In development, unofficial" is always on the screen |
+| 48–52 | Study groups, in-house CTFs, company training, practising alone |
+| 52–61 | "The next training is in your hands", logo, tenkacloud.com |
 
-音楽は 110 BPM で、文字の登場と画面の切り替えを小節と拍に合わせています。
+The music runs at 110 BPM. Text and cuts follow its bars and beats.
 
-## 画面の出どころ
+## Where the screens come from
 
-画面は、1 台のマシンで起動した実物を 2 回に分けて撮影したものです。どちらの回も、問題カタログは TenkaCloudChallenge `a7a9cfe`、Simulator は TenkaCloudSimulator `36e72c4` をソースから `make build` したもので、`--simulator-endpoint` と `--simulator-bootstrap` で接続しています。大会は Tenka Battle Cup 2026 (Hello World、3 チーム) です。動画側の加工は、切り出し、拡大、枠による強調だけです。
+The screens are the real product running on one machine, recorded in two sessions. Both used the problem catalog TenkaCloudChallenge `a7a9cfe` and TenkaCloudSimulator `36e72c4`, built from source with `make build` and connected with `--simulator-endpoint` and `--simulator-bootstrap`. The event is Tenka Battle Cup 2026 (Hello World, 3 teams). The video only crops, enlarges and frames the screens.
 
-- 13〜26 秒の参加者ポータル：2026-11-10 (UTC)、TenkaCloud `f5783ac`。ブラウザの窓にページ全体を映したもの。1 チームはヒントを 1 つ開いて 80 pt、もう 1 チームはヒントなしで 100 pt。
-- 26〜48 秒の主催者画面と Simulator の画面：2026-11-11 (UTC)、TenkaCloud `17002de`。操作する部分だけを切り出して拡大したもの。
+- Seconds 13–26, the participant portal: 2026-11-10 (UTC), TenkaCloud `f5783ac`. The whole page in the browser window. One team opened one hint and got 80 pt; the other opened none and got 100 pt.
+- Seconds 26–48, the organizer screens and the Simulator: 2026-11-11 (UTC), TenkaCloud `17002de`. Only the part in use, cropped and enlarged.
 
-主催者キー、チームキー、Simulator のトークンは映していません。参加者ポータルの Flag 欄は伏せ字です。Simulator のパラメータ画面に出る値 (解答) は、この収録だけで使ったローカルの値で、伏せていません。
+Organizer keys, team keys and Simulator tokens are not shown. The flag field of the participant portal is masked. The value on the Simulator's parameter screen, which is the answer, is a local value used only for this recording and is not masked.
 
-## 実画面ではないもの
+## What is not a real screen
 
-- 28〜32 秒のターミナル：`make local` の実際の出力行を抜粋し、文字として組んだもの。主催者キーの行は含めない。
-- 15〜17 秒の Flag 欄の入力：入力済みの実画面を 4 文字ずつ見せて、入力の様子を表したもの。
-- 背景の城・雷雲・金の筆致：書籍『自分で作るクラウド競技』の表紙絵を 4 倍に拡大したもの。拡大には Real-ESRGAN を使っており、細部には元絵と一致しない箇所がある。
-- 音楽と効果音：この動画のために合成したもの。既存の楽曲や音源は不使用。
+- Seconds 28–32, the terminal: real output lines of `make local`, selected and set as text. The line with the organizer key is left out.
+- Seconds 15–17, typing into the flag field: the real screen with the value already entered, revealed four characters at a time.
+- The castle, thunderclouds and gold brush strokes in the background: the cover art of the book 『自分で作るクラウド競技』, enlarged four times with Real-ESRGAN. Some details differ from the original art.
+- Music and sound effects: synthesized for this video. No existing songs or sound sources.
 
-## この動画が示していないこと
+## What the video does not show
 
-- Docker 問題は含まない。収録環境に Docker がなかったため。
-- 実 AWS への配置は含まない。Simulator で動かしたのは Hello World の 1 問で、Simulator 連携の検証対象もこの 1 問。
-- Simulator の場面は、AWS の Parameter Store の値を読む操作。ほかのクラウドの場面は含まない。
-- Simulator は公開済みで、引き続き開発中。[v0.1.0](https://github.com/susumutomita/TenkaCloudSimulator/releases/tag/v0.1.0) は収録前の 11/8 に公開された（2026/11/14 に記録を訂正、動画は変更なし）。独立したシミュレーターで、各クラウドの公式のものではない。
+- Docker problems. There was no Docker where it was recorded.
+- Deployment to real AWS. The only problem run on the Simulator is Hello World, which is also the only one checked with it.
+- Other clouds. The Simulator scene reads a value from AWS Parameter Store.
+- The Simulator is published and still in development. [v0.1.0](https://github.com/susumutomita/TenkaCloudSimulator/releases/tag/v0.1.0) was published on 8 November, before the recording (this record was corrected on 14 November 2026; the video is unchanged). It is an independent simulator, not an official one of any cloud provider.
 
-## 検証
+## Checks
 
-- ffmpeg で全フレームをデコードし、エラーがないことを確認。
-- 全場面の連番シートを目視で確認。文字と画面が枠の外へ切れていないことを、配置の検査で確認。
-- 統合ラウドネスは −14.5 LUFS、トゥルーピークは −1.7 dBFS。フルスケールに達したサンプルはなし。
-- 音のアクセントは拍から 16 ms 以内。
-- 収録者は音を聴いておらず、確認は測定のみ。完成版は所有者が確認し、公開を承認した。
+- ffmpeg decoded every frame without errors.
+- Contact sheets of every scene were looked at. A layout check confirmed that no text or screen is cut off at the frame.
+- Integrated loudness is −14.5 LUFS and the true peak −1.7 dBFS. No sample reached full scale.
+- The accents of the sound are within 16 ms of the beat.
+- The recorder did not listen to the sound and only measured it. The owner reviewed the finished video and approved its publication.
 
-## ファイル
+## Files
 
-- `public/videos/lp/tenkacloud-60s.mp4`: 公開用の動画。
-- TenkaCloud リポジトリの `docs/assets/lp-60s/tenkacloud-60s-preview.gif`: README 用のプレビュー (640 × 360、13 コマ)。
+- `public/videos/lp/tenkacloud-60s.mp4`: the published video.
+- `docs/assets/lp-60s/tenkacloud-60s-preview.gif` in the TenkaCloud repository: the preview for the README files (640 × 360, 13 frames).
 
-動画の生成に使ったスクリプトと撮影素材は、このリポジトリには含めていません。
+The scripts and the raw footage are not in this repository.

@@ -1,0 +1,51 @@
+[English](README.md) | **日本語**
+
+# TenkaCloud の Web サイト
+
+[tenkacloud.com](https://tenkacloud.com/?lang=ja) のソースです。トップページ、料金、発表資料、ブラウザゲーム、演習「Keep It Cold」を置いています。アプリ本体は [TenkaCloud](https://github.com/susumutomita/TenkaCloud) にあります。
+
+## 見る
+
+[Bun](https://bun.sh) 1.4.4 を用意します。
+
+```sh
+bun install
+bun run preview
+```
+
+`http://127.0.0.1:4610/` を開きます。デモと Keep It Cold は含みません。
+
+## 直す
+
+| 直したいもの | 場所 |
+| --- | --- |
+| トップページと料金 | 構成は `public/index.html` と `public/pricing.html`、日英の文は `public/app.js`、見た目は `public/styles/`。英語版 `*.en.html` は `bun run stamp` が作る |
+| 発表資料 | `public/presentations/` の一覧と、資料ごとのフォルダ |
+| ゲーム | `public/cloud-master/`、`mail-detective/`、`stop-the-leak/`、`trace-lab/`、`work-dm/` |
+| Keep It Cold | 演習は `examples/keep-it-cold/`、サイトへの組み込みは `scripts/landing/`、仮想マシンの配布は `scripts/release/`([手順](scripts/release/practice-release.md)) |
+| マニュアル | TenkaCloud の `docs/site/`。直したあとで `tenkacloud.json` のコミットを進める |
+
+文、CSS、JavaScript、動画を変えたら `bun run stamp` を実行します。読み込む側のアドレスに内容のハッシュが入り、古いファイルと混ざらなくなります。
+
+commit の前に `bun run check` を通します。日本語と英語の構成の一致、料金と特定商取引法の表示の一致、すべてのリンク先の存在なども調べます。Keep It Cold のテストには [Node.js](https://nodejs.org) も使います。
+
+## 公開する
+
+プルリクエストを `main` にマージすると、Cloudflare Pages がこのリポジトリをビルドして公開します。ほかのブランチはプレビューになります。コマンドからはデプロイしません。
+
+| 設定 | 値 |
+| --- | --- |
+| プロジェクト名 | `tenkacloud-www`(`wrangler.toml` の `name` と同じにします) |
+| 環境変数 | なし。Bun と Node.js の版は `mise.toml` と `.nvmrc` に書いてあります |
+| ビルドコマンド | `bun install --frozen-lockfile && bun run build` |
+| 出力フォルダ | `dist`(`wrangler.toml` に書いてあります) |
+
+`bun run build` はテストのあと、`tenkacloud.json` に書いたコミットの TenkaCloud を取得します。そこからマニュアルと、開催者画面と参加者画面のデモを作り、`public/` と合わせます。Keep It Cold はこのリポジトリのソースと、公開済みの仮想マシンから作ります。これには Go と Node.js を使います。行き先のないリンクが 1 つでもあれば、公開せずに止まります。
+
+## 記録
+
+動画の収録条件と確認の記録は `records/` にあります。
+
+## ライセンス
+
+[Apache License 2.0](LICENSE)。

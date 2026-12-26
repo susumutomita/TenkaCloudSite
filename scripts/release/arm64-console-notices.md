@@ -1,32 +1,32 @@
-# ARM64 のコンソール通知を組み立てる
+# Assembling the ARM64 console notices
 
-対象は、固定した Simulator（`973896b3`）のコンソールに入る Open Sans、Unicode 17.0.0 のグラフェム境界テーブル、CLDR 46 の時刻データ、
-Unicode 13.0.0 の空白文字データ、Caridy Patiño の日時パターンです。
-JavaScript、CSS、JavaScript の通知、フォントのバイトは変えません。ほかのパッケージやデータは確認済みと扱いません。
+This covers what is inside the console of the pinned Simulator (`973896b3`): Open Sans, the grapheme boundary table of Unicode 17.0.0, the time data of CLDR 46,
+the white space data of Unicode 13.0.0, and the date and time pattern by Caridy Patiño.
+The bytes of the JavaScript, the CSS, the JavaScript notices and the fonts do not change. Other packages and data are not treated as checked.
 
-## 入力と出力
+## Input and output
 
-未修正の Simulator ビルドを用意します。Open Sans のフォントは CSS から取り出し、Cloudscape の Git blob ID と照合します。
-Unicode 17.0.0 の入力と原文ライセンス、ロック済みの `@marijn/find-cluster-break@1.0.4` の生成手順を用い、
-ネットワーク対応の元スクリプトを実行せず、収録されたテーブルをオフラインで再生成します。
+Prepare an uncorrected Simulator build. The Open Sans fonts are taken out of the CSS and compared with the Git blob IDs of Cloudscape.
+With the inputs and the original license of Unicode 17.0.0, and the generation steps of the locked `@marijn/find-cluster-break@1.0.4`,
+the included table is generated again offline. The original script, which can use the network, is not run.
 
-CLDR 46 の全 274 地域の時刻形式、Unicode 13.0.0 の 3 つの正規表現、クレジットのある Caridy Patiño の正規表現は、
-それぞれの公式の元データから計算し直して、配布する JavaScript と照合します。人が作ったレビュー記録は入力にしません。
-4 種類のデータおよび正規表現のライセンスを混同せず、Unicode 13.0.0 は同じ 2020 年のソースツリーにあった原文を使います。
+The time formats of all 274 regions of CLDR 46, the 3 regular expressions of Unicode 13.0.0 and the regular expression credited to Caridy Patiño
+are each calculated again from their official source data and compared with the JavaScript that is distributed. Review records written by people are not an input.
+The licenses of these four kinds of data and regular expressions are kept apart. For Unicode 13.0.0, the original text from the same 2020 source tree is used.
 
-入力は次の 5 つのディレクトリに分けて置きます。バイト数と SHA-256 は、照合するスクリプトに固定してあります。
+Put the inputs into these five directories. Their sizes and SHA-256 values are fixed in the scripts that compare them.
 
-| ディレクトリ | 置くファイル | 取得元 |
+| Directory | Files | Source |
 | --- | --- | --- |
-| `UNICODE_INPUTS` | `GraphemeBreakProperty-17.0.0.txt`、`UNICODE-LICENSE-V3.txt` | `unicode-org/unicodetools` の `dab2709cbea876ec702b6cb150921e8e611e4891` |
-| `LOCKED_FIND_CLUSTER_BREAK` | npm の `@marijn/find-cluster-break@1.0.4` を展開したもの | npm registry |
-| `FORMATJS_EVIDENCE` | `cldr-46/timeData.json`、`cldr-46/LICENSE` | `unicode-org/cldr-json` の `46.0.0`、`cldr-json/cldr-core/` |
-| `FORMATJS_EVIDENCE` | `unicode-13.0.0/PropList.txt`、`unicode-13.0.0/UnicodeData.txt`、`UNICODE-13-ORIGINAL-2020-LICENSE.evidence.txt` | `unicode-org/unicodetools` の `845c658ed9b9acb64177a6f5ccab273f84d82457` |
-| `CARIDY_EVIDENCE` | `index.js`、`LICENSE` | `caridy/intl-datetimeformat-pattern` の `079a7bcb88a3f3cc253fc1f024b3420fd9e0dd92` |
-| `LOCKED_FORMATJS` | `icu-messageformat-parser/lib/`、`icu-skeleton-parser/lib/` | npm の `@formatjs/icu-messageformat-parser@2.11.4` と `@formatjs/icu-skeleton-parser@1.8.16` |
+| `UNICODE_INPUTS` | `GraphemeBreakProperty-17.0.0.txt`, `UNICODE-LICENSE-V3.txt` | `dab2709cbea876ec702b6cb150921e8e611e4891` of `unicode-org/unicodetools` |
+| `LOCKED_FIND_CLUSTER_BREAK` | `@marijn/find-cluster-break@1.0.4` from npm, unpacked | npm registry |
+| `FORMATJS_EVIDENCE` | `cldr-46/timeData.json`, `cldr-46/LICENSE` | `46.0.0` of `unicode-org/cldr-json`, `cldr-json/cldr-core/` |
+| `FORMATJS_EVIDENCE` | `unicode-13.0.0/PropList.txt`, `unicode-13.0.0/UnicodeData.txt`, `UNICODE-13-ORIGINAL-2020-LICENSE.evidence.txt` | `845c658ed9b9acb64177a6f5ccab273f84d82457` of `unicode-org/unicodetools` |
+| `CARIDY_EVIDENCE` | `index.js`, `LICENSE` | `079a7bcb88a3f3cc253fc1f024b3420fd9e0dd92` of `caridy/intl-datetimeformat-pattern` |
+| `LOCKED_FORMATJS` | `icu-messageformat-parser/lib/`, `icu-skeleton-parser/lib/` | `@formatjs/icu-messageformat-parser@2.11.4` and `@formatjs/icu-skeleton-parser@1.8.16` from npm |
 
-Unicode 13.0.0 の完全な `PropList.txt` と `UnicodeData.txt`、ロック済みパッケージから取り出した生成済みモジュール 4 件は、
-通知用アーカイブに検証時と同じバイトで含めます。
+The complete `PropList.txt` and `UnicodeData.txt` of Unicode 13.0.0, and the 4 generated modules taken from the locked packages,
+go into the notice archive with the same bytes as in the verification.
 
 ```bash
 python3 -I -B scripts/release/arm64-console-notices-test.py \
@@ -38,34 +38,34 @@ python3 -I -B scripts/release/stage-arm64-console-notices.py "$RAW_RUNTIME" \
   --locked-formatjs "$LOCKED_FORMATJS" --dry-run
 ```
 
-通常の外部ソース収集は、元の通知を固定しているため、修正済みではなく `RAW_RUNTIME` で行います。
-最終候補への梱包は、同じコマンドで `--dry-run` の代わりに次を指定します。
+The normal collection of external source pins the original notices, so it runs with `RAW_RUNTIME` and not with the corrected ones.
+To package the final candidate, use the same command with these options in place of `--dry-run`.
 
 ```bash
 --base-recipes "$REVIEWED_BASE_RECIPES" --base-recipes-sha256 "$REVIEWED_BASE_SHA256" \
 --output "$RUNNER_TEMP/arm64-console-notices"
 ```
 
-- `runtime-overlay/` の通知 2 つと、生成された場合は `bundle-digests.json` を最終候補の `runtime/` に重ねる。元のビルドは上書きしない。バンドルの記録では CSS 通知のハッシュだけを更新する。
-- `build-recipes.tar.gz` は、元の通知と 2 段階の中間通知、データ・ライセンス・生成手順を収めた `console-notices/console-notice-sources.tar` と、別途レビューした `reviewed-build-recipes.tar.gz` を順に含む。配布時の最上位パスは増えない。
-- `console-notice-receipt.json` はコンソール通知の記録である。配布リクエストや対応ソース全体のレビューは生成しない。
+- Lay the 2 notices in `runtime-overlay/`, and `bundle-digests.json` if it was generated, over `runtime/` of the final candidate. The original build is not overwritten. In the bundle record, only the hash of the CSS notice changes.
+- `build-recipes.tar.gz` holds, in this order, `console-notices/console-notice-sources.tar`, with the original notices, the intermediate notices of two stages, the data, the licenses and the generation steps, and `reviewed-build-recipes.tar.gz`, which is reviewed separately. The release gets no further top-level paths.
+- `console-notice-receipt.json` is the record of the console notices. It creates no release request and no review of the corresponding source as a whole.
 
-別途レビューした手順アーカイブがまだない場合、そのオプションを省略すると通知の根拠だけを組み立てます。
-最終候補に必要な `sources/build-recipes.tar.gz` は作りません。
+If there is no separately reviewed recipe archive yet, leave that option out, and only the grounds of the notices are assembled.
+The `sources/build-recipes.tar.gz` that the final candidate needs is not made then.
 
-指定された手順アーカイブは、SHA-256 の一致に加え、順序付きの通常ファイルだけを収めた正規化 USTAR として
-最後まで走査します。これはコンテナ形式の確認です。必須のビルド手順やすべての対応ソースが揃っているかは、
-実際のファイル一覧を固定して別途確認します。通知の出力やテスト用アーカイブは、配布可否の根拠にしません。
+The given recipe archive must match its SHA-256, and it is read to the end as a normalized USTAR that holds only regular files in order.
+This checks the container format. Whether the required build recipes and all corresponding source are there
+is confirmed separately, by pinning the real list of files. The output of the notices and test archives are no grounds for deciding whether something may be distributed.
 
-## 保管した入力だけで通知を再生成する
+## Generate the notices again from the stored inputs alone
 
-元の調査ディレクトリは不要です。信頼済みの製品チェックアウトから、同じ未修正の Simulator ビルドと通知用アーカイブを指定します。
+The original working directory is not needed. From a trusted checkout of the product, give the same uncorrected Simulator build and the notice archive.
 
 ```bash
 python3 -I -B scripts/release/stage-arm64-console-notices.py "$RAW_RUNTIME" \
   --replay "$SCOPED_NOTICE_SOURCES_TAR"
 ```
 
-アーカイブ内のスクリプトは実行せず、製品側のスクリプトで各入力と収録済みデータを照合します。
-通知と証拠アーカイブを再生成し、元の証拠アーカイブとバイト単位で一致したときだけ検証結果を返します。
-通知の範囲外のソース確認は引き続き別です。
+It runs no script from the archive; the product's own script compares each input with the included data.
+It generates the notices and the evidence archive again, and returns a result only when the evidence archive equals the original byte for byte.
+Checking source outside the scope of these notices remains separate.
