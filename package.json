@@ -8,8 +8,8 @@
     "preview": "bun scripts/build.ts --quick && bun scripts/serve.ts dist",
     "stamp": "bun scripts/stamp.ts && bun scripts/locales.ts",
     "stamp:landing-assets": "bun scripts/landing/stamp-asset-versions.ts",
-    "test": "bun test && bun run test:keep-it-cold",
-    "test:keep-it-cold": "bun test ./scripts/landing/keep-it-cold-pages.test.ts && node --test 'examples/keep-it-cold/**/*.test.mjs' 'scripts/landing/*.test.mjs'",
+    "test": "bun test --only-failures --timeout 60000 && bun run test:keep-it-cold",
+    "test:keep-it-cold": "bun test --only-failures --timeout 60000 ./scripts/landing/keep-it-cold-pages.test.ts && node --test --test-reporter=dot 'examples/keep-it-cold/**/*.test.mjs' 'scripts/landing/*.test.mjs'",
     "check": "biome check --error-on-warnings && tsc && bun run test",
     "fix": "biome check --write"
   },

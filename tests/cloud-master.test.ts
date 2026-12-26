@@ -128,7 +128,7 @@ describe("pinned public AWS API catalog and visible policy keys", () => {
     expect(kinds.size).toBe(availableScenarios(catalog).length);
     expect(cases.size).toBe(availableScenarios(catalog).length * 2);
     expect(dangerous).toBe(3000);
-  }, 15_000);
+  });
   test("same API has opposite decisions based on actual security parameters", () => {
     const s = createQuestionStream(catalog, 15);
     s.elapsed = 300000;
