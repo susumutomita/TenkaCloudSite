@@ -1,28 +1,28 @@
-# 64 ビット上級編を組み立てて、遊んで、測る
+# Building, playing and measuring the 64-bit advanced exercise
 
-公開前の候補を、固定した TenkaCloud と Simulator のコミットから組み立てる手順です。最後まで遊べることを確かめたのと同じファイルのサイズと SHA-256 を測ります。
-成果物のアップロード、公開、再配布の承認はしません。秘密情報も使いません。
+These steps assemble a candidate, before publication, from pinned commits of TenkaCloud and the Simulator. They measure the size and SHA-256 of the same files that were confirmed to be playable to the end.
+They do not upload or publish anything, and do not approve redistribution. They use no secrets.
 
-Ubuntu 22.04 の ARM64 ランナーに、次の 4 つを変更のない状態でチェックアウトして使います。Go はタグの有無で Simulator のバイナリを変えるため、タグは取得しません。
+On an Ubuntu 22.04 ARM64 runner, check out these four without changes. Do not fetch tags: with them, Go builds a different Simulator binary.
 
-| ディレクトリ | 内容 |
+| Directory | Content |
 | --- | --- |
-| `product` | 測る TenkaCloud のコミット |
-| `simulator` | 測る TenkaCloudSimulator のコミット |
-| `unkernel-pinned` | `pithings/unkernel` の `8c60aa603a3e57e385b2abc7217702faf9a6cf81` |
-| `source-kit` | レビュー済みの計測キットがある TenkaCloud の `d8a6094d516d78b81c71dab8ea68ed96f34aef95` |
+| `product` | The TenkaCloud commit to measure |
+| `simulator` | The TenkaCloudSimulator commit to measure |
+| `unkernel-pinned` | `8c60aa603a3e57e385b2abc7217702faf9a6cf81` of `pithings/unkernel` |
+| `source-kit` | `d8a6094d516d78b81c71dab8ea68ed96f34aef95` of TenkaCloud, which has the reviewed measuring kit |
 
-| 順番 | スクリプト | すること |
+| Order | Script | What it does |
 | --- | --- | --- |
-| 1 | `build-inputs.sh` | Simulator、ゲスト用プログラム、コンソールを組み立て、固定した外部ファイルを取得する |
-| 2 | `stage.sh` | 固定した Debian パッケージからディスクを 2 回作り、一致を確かめて、本番と同じ配置にする |
-| 3 | `play.sh` | 本物の Pages Function とサンドボックス付きの Chromium で、復旧、設定の読み戻し、再挑戦まで遊ぶ |
-| 4 | `measure-sources.sh` | 同じビルドに対応する、署名付きの Debian ソースと上流のソースを集めて測る |
+| 1 | `build-inputs.sh` | Builds the Simulator, the programs for the guest and the console, and fetches the pinned external files |
+| 2 | `stage.sh` | Builds the disk twice from the pinned Debian packages, confirms that both are the same, and lays everything out as on the live site |
+| 3 | `play.sh` | Plays with the real Pages Function and a sandboxed Chromium: recovery, reading the settings back, and another attempt |
+| 4 | `measure-sources.sh` | Collects and measures the signed Debian source and the upstream source that belong to the same build |
 
-遊ぶ手順は、封印済みアーカイブの検証と同じ [`journey.mjs`](../arm64-practice-bridge/journey.mjs) です。片方だけで通る候補を作らないためです。
+The play uses the same [`journey.mjs`](../arm64-practice-bridge/journey.mjs) as the verification of the sealed archive. This way no candidate passes in only one of them.
 
-`measure-sources.sh` は、元の計測キットを変更せずに、`derive-source-kit.py` で今のコミット用のキットを作ります。
-元のキットから変わる値は `source-kit-changes.json` に書いたものと、呼び出し側が渡すペイロードの固定値だけです。
-Simulator を更新するときは、`go.sum`、リンクされた Go モジュール、通知、コンソールの 4 ファイルを測り直してこのファイルを更新します。値が実物と違うと、計測は途中で止まります。
+`measure-sources.sh` leaves the original measuring kit unchanged and uses `derive-source-kit.py` to make a kit for the current commits.
+Only the values written in `source-kit-changes.json`, and the pinned payload values that the caller passes, differ from the original kit.
+When you update the Simulator, measure `go.sum`, the linked Go modules, the notices and the 4 console files again and update this file. If a value differs from the real one, the measurement stops.
 
-`report.py` は、測ったファイルのサイズと SHA-256 だけを表示します。
+`report.py` prints only the size and SHA-256 of the measured files.

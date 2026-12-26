@@ -55,7 +55,7 @@ Verified all 14 slides at 1440 × 900 and 390 × 844: logo images loaded, no hor
 
 The owner asked for the 60-second introduction in this deck. It is added as the last Appendix slide (Appendix 11 / 11, slide 15) so the four main slides and the existing Appendix order are unchanged. The Appendix labels, the footer count and the deck test were updated from 10 to 11.
 
-The slide reuses the LP copy at `../videos/lp/tenkacloud-60s.mp4` rather than a second file. Its fine print repeats the scope stated on the Simulator slide: published and still under development, Hello World only, no Docker and no real AWS deployment. [Capture conditions](recorded-demo.md#60-second-introduction).
+The slide reuses the LP copy at `../videos/lp/tenkacloud-60s.mp4` rather than a second file. Its fine print repeats the scope stated on the Simulator slide: published and still under development, Hello World only, no Docker and no real AWS deployment. [Capture conditions](bootcamp4-recorded-demo.md#60-second-introduction).
 
 On 2026-11-11 the introduction video was replaced with the 61-second cut, and the list and fine print on the slide were rewritten to match it. The checks below were rerun against the new file.
 

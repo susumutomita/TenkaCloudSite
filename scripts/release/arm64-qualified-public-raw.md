@@ -1,65 +1,65 @@
-# Keep It Cold ARM64 の検証済み素材を同じランナーで用意する
+# Preparing the verified ARM64 materials of Keep It Cold on one runner
 
-この手順は素材を一時ディレクトリに揃えるところまでです。Actions artifact の保管、公開、ARM64 への切り替えは行いません。既存の上級編には触れません。
+These steps go only as far as collecting the materials in a temporary directory. They do not store an Actions artifact, publish anything or switch to ARM64. The existing advanced exercise is not touched.
 
-## 検証済みの実行と、そこから取れないもの
+## The verified run, and what cannot be taken from it
 
-[ARM64 実機の計測](https://github.com/susumutomita/TenkaCloud/actions/runs/51733925079/job/159929069289)では同じディスクを 2 回ビルドし、通常の上級編入口から Chromium で最後まで通しました。CLI での読み戻しと再挑戦も確認しました。署名付き外部ソースの計測も同じ実行です。これらは公開版の確認ではありません。
+In the [measurement on real ARM64](https://github.com/susumutomita/TenkaCloud/actions/runs/51733925079/job/159929069289), the same disk was built twice and the exercise was played to the end in Chromium from its normal entrance. Reading back with the CLI and another attempt were confirmed too. The signed external source was measured in the same run. None of this checks a published edition.
 
-手順は、固定した product 自身の [`arm64-practice-qualification/`](./arm64-practice-qualification/README.md) にあるスクリプトです。以前の検証で使ったワークフローは、履歴としてだけ残します。
+The steps are the scripts in [`arm64-practice-qualification/`](./arm64-practice-qualification/README.md) of the pinned product itself. The workflow used for the earlier verification is kept only as history.
 
-計測が残すのは、ログに出したサイズと SHA-256 だけです。ランタイム、分割ディスク、849,029,120 B の外部入力アーカイブはアップロードしていません。過去の artifact に名前を付け直しても、転送元にはなりません。
+The measurement leaves only the sizes and SHA-256 values in the log. The runtime, the split disk and the external input archive of 849,029,120 B were not uploaded. Giving a past artifact another name does not make it a source for the transfer.
 
-## 何を、どこで再現するか
+## What is reproduced, and where
 
-`ubuntu-22.04-arm` の 1 つの検証ジョブに、別々の変更のない checkout を置きます。
+One verification job on `ubuntu-22.04-arm` has these separate checkouts, all unchanged.
 
-| checkout | コミット | ツリーまたは役割 |
+| Checkout | Commit | Tree or role |
 | --- | --- | --- |
 | product | 2ebc47f73efeb0c64a046bfcd17d2872534838e9 | 2d58a0a27dee876a40ca37424bb0094bf8353087 |
 | simulator | 973896b36a80c047bd3c44669c37824b53f008e0 | 4c5b8ec46574e9ca0ba3a04e5034c84f536d65b6 |
-| unkernel-pinned | 8c60aa603a3e57e385b2abc7217702faf9a6cf81 | ノーマルの Debian ゲストとビルドレシピ |
-| source-kit | d8a6094d516d78b81c71dab8ea68ed96f34aef95 | 署名検証と入力アーカイブ収集 |
-| packager | 独立レビューで固定 | 対応ソースと最終構成を組み立てるコード。実際にビルドした product とは区別 |
+| unkernel-pinned | 8c60aa603a3e57e385b2abc7217702faf9a6cf81 | The normal Debian guest and its build recipe |
+| source-kit | d8a6094d516d78b81c71dab8ea68ed96f34aef95 | Signature check and collection of the input archive |
+| packager | Pinned by the independent review | The code that assembles the corresponding source and the final layout. Kept apart from the product that was really built |
 
-product の以下の 4 つのスクリプトを順に使用します。後続にいつも進む条件は付けず、各ステップに失敗したら生データを作りません。
+The following 4 scripts of product are used in this order. No later step is set to run always, and if a step fails, no raw data is made.
 
-1. `build-inputs.sh`: Simulator、ゲスト用プログラム、コンソールの組み立てと、固定した外部ファイルの取得
-2. `stage.sh`: Debian CLI 入りディスクの 2 回の組み立てと、本番と同じ配置
-3. `play.sh`: 実際の Pages の応答の確認と、サンドボックス付き Chromium での通しプレイ
-4. `measure-sources.sh`: 上で遊んだものと同じビルドに対応する、署名付きソースの計測
+1. `build-inputs.sh`: builds the Simulator, the programs for the guest and the console, and fetches the pinned external files
+2. `stage.sh`: builds the disk with the Debian CLI twice, and lays everything out as on the live site
+3. `play.sh`: checks the real responses of Pages and plays to the end in a sandboxed Chromium
+4. `measure-sources.sh`: measures the signed source that belongs to the same build as the one just played
 
-checkout の認証情報を保持しません。Node は実測した v24.24.0 に固定し、Go 1.26.12、npm 11.21.3、Python 3.10.12、gpgv 2.2.27、Zig 0.16.0、mkfs.erofs 1.9.4 と、原文の入力ハッシュを確認します。通常の防御ハンズオンをループバックだけで通します。実 AWS、公開 Pages、利用者のブラウザにはアクセスしません。
+The checkouts keep no credentials. Node is pinned to the measured v24.24.0, and Go 1.26.12, npm 11.21.3, Python 3.10.12, gpgv 2.2.27, Zig 0.16.0, mkfs.erofs 1.9.4 and the hashes of the original inputs are checked. The normal defensive exercise runs over loopback only. It accesses no real AWS, no public Pages and no visitor's browser.
 
-署名付きソースの計測は、補正前のコンソールで実行します。計測後に [コンソール通知とビルド手順](./arm64-console-notices.md)に従い補正した通知を別のディレクトリに作ります。最終候補では JS、CSS、その他の実行ファイルを差し替えません。
+The signed source is measured with the console before its correction. After the measurement, the corrected notices are made in another directory, following the [console notices and build recipes](./arm64-console-notices.md). The JS, the CSS and the other executables are not replaced in the final candidate.
 
-`THIRD-PARTY-NOTICES.txt` は、Unkernel の通知をそのまま残し、[書かれていない部品の表示](./arm64-third-party-additions.md)を後ろに足します。ステージングは、この 2 つをつないだ内容と 1 バイトでも違えば止まります。
+`THIRD-PARTY-NOTICES.txt` keeps Unkernel's notices as they are, followed by the [notices of the parts they do not mention](./arm64-third-party-additions.md). Staging stops if the file differs by a single byte from these two joined together.
 
 ~~~bash
 cat "$RAW_RUNTIME/THIRD-PARTY-NOTICES.txt" scripts/release/arm64-third-party-additions.md \
   > "$REVIEWED_INPUTS/runtime-overlay/THIRD-PARTY-NOTICES.txt"
 ~~~
 
-## 作るフォルダ
+## Folders to make
 
-| ステージする場所 | 実ファイル |
+| Where it is staged | The real file |
 | --- | --- |
-| inputs/runtime/ | 同じランナーの cold-stock/site/keep-it-cold/practice/arm64-e2e-proof/。通知 3 件と、必要なら対応する bundle-digests.json だけを、レビューされた runtime-overlay/ から読む |
-| inputs/disk/ | cold-stock/site/keep-it-cold/arm64-disk-manifest.json と同じ場所の arm64-parts/。112,340,992 B の実ディスクをパーツ順に検証 |
-| inputs/sources/external-inputs.tar | 同じランナーに 1 つだけ作られる cold-arm64-source-only.*/external-inputs.tar。署名付き 556 件 |
-| inputs/sources/guest-dpkg.tsv | 同じランナーの cold-stock/debian-qa/after-1.tsv |
-| inputs/sources/build-recipes.tar.gz | 別レシピでレビューした同一候補のビルド手順と通知原文のアーカイブ。証拠用アーカイブのリネームは不可 |
-| inputs/sources/remaining-sources.tar.gz と inputs/sources/README.md | [素材の独立レビュー](./arm64-practice-materials.md)に従って完成した追加の対応ソースと再構築手順 |
-| review.json、browser-package-lock.json | 同じ候補用の独立レビューと、Playwright 1.62.0、Wrangler 4.173.1 だけをトップレベル依存に置く独立レビュー済み npm lock |
+| inputs/runtime/ | cold-stock/site/keep-it-cold/practice/arm64-e2e-proof/ on the same runner. Only the 3 notices, and the matching bundle-digests.json if needed, are read from the reviewed runtime-overlay/ |
+| inputs/disk/ | cold-stock/site/keep-it-cold/arm64-disk-manifest.json and arm64-parts/ beside it. The real disk of 112,340,992 B is verified in the order of its parts |
+| inputs/sources/external-inputs.tar | cold-arm64-source-only.*/external-inputs.tar, of which the same runner makes exactly one. 556 signed items |
+| inputs/sources/guest-dpkg.tsv | cold-stock/debian-qa/after-1.tsv on the same runner |
+| inputs/sources/build-recipes.tar.gz | The archive with the build recipes and the original notices of the same candidate, reviewed with its own recipe. Renaming an archive of evidence is not allowed |
+| inputs/sources/remaining-sources.tar.gz and inputs/sources/README.md | The further corresponding source and the steps for rebuilding, completed according to the [independent review of the materials](./arm64-practice-materials.md) |
+| review.json, browser-package-lock.json | The independent review for the same candidate, and an independently reviewed npm lock whose only top-level dependencies are Playwright 1.62.0 and Wrangler 4.173.1 |
 
-TenkaCloud と TenkaCloudSimulator の主ソースアーカイブは、このフォルダへ入れません。後続の素材ジョブが固定 Git ツリーから作ります。レビューは主ソース 2 点もバイト数・ハッシュで固定します。署名付きソースの計測だけでは再配布を許可しません。
+The main source archives of TenkaCloud and TenkaCloudSimulator do not go into this folder. The later materials job makes them from the pinned Git trees. The review pins the sizes and hashes of these 2 main sources too. Measuring the signed source alone does not permit redistribution.
 
-独立レビューで format 1、scope: stage-independently-reviewed-arm64-public-raw、redistribution: independently-reviewed-public-actions-artifacts、packagerCommit、packagerTree、baseRecipeReviewSha256、remainingInventorySha256、closureReviewSha256、toolsLockSha256 と expected.reviewSha256 を固定します。これは最終公開承認とは別です。レビューに添えた同じファイルからその場でハッシュを計算し、独立承認に代用しないでください。承認 JSON が固定するコミットには、その承認 JSON 自体を含めません。
+The independent review pins format 1, scope: stage-independently-reviewed-arm64-public-raw, redistribution: independently-reviewed-public-actions-artifacts, packagerCommit, packagerTree, baseRecipeReviewSha256, remainingInventorySha256, closureReviewSha256, toolsLockSha256 and expected.reviewSha256. It is separate from the final approval for publishing. Do not calculate a hash on the spot from the same file that came with the review and use it in place of an independent approval. The commit that the approval JSON pins does not contain the approval JSON itself.
 
-レビュー済みディレクトリには上表の review.json、browser-package-lock.json、runtime-overlay/ と sources/ の 3 ファイルを用意してください。新しい出力先には、空き容量としてレビュー済みファイルの合計と 64 MiB の余裕が必要です。新しい出力先はチェックアウトの外に置きます。Git が無視するディレクトリも例外にしません。
-素材の検証には、分割したランタイム 7 点とディスクのハッシュ、外部アーカイブ内の CPython 用ソース 6 点の照合を含みます。
-Linux の上書きしないリネームを使い、すべての照合が成功した場合だけ出力を置きます。
-同名の出力がある場合や、ファイルシステムがこの操作に対応しない場合は失敗として扱います。以下は素材収集の後、アップロードなしで実行するコマンドです。
+In the reviewed directory, prepare review.json, browser-package-lock.json, runtime-overlay/ and the 3 files of sources/ from the table above. The new output needs free space for all reviewed files together plus a margin of 64 MiB. Put it outside the checkouts. A directory that Git ignores is no exception.
+The verification of the materials includes the hashes of the 7 split runtime files and the disk, and compares the 6 source files for CPython in the external archive.
+It uses Linux's rename that does not overwrite, and puts the output in place only when every comparison succeeded.
+If output of the same name exists, or the file system does not support this operation, it counts as a failure. The following commands run after the materials were collected, without uploading.
 
 ~~~bash
 set -euo pipefail
@@ -72,31 +72,31 @@ env -i PATH="$PATH" LC_ALL=C TZ=UTC python3 -I -B \
   "$DETACHED_RAW_STAGING_APPROVAL" "$APPROVAL_SHA256" "$RUNNER_TEMP/keep-it-cold-arm64-raw"
 ~~~
 
-この出力はローカルの素材フォルダです。既存の materializer に渡すための将来の artifact は、同じリポジトリの保護された main への workflow_dispatch、`ubuntu-22.04-arm`、独立承認を使う専用の Environment、新しい不変のワークフロー・ソースが必要です。専用の公開可能素材だけを、アーティファクト名 keep-it-cold-arm64-qualified-public-raw、成功したステップ名 Retain only approved public raw materials として転送します。この段階も別のレビュー対象です。公開リポジトリの artifact は非公開保管庫ではありません。この文書・スクリプトはそのステップを追加せず、ID・保管 ZIP のハッシュ、後続の sealed 候補・本番承認も生成しません。
+The output is a local folder with the materials. A future artifact to hand to the existing materializer needs a workflow_dispatch on the protected main of the same repository, `ubuntu-22.04-arm`, a dedicated Environment with independent approval, and a new unchangeable workflow and source. It would transfer only the materials that can be public, under the artifact name keep-it-cold-arm64-qualified-public-raw and with the successful step name Retain only approved public raw materials. That stage is a separate subject of review. The artifacts of a public repository are not private storage. This document and script do not add that step, and create neither an ID, the hash of a stored ZIP, a later sealed candidate nor an approval for the live site.
 
-## 保護された main の検証ワークフロー
+## The verification workflow on the protected main
 
-arm64-practice-qualified-inputs.yml は手動実行専用です。通常の PR や push はネイティブビルドを起動しません。通常の CI が実行するのは、取得なしの契約テストだけです。
+arm64-practice-qualified-inputs.yml is started only by hand. A normal pull request or push does not start the native build. The normal CI runs only its contract tests, which fetch nothing.
 
-メンテナーは保護された main と独立した承認者に制限した Environment **keep-it-cold-arm64-raw-qualification** を先に用意します。自己承認とバイパスは許可しません。リポジトリ変数 ARM64_RAW_QUALIFICATION_MAIN_SHA に、構成をレビューした main の SHA を登録した場合だけジョブが対象になります。この変更は Environment や変数を設定しません。
+A maintainer first prepares the Environment **keep-it-cold-arm64-raw-qualification**, restricted to the protected main and an independent reviewer. Neither self-approval nor a bypass is allowed. The job becomes eligible only when the repository variable ARM64_RAW_QUALIFICATION_MAIN_SHA holds the SHA of main whose setup was reviewed. This change sets neither the Environment nor the variable.
 
-デフォルトの stage_reviewed=false では、同じ Jammy ARM64 イメージ、通常の上級編、CLI の読み戻しと再挑戦、署名付きソースの計測を順に実行します。実行するのは、固定したコミットの product にある 4 つのスクリプトだけです。いずれかが失敗した場合、後続のステージングには進みません。この検証が証明するのは ARM64 ホスト上で動く ARM64 ゲストです。同じ候補を x86_64 ホストで確認する試験は、候補を封印した後に別途必要です。
+With the default stage_reviewed=false, it runs in order the same Jammy ARM64 image, the normal advanced exercise, reading back with the CLI and another attempt, and the measurement of the signed source. It runs only the 4 scripts in product at the pinned commit. If one of them fails, it does not go on to staging. This verification proves an ARM64 guest running on an ARM64 host. Testing the same candidate on an x86_64 host is needed separately, after the candidate is sealed.
 
-結果の要約にはファイル名・サイズ・SHA-256 だけを記録します。実行ログには検証段階、クリアタイム、失敗時の診断が残ります。ソースもログもアーティファクトには含めません。元の npm install は、実行時に間接依存のバージョンを解決します。この手順ではブラウザーツールの全依存を固定していません。ディスクとランタイムは実物のハッシュを照合します。通知を補正する前のランタイムを計測するので、最終レビューでは補正した通知の固定値を使います。配布用のソースや承認用資料は自動生成しません。
+The summary records only file names, sizes and SHA-256 values. The run's log keeps the stages of the verification, the clear time and diagnostics of failures. Neither the source nor the logs go into an artifact. The original npm install resolves the versions of indirect dependencies when it runs, so these steps do not pin every dependency of the browser tools. The disk and the runtime are compared by the hash of the real files. The runtime is measured before the notices are corrected, so the final review uses the pinned values of the corrected notices. The source for the release and the approval documents are not generated automatically.
 
-### レビュー済み素材を一時保存する場合のみ
+### Only when reviewed materials are stored temporarily
 
-stage_reviewed=true には、下記のレビュー済み補助 ZIP が必要です。生の ARM64 候補も、封印済みの候補も入力しません。先にデフォルトの検証で素材のハッシュを取り、対応ソースの充足性と公に渡せる条件を担当者が判断します。この順序なら、候補の ZIP がまだ存在しなくてもレビューを始められます。
+stage_reviewed=true needs the reviewed supplement ZIP described below. Neither the raw ARM64 candidate nor a sealed candidate is an input. First take the hashes of the materials with the default verification; then the person responsible decides whether the corresponding source is complete and on what terms it may be public. In this order, the review can start before the candidate's ZIP exists.
 
-補助 ZIP のメンバーは、上表の review.json、browser-package-lock.json、補正した通知 3 件、その通知を使うビルド手順、追加の対応ソース、再構築手順だけです。レビューに含めた場合は、補正後の bundle-digests.json も入れます。パスは runtime-overlay/ と sources/ 以下の表記に従い、ディレクトリエントリやログ、秘密、ランタイムの実体、ディスクを含めません。
+The supplement ZIP holds only review.json and browser-package-lock.json from the table above, the 3 corrected notices, the build recipes that use those notices, the further corresponding source and the steps for rebuilding. If the review covers it, the corrected bundle-digests.json is included too. The paths follow the notation under runtime-overlay/ and sources/. It contains no directory entries, logs, secrets, runtime files or disk.
 
-実際に再配布できる補助 ZIP が完成した場合だけ、独立した承認者が以下を固定します。
+Only when a supplement ZIP that may really be redistributed is complete does an independent reviewer pin the following.
 
-- 補助 ZIP をこのリポジトリの公開可能な入力として保管する。タグは keep-it-cold-review-supplement- に ZIP の SHA-256 を続け、アセット名には同じ文字列と .zip を使う。ワークフローはこの固定名から読み取るだけで、アセットやタグを作成しない。
-- ARM64_RAW_SUPPLEMENT_APPROVAL に format: 1、scope: reviewed-arm64-qualification-supplement-only、前節の承認を入れた rawApproval、ZIP の bytes と sha256 を入れた supplement を設定する。
-- ARM64_RAW_SUPPLEMENT_APPROVAL_SHA256 には、外部から確定した承認 JSON の SHA-256 を設定する。承認も ZIP の固定値もない場合、ネイティブビルドを始める前に止まる。
+- Store the supplement ZIP as a public input of this repository. The tag is keep-it-cold-review-supplement- followed by the SHA-256 of the ZIP, and the asset name is the same string with .zip. The workflow only reads from this fixed name and creates neither the asset nor the tag.
+- Set ARM64_RAW_SUPPLEMENT_APPROVAL to format: 1, scope: reviewed-arm64-qualification-supplement-only, rawApproval with the approval of the previous section, and supplement with the bytes and sha256 of the ZIP.
+- Set ARM64_RAW_SUPPLEMENT_APPROVAL_SHA256 to the SHA-256 of the approval JSON, settled from outside. Without the approval and the pinned values of the ZIP, it stops before the native build starts.
 
-補助 ZIP の実物は未確認です。これまでの計測の記録、352 件の暫定ソース一覧、既存のフォールバック用アセットでは代用できません。再ビルド前には、承認された ZIP の公開メタデータだけを確認します。ブラウザー検証に承認、トークン、補助 ZIP は渡しません。
-ブラウザー検証後に Environment から元の承認と SHA-256 を再度受け取り、その承認に一致する ZIP を取得します。
-作業ディレクトリのファイルを承認の代わりには使いません。最後に分割ディスクを順番どおりに読み、Debian CLI の通知も含めて検証済みハッシュと照合します。
-このワークフローには素材を保管するステップがないため、出力は実行後に消えます。後続の素材ジョブが認める GitHub Actions の転送を使うには、独立した再配布承認のあとに、その固定ステップを別途レビューします。これを本番への切り替えや公開成功として扱いません。
+No real supplement ZIP has been checked. The records of the measurements so far, the provisional list of 352 source files and the existing fallback assets do not replace it. Before building again, only the public metadata of the approved ZIP is checked. The browser verification receives no approval, token or supplement ZIP.
+After the browser verification, the original approval and its SHA-256 are taken from the Environment again, and the ZIP that matches the approval is fetched.
+Files in the working directory are not used in place of the approval. At the end, the split disk is read in order and compared with the verified hash, the Debian CLI's notices included.
+This workflow has no step that stores the materials, so the output disappears after the run. To use the GitHub Actions transfer that the later materials job accepts, that fixed step is reviewed separately, after an independent approval of the redistribution. Do not treat this as a switch of the live site or as a successful publication.

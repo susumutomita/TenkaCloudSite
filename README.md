@@ -1,49 +1,51 @@
-# TenkaCloud の Web サイト
+**English** | [日本語](README.ja.md)
 
-[tenkacloud.com](https://tenkacloud.com/?lang=ja) のソースです。トップページ、料金、発表資料、ブラウザゲーム、演習「Keep It Cold」を置いています。アプリ本体は [TenkaCloud](https://github.com/susumutomita/TenkaCloud) にあります。
+# The TenkaCloud website
 
-## 見る
+Source of [tenkacloud.com](https://tenkacloud.com/): the landing page, pricing, talks, browser games and the exercise "Keep It Cold". The application itself is in [TenkaCloud](https://github.com/susumutomita/TenkaCloud).
 
-[Bun](https://bun.sh) 1.4.4 を用意します。
+## Look at it
+
+Install [Bun](https://bun.sh) 1.4.4.
 
 ```sh
 bun install
 bun run preview
 ```
 
-`http://127.0.0.1:4610/` を開きます。デモと Keep It Cold は含みません。
+Open `http://127.0.0.1:4610/`. The demos and Keep It Cold are not part of this preview.
 
-## 直す
+## Change it
 
-| 直したいもの | 場所 |
+| To change | Go to |
 | --- | --- |
-| トップページと料金 | 構成は `public/index.html` と `public/pricing.html`、日英の文は `public/app.js`、見た目は `public/styles/`。英語版 `*.en.html` は `bun run stamp` が作る |
-| 発表資料 | `public/presentations/` の一覧と、資料ごとのフォルダ |
-| ゲーム | `public/cloud-master/`、`mail-detective/`、`stop-the-leak/`、`trace-lab/`、`work-dm/` |
-| Keep It Cold | 演習は `examples/keep-it-cold/`、サイトへの組み込みは `scripts/landing/`、仮想マシンの配布は `scripts/release/`([手順](scripts/release/practice-release.md)) |
-| マニュアル | TenkaCloud の `docs/site/`。直したあとで `tenkacloud.json` のコミットを進める |
+| Landing page and pricing | Structure in `public/index.html` and `public/pricing.html`, Japanese and English text in `public/app.js`, styles in `public/styles/`. `bun run stamp` writes the English pages, `*.en.html` |
+| Talks | The list in `public/presentations/`, and one folder for each talk |
+| Games | `public/cloud-master/`, `mail-detective/`, `stop-the-leak/`, `trace-lab/`, `work-dm/` |
+| Keep It Cold | The exercise in `examples/keep-it-cold/`, its place on the site in `scripts/landing/`, the virtual machine's release in `scripts/release/` ([steps](scripts/release/practice-release.md)) |
+| Manuals | `docs/site/` in TenkaCloud. After changing them there, move the commit in `tenkacloud.json` forward |
 
-文、CSS、JavaScript、動画を変えたら `bun run stamp` を実行します。読み込む側のアドレスに内容のハッシュが入り、古いファイルと混ざらなくなります。
+After changing text, CSS, JavaScript or a video, run `bun run stamp`. It puts a hash of the content into the addresses that load the file, so that a browser never mixes old and new files.
 
-commit の前に `bun run check` を通します。日本語と英語の構成の一致、料金と特定商取引法の表示の一致、すべてのリンク先の存在なども調べます。Keep It Cold のテストには [Node.js](https://nodejs.org) も使います。
+Run `bun run check` before you commit. Among other things it checks that the Japanese and English pages have the same structure, that the prices agree with the legal page, and that every link leads somewhere. The tests of Keep It Cold also need [Node.js](https://nodejs.org).
 
-## 公開する
+## Publish it
 
-`main` に push すると、Cloudflare Pages がこのリポジトリをビルドして公開します。ほかのブランチはプレビューになります。コマンドからはデプロイしません。
+When a pull request is merged into `main`, Cloudflare Pages builds this repository and publishes it. Other branches become previews. Nothing is deployed from the command line.
 
-| 設定 | 値 |
+| Setting | Value |
 | --- | --- |
-| プロジェクト名 | `tenkacloud-www`(`wrangler.toml` の `name` と同じにします) |
-| 環境変数 | なし。Bun と Node.js の版は `mise.toml` と `.nvmrc` に書いてあります |
-| ビルドコマンド | `bun install --frozen-lockfile && bun run build` |
-| 出力フォルダ | `dist`(`wrangler.toml` に書いてあります) |
+| Project name | `tenkacloud-www` (the same as `name` in `wrangler.toml`) |
+| Environment variables | None. The versions of Bun and Node.js are in `mise.toml` and `.nvmrc` |
+| Build command | `bun install --frozen-lockfile && bun run build` |
+| Output folder | `dist` (written in `wrangler.toml`) |
 
-`bun run build` はテストのあと、`tenkacloud.json` に書いたコミットの TenkaCloud を取得します。そこからマニュアルと、開催者画面と参加者画面のデモを作り、`public/` と合わせます。Keep It Cold はこのリポジトリのソースと、公開済みの仮想マシンから作ります。これには Go と Node.js を使います。行き先のないリンクが 1 つでもあれば、公開せずに止まります。
+`bun run build` runs the tests and then fetches TenkaCloud at the commit in `tenkacloud.json`. From it, it builds the manuals and the demos of the organizer and participant screens, and joins them with `public/`. It builds Keep It Cold from the source in this repository and the published virtual machine, which needs Go and Node.js. If a single link leads nowhere, it stops without publishing.
 
-## 記録
+## Records
 
-動画の収録条件と確認の記録は `records/` にあります。
+`records/` holds the recording conditions of the videos and the notes of what was checked.
 
-## ライセンス
+## License
 
-[Apache License 2.0](LICENSE)。
+[Apache License 2.0](LICENSE).

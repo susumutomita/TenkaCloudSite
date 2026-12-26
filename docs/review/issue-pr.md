@@ -1,22 +1,21 @@
-# Issue と PR の書き方
+# Issue and pull request guide
 
-## 共通
-- 最初の1〜2文で、だれが、何をしようとして、何に困るかを書く。直し方や質問から始めない。
-- 略語や番号より先に機能名を書き、元の Issue・仕様・コードにリンクする。
-- 1件につき1つの話。独立して直せるものは分ける。
-- どこがどう変わるかを書く。日数は根拠があるときだけ。確かめていないことは「未確認」。
-- 普通の操作か、実際の記録や依頼があるかを確かめる。記録が見つからなければ「確認できた記録なし」と書く。意図的な攻撃への対策は分け、非公開の脆弱性は既存のセキュリティ窓口に連絡する。
-- AI の会話やセッションへのリンクは本文に入れない。必要な中身を本文に書く。
+- In the first one or two sentences, name the person affected, what they are trying to do, and what prevents it. Do not start with a solution or a question.
+- Name and link the feature before using an abbreviation or number. Keep one outcome per Issue or PR.
+- Describe exactly what changes and what does not. Cite observed behavior or the request, say when evidence is missing, and label unverified work. Do not guess at timelines. Keep deliberate attacks and private security reports separate.
+- Do not link AI conversations or sessions. Write the relevant information in the Issue or PR.
 
-## 人が確認する場所
-1. Issue: 作業担当は、当事者またはメンテナーに「問題・対象範囲・できるようになること」を確認してもらい、Issue に文で残す。未確認なら下書きの調査まで。チェック欄の自己申告を承認として扱わない。
-2. PR: メンテナーは Issue の確認記録、本文の冒頭、実際の操作と結果、未確認事項を読んで承認する。UI 変更では変更前と変更後を確認する。変更が入ったら該当箇所を再確認する。
+## Human review
 
-## GitHub の強制設定
-テンプレートと `Issue / PR format` は書式を検査する。意味・事実・人の確認は判断しない。GitHub のフォームを経ない API 作成もあるので、Issue 作成そのものを止める仕組みではない。未確認の Issue を作業に入れない判断はメンテナーが行う。
+1. A maintainer or the affected person confirms the issue, scope, and expected outcome in the issue before implementation begins. Self-attestation does not count.
+2. A maintainer checks that record and reviews the PR text, affected behavior, actual test results, and unverified items. Review before and after images for UI changes. Revisit the approval after substantive changes.
 
-導入 PR を確認した後、既存の必須チェックを残したまま `main` に `Issue / PR format` を追加する。GitHub Rulesets で PR 必須、承認1件以上、新コミットで承認破棄、最新のレビュー可能な push を push した本人以外が承認、回避権限なしを設定する。Merge Queue を使う場合はチェックの対応を確認してから必須化する。
+## GitHub rules
 
-承認者のアカウントはエージェントに貸さない。個人アカウントでエージェントが PR を出すと本人はその PR を承認できない。投稿・push 用の別の GitHub App またはアカウントを使うか、別の人がレビューする。GitHub が `User` と表示するだけでは人による承認の証明にならない。
+The shared Japanese form and PR template are the intake format across TenkaCloud repositories. The format job checks structure, not meaning or the identity of a reviewer. GitHub's API can create an issue without the form; maintainers should not start such work until it is ready.
 
-導入完了の確認: 内容不足のPRが落ち、修正後にチェックだけが通り、独立した承認が付くまでマージできないことを安全な対象で確認する。過去の Issue は参照に残し、進める分だけ書式に整える。
+After reviewing the setup PR, require the `Issue / PR format` check on `main` without removing existing checks. Require an approval, dismiss stale reviews after new commits, require approval of the latest reviewable push from someone other than the pusher, and remove bypass access. Verify compatibility separately before using a merge queue.
+
+Keep reviewer credentials away from agents. An agent acting as a maintainer's GitHub user prevents the maintainer from approving the resulting PR. Use a distinct posting and push identity or an independent human reviewer.
+
+Test the rollout with a safe PR: a broken format fails, fixing it clears only the format gate, and merging remains blocked until an independent approver reviews it.

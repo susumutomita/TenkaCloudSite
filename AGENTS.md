@@ -1,12 +1,13 @@
-# このリポジトリの規則
+# Rules of this repository
 
-- アプリの仕様はここで決めません。TenkaCloud の `main` で確かめた動作だけを書きます。確かめていないことは、確かめていないと書きます。
-- 日本語と英語のページは同じ構成にします。片方だけを直しません。
-- 料金を変えるときは、料金ページと特定商取引法の表示を同じ PR で直します。
-- 発表資料に、話す人だけが読むメモを入れません。
-- `public/stop-the-leak/access-policy.mjs` は TenkaCloudChallenge のファイルそのものです。整形もしません。
-- commit の前に `bun run check` を通します。テストを通すためだけに弱めません。
+- This repository does not decide how the application behaves. Describe only behaviour that was confirmed on TenkaCloud's `main`. Say so where something was not confirmed.
+- Keep the Japanese and English pages the same in structure. Never change only one of them.
+- When a price changes, change the pricing page and the legal page in the same pull request.
+- Put no notes that only the speaker should read into a talk.
+- `public/stop-the-leak/access-policy.mjs` is TenkaCloudChallenge's own file, unchanged. Do not even format it.
+- Write documents in English. A `README.ja.md` is the Japanese version of the `README.md` beside it; change both together.
+- Run `bun run check` before you commit. Do not weaken a test only to make it pass.
 
-## Issue と PR
+## Issues and pull requests
 
-[Issue と PR の書き方](docs/review/issue-pr.md)に従う。Issue は人が問題と範囲を確認してから実装に進め、PR は本文を書式チェックと人の承認に出す。既存の検証を省略しない。
+Follow the [Issue and pull request guide](docs/review/issue-pr.md). Wait for a human to confirm the issue and scope before implementation. Submit the PR for a format check and human approval without skipping the existing project checks.
