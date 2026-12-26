@@ -4,7 +4,5 @@
 - 日本語と英語のページは同じ構成にします。片方だけを直しません。
 - 料金を変えるときは、料金ページと特定商取引法の表示を同じ PR で直します。
 - 発表資料に、話す人だけが読むメモを入れません。
-- トップページの問題は、訪問者がボタンを押すまで読み込みません。解いた内容を外へ送りません。
-- `public/exercise/` を手で直しません。`bun run refresh:exercise` で作り直します。
 - `public/stop-the-leak/access-policy.mjs` は TenkaCloudChallenge のファイルそのものです。整形もしません。
 - commit の前に `bun run check` を通します。テストを通すためだけに弱めません。
