@@ -34,7 +34,7 @@ commit の前に `bun run check` を通します。日本語と英語の構成�
 | 設定 | 値 |
 | --- | --- |
 | プロジェクト名 | `tenkacloud-www`(`wrangler.toml` の `name` と同じにします) |
-| 環境変数 | `BUN_VERSION` = `1.4.4` |
+| 環境変数 | なし。Bun と Node.js の版は `mise.toml` と `.nvmrc` に書いてあります |
 | ビルドコマンド | `bun install --frozen-lockfile && bun run build` |
 | 出力フォルダ | `dist`(`wrangler.toml` に書いてあります) |
 
