@@ -1,16 +1,16 @@
-import { tr } from "./i18n.js?v=58bd3d7819";
-import { formatSurvival } from "./time.js?v=58bd3d7819";
+import { tr } from "./i18n.js?v=cf94cc81f4";
+import { formatSurvival } from "./time.js?v=cf94cc81f4";
 
-const PREVIEW_ORIGIN = "https://feat-cloud-master-game.tenkacloud-www.pages.dev";
+const PREVIEW_ORIGIN = "https://tenkacloud.com";
 const PRODUCTION_HOSTS = new Set([
   "tenkacloud.com",
   "www.tenkacloud.com",
-  "tenkacloud-www.pages.dev",
+  "tenkacloud-site.pages.dev",
 ]);
 export function buildShare(state, currentLocation, locale = "ja") {
   const hostname = currentLocation.hostname;
   const production = PRODUCTION_HOSTS.has(hostname);
-  const preview = /^[a-z0-9-]+\.tenkacloud-www\.pages\.dev$/u.test(hostname);
+  const preview = /^[a-z0-9-]+\.tenkacloud-site\.pages\.dev$/u.test(hostname);
   const url = `${production || preview ? `https://${hostname}` : PREVIEW_ORIGIN}/cloud-master/${locale === "en" ? "?lang=en" : ""}`;
   const score = Number.isFinite(state.score) ? Math.max(0, Math.floor(state.score)) : 0;
   const survival = formatSurvival(state.elapsed, locale);

@@ -33,6 +33,8 @@ Cloudflare Pages がこのリポジトリをビルドします。
 
 | 設定 | 値 |
 | --- | --- |
+| プロジェクト名 | `tenkacloud-site`(`wrangler.toml` の `name` と同じにします) |
+| 環境変数 | `BUN_VERSION` = `1.4.4` |
 | ビルドコマンド | `bun install --frozen-lockfile && bun run build` |
 | 出力フォルダ | `dist`(`wrangler.toml` に書いてあります) |
 

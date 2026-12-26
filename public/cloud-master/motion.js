@@ -1,4 +1,4 @@
-import { CARD_GAP } from "./layout.js?v=58bd3d7819";
+import { CARD_GAP } from "./layout.js?v=cf94cc81f4";
 
 // New arrivals queue behind older cards without moving those cards.
 // After a removal, ease toward the independent trajectory while respecting expiry.

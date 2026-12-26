@@ -1,5 +1,5 @@
-import { loadCatalog } from "./api-catalog.js?v=58bd3d7819";
-import { CORRECT_PER_LEVEL, lessonForLevel } from "./curriculum.js?v=58bd3d7819";
+import { loadCatalog } from "./api-catalog.js?v=cf94cc81f4";
+import { CORRECT_PER_LEVEL, lessonForLevel } from "./curriculum.js?v=cf94cc81f4";
 import {
   collect,
   createGame,
@@ -13,18 +13,18 @@ import {
   showLesson,
   start,
   tickInput,
-} from "./engine.js?v=58bd3d7819";
-import { explanationCard } from "./explanation.js?v=58bd3d7819";
-import { decisionFact, reasonDuration, reviewEntries } from "./feedback.js?v=58bd3d7819";
-import { formatCount, getLocale, setLocale, tr } from "./i18n.js?v=58bd3d7819";
-import { CARD_GAP, fieldCapacity } from "./layout.js?v=58bd3d7819";
-import { flowPositions } from "./motion.js?v=58bd3d7819";
-import { lessonNotice } from "./notices.js?v=58bd3d7819";
-import { clearSlices, pulseCombo, sliceCard } from "./paper-cut.js?v=58bd3d7819";
-import { createPaperSound } from "./paper-sound.js?v=58bd3d7819";
-import { loadQuestionLocale, questionView } from "./question-locales.js?v=58bd3d7819";
-import { buildShare } from "./share.js?v=58bd3d7819";
-import { formatSurvival } from "./time.js?v=58bd3d7819";
+} from "./engine.js?v=cf94cc81f4";
+import { explanationCard } from "./explanation.js?v=cf94cc81f4";
+import { decisionFact, reasonDuration, reviewEntries } from "./feedback.js?v=cf94cc81f4";
+import { formatCount, getLocale, setLocale, tr } from "./i18n.js?v=cf94cc81f4";
+import { CARD_GAP, fieldCapacity } from "./layout.js?v=cf94cc81f4";
+import { flowPositions } from "./motion.js?v=cf94cc81f4";
+import { lessonNotice } from "./notices.js?v=cf94cc81f4";
+import { clearSlices, pulseCombo, sliceCard } from "./paper-cut.js?v=cf94cc81f4";
+import { createPaperSound } from "./paper-sound.js?v=cf94cc81f4";
+import { loadQuestionLocale, questionView } from "./question-locales.js?v=cf94cc81f4";
+import { buildShare } from "./share.js?v=cf94cc81f4";
+import { formatSurvival } from "./time.js?v=cf94cc81f4";
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
