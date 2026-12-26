@@ -164,4 +164,4 @@ test("correct-only0–300s visible-play models reach varied GuardDuty topics and
       for (let seed = 0; seed < 8; seed++) repeats.push(simulate(config, reaction, seed));
     expect(repeats.reduce((a, b) => a + b, 0) / repeats.length).toBeLessThan(0.25);
   }
-}, 15_000);
+});

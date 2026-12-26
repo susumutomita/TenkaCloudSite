@@ -75,7 +75,7 @@ test("unseen judgment structures are preferred among fresh varied candidates,the
     firstOrders.add(Array.from({ length: 12 }, () => nextQuestion(s).scenarioId).join());
   }
   expect(firstOrders.size).toBeGreaterThan(8);
-}, 15_000);
+});
 test("exhausted seen sets and cooldowns recycle the introduced pool without stopping or losing balance", () => {
   const s = learned();
   s.seenScenarios = new Set(all.map((x) => x.id));
