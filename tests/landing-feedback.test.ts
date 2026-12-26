@@ -18,6 +18,14 @@ function assertClickTargets(window: DOMWindow, gallery: Element) {
 }
 
 describe("clickable exercise scenes and clear first impressions", () => {
+  it("keeps the video id in every YouTube watch link", () => {
+    for (const name of ["index.html", "index.en.html", "app.js"]) {
+      const links = read(name).match(/https:\/\/www\.youtube\.com\/watch[^"'&<\s]*/g) ?? [];
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) expect(new URL(link).searchParams.get("v")).toMatch(/^[\w-]{11}$/);
+    }
+  });
+
   it("never lets hidden-until-found panels intercept a selected link", () => {
     const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
     const { window } = dom;
@@ -43,10 +51,13 @@ describe("clickable exercise scenes and clear first impressions", () => {
     window.close();
   });
   for (const name of ["index.html", "index.en.html"]) {
-    it(`${name} leads with the first exercise, then the real film, and leaves only a pricing link`, () => {
+    it(`${name} leads with the real film, and leaves only a pricing link`, () => {
       const doc = new JSDOM(read(name)).window.document;
       const sections = [...doc.querySelectorAll("main > section")].map((e) => e.id);
-      expect(sections.slice(0, 4)).toEqual(["platform", "first-exercise", "film", "how-it-works"]);
+      expect(sections.slice(0, 3)).toEqual(["platform", "film", "how-it-works"]);
+      for (const id of ["first-exercise", "environments", "use-cases"])
+        expect(doc.getElementById(id), id).toBeNull();
+      expect(doc.querySelector(".nav-links")?.textContent).not.toMatch(/活用例|Use cases/);
       expect(doc.querySelectorAll("#film video[controls]")).toHaveLength(1);
       expect(doc.querySelector("#film video source")?.getAttribute("src")).toContain(
         "tenkacloud-60s.mp4?v=",
@@ -74,8 +85,7 @@ it("keeps every primary English heading translated after copy changes", () => {
   const doc = new JSDOM(read("index.en.html")).window.document;
   for (const selector of [
     ".hero h1",
-    "#first-exercise-title",
-    "#environments-title",
+    "#practice-question-title",
     "#film-title",
     "#workflow-title",
     "#why h2",

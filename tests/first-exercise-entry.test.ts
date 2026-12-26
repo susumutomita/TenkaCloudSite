@@ -12,66 +12,23 @@ describe("the landing page's way into the first exercise", () => {
   for (const locale of ["ja", "en"] as const) {
     const { document } = new JSDOM(read(PAGES[locale])).window;
 
-    it(`${locale} leads every exercise link to the playable page in the same language`, () => {
+    it(`${locale} leads to the playable page in the same language`, () => {
       const links = [...document.querySelectorAll('[data-cta="first-exercise"]')];
-      expect(links.length).toBeGreaterThan(2);
-      for (const link of links)
-        expect(link.getAttribute("href")).toBe(
-          locale === "ja" ? "./stop-the-leak/?lang=ja" : "./stop-the-leak/en/",
-        );
-      expect(existsSync(join(landing, "stop-the-leak/index.html"))).toBe(true);
-      expect(read("stop-the-leak/app.js")).toContain("#environments");
-      expect(document.getElementById("environments")).not.toBeNull();
-    });
-
-    it(`${locale} offers the short silent recording and real before and after screens`, () => {
-      const video = document.querySelector(`#first-exercise video.only-${locale}`);
-      expect(video?.hasAttribute("controls")).toBe(true);
-      expect(video?.hasAttribute("playsinline")).toBe(true);
-      expect(video?.querySelector("source")?.getAttribute("src")).toStartWith(
-        `/videos/lp/stop-the-leak.${locale}.mp4?v=`,
-      );
-      const images = [...document.querySelectorAll(`.hero img.only-${locale}`)].map((image) =>
-        image.getAttribute("src"),
-      );
-      expect(images).toEqual([
-        `./assets/stop-the-leak/leak.${locale}.jpg`,
-        `./assets/stop-the-leak/fixed.${locale}.jpg`,
+      expect(links.map((link) => link.getAttribute("href"))).toEqual([
+        locale === "ja" ? "./stop-the-leak/?lang=ja" : "./stop-the-leak/en/",
       ]);
-      for (const path of [...images, video?.getAttribute("poster")])
-        expect(existsSync(join(landing, path ?? "missing"))).toBe(true);
-      expect(document.getElementById("first-exercise")?.textContent).toMatch(
-        locale === "ja"
-          ? /人が解くのにかかる時間を示すものではありません/
-          : /does not show how long a person needs/,
-      );
-      expect(document.getElementById("first-exercise")?.textContent).toMatch(
-        locale === "ja"
-          ? /すでに見られた情報は取り戻せません/
-          : /already seen cannot be taken back/,
-      );
+      expect(links[0]?.closest("#examples")).not.toBeNull();
+      expect(existsSync(join(landing, "stop-the-leak/index.html"))).toBe(true);
     });
 
-    it(`${locale} separates needs, cost and checked scope of the browser, Simulator and AWS`, () => {
-      const section = document.getElementById("environments");
-      const columns = [...(section?.querySelectorAll(".platform-environment") ?? [])];
-      expect(columns.map((column) => column.querySelectorAll("dt").length)).toEqual([5, 5, 5]);
-      const [browser, simulator, aws] = columns.map((column) => column.textContent);
-      expect(browser).toMatch(locale === "ja" ? /タブの中のプログラム/ : /inside the open tab/);
-      expect(simulator).toMatch(locale === "ja" ? /開発中/ : /in development/);
-      expect(aws).toMatch(locale === "ja" ? /利用料がかかります/ : /AWS charges/);
-      expect(section?.textContent).toMatch(
-        locale === "ja" ? /まだ提供していません/ : /not offered/,
+    it(`${locale} has no link to a section that is not on the page`, () => {
+      const targets = [...document.querySelectorAll('a[href^="#"]')].map((link) =>
+        (link.getAttribute("href") ?? "").slice(1),
       );
-      expect(section?.textContent).not.toMatch(/完全無料|completely free/iu);
+      expect(targets.length).toBeGreaterThan(3);
+      expect(targets.filter((id) => !document.getElementById(id))).toEqual([]);
     });
   }
-
-  it("shows each recording and screen only on the page of its language", () => {
-    expect(read("styles/platform.css")).toContain(
-      ":root:lang(en) .only-ja, :root:lang(ja) .only-en { display: none !important; }",
-    );
-  });
 
   it("keeps a recording record that matches the published files", () => {
     const record = readFileSync(join(landing, "../records/stop-the-leak.md"), "utf8");

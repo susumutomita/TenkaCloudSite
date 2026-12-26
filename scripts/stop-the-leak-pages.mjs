@@ -42,7 +42,6 @@ export function generateExercisePage(locale) {
   set("#home", "href", "/index.en.html");
   set("#games", "href", "/portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Den");
   set("#next-host", "href", "/docs/getting-started/index.en.html#local-start");
-  set("#next-compare", "href", "/index.en.html#environments");
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = copy[node.dataset.t];
   // This page is one directory deeper than its source.
   for (const [selector, attribute] of [

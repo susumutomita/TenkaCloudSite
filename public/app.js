@@ -3,9 +3,9 @@
     ja: {
       title: "TenkaCloud | AWSクラウド実戦演習・競技プラットフォーム",
       description:
-        "他人の住所が見えてしまう架空のサイトをブラウザーだけで直す1問を公開しています。TenkaCloudはローカルとクラウドで演習を開くOSSの競技基盤です。対応する実行環境と検証状況は運営ガイドで確認できます。",
+        "TenkaCloudはローカルとクラウドで開催するOSSの競技基盤です。チーム、問題、得点を共通の画面で管理します。対応する実行環境と検証状況は運営ガイドで確認できます。",
       socialDescription:
-        "情報漏洩を自分で止める1問がブラウザーだけで試せます。ローカルとクラウドで演習を開催するApache 2.0のOSS競技基盤です。",
+        "ローカルとクラウドで開催するApache 2.0のOSS競技基盤。対応する問題、実行環境、費用と検証状況は運営ガイドで確認できます。",
       canonical: "https://tenkacloud.com/?lang=ja",
       locale: "ja_JP",
       alternateLocale: "en_US",
@@ -17,9 +17,9 @@
     en: {
       title: "TenkaCloud | Open-source, self-hosted cloud game days and CTFs",
       description:
-        "Practice the incident before it pages you. Fix a fictional data leak in your browser, then host GameDay-style cloud drills and CTF challenges from a laptop or in the cloud. Apache 2.0.",
+        "TenkaCloud is an open-source platform for local and cloud competitions. Manage teams, problems and scores in shared consoles; check the guide for supported runtimes and verification status.",
       socialDescription:
-        "Fix a fictional data leak in your browser, no signup. Then host GameDay-style cloud drills and CTFs from a laptop or in the cloud. Apache 2.0.",
+        "Host local and cloud competitions with shared consoles for teams, problems and scores. Check current runtime support, costs and verification status.",
       canonical: "https://tenkacloud.com/index.en.html",
       locale: "en_US",
       alternateLocale: "ja_JP",
@@ -133,7 +133,6 @@
       "platform.gameDayLink": "クラウド障害対応訓練（ゲームデイ）の始め方",
       "nav.product": "プロダクト",
       "nav.games": "ゲームで学ぶ",
-      "nav.useCases": "活用例",
       "nav.problems": "問題",
       "nav.extend": "問題を作る",
       "nav.docs": "ドキュメント",
@@ -196,92 +195,26 @@
       "platform.customFirstLabel": "企業ポリシーに沿った演習",
       "platform.customFirst": "社内ルールに沿った設定や判断を問題を解きながら確認。",
       "platform.customGuide": "問題の作り方を見る →",
-      "firstExercise.href": "./stop-the-leak/?lang=ja",
-      "firstExercise.watch": "▶ 先に実際の画面を見る（約30秒・音なし）",
-      "firstExercise.title":
-        '<span class="copy-phrase">他人の情報が見える。</span><span class="copy-phrase">直して、確かめる。</span>',
-      "firstExercise.lead":
-        "はじめての人から中級のエンジニアまで。専門用語を知らなくても、何が危険かを画面で見るところから始められます。",
-      "firstExercise.step1Title": "他人の住所が見える",
-      "firstExercise.step1Body":
-        "会員Aでログインしたまま番号を変えると、会員Bの住所と連絡先まで開けてしまいます。",
-      "firstExercise.step2Title": "原因のルールを直す",
-      "firstExercise.step2Body":
-        "情報を返してよい相手を選び直します。サイトを止めるだけの直し方では合格しません。",
-      "firstExercise.step3Title": "本人は使えるか確かめる",
-      "firstExercise.step3Body":
-        "他人は断られ、本人はこれまでどおり開ける。新しく作った情報でも確かめて、はじめて合格です。",
-      "firstExercise.filmNote":
-        "この1問の実際の画面です。操作はスクリプトが行い、待ち時間を短くしています。人が解くのにかかる時間を示すものではありません。",
-      "firstExercise.limit":
-        "直して止まるのは、これからの閲覧です。すでに見られた情報は取り戻せません。",
-      "platform.whyPersonLabel": "個人なら",
-      "platform.whyPersonTitle": "手を動かして、調査と対処を練習できる。",
-      "platform.whyPersonBody": "原因を探す、直す、確かめる。この順番を何度でも繰り返せます。",
-      "platform.whyTeamLabel": "企業なら",
-      "platform.whyTeamTitle": "今いる人が、経験を積む機会を増やせる。",
-      "platform.whyTeamBody":
-        "同じ問題にチームで取り組み、回答と得点を見ながら振り返れます。専門家の代わりや安全の保証になるものではありません。",
-      "environments.title":
-        '<span class="copy-phrase">どこで試すかで、</span><span class="copy-phrase">必要なものが違います。</span>',
-      "environments.lead":
-        "最初の1問は、選ぶだけで進められる簡略版です。コマンドやクラウドを操作する演習は、主催者が用意した環境で行います。",
-      "environments.runs": "動くもの",
-      "environments.needs": "必要なもの",
-      "environments.cost": "費用",
-      "environments.checked": "確認したこと",
-      "environments.open": "まだ確認していないこと",
-      "environments.browserTitle": "ブラウザーの1問",
-      "environments.browserRuns":
-        "このサイトのページだけ。サーバーの役も、開いたタブの中のプログラムが務めます。",
-      "environments.browserNeeds": "ブラウザーだけ。登録、インストール、AWS アカウントは不要です。",
-      "environments.browserCost": "利用料はありません。端末と通信の費用は自分で負担します。",
-      "environments.browserChecked":
-        "正しい直し方だけが合格し、全員を断る、サイトを止めるなどの直し方は合格しないこと。パソコンとスマートフォンの画面幅で、Chromium を使って確認しました。",
-      "environments.browserOpen": "スマートフォンの実機と、初めての人が解くのにかかる時間。",
-      "environments.browserLink": "この1問をやってみる →",
-      "environments.simulatorTitle": "TenkaCloud Simulator（開発中）",
-      "environments.simulatorRuns":
-        "AWS の一部の操作をまねるプログラム。自分のパソコンで動き、実 AWS にはつながりません。",
-      "environments.simulatorNeeds":
-        "macOS か Linux のパソコン（Windows は WSL2）。AWS アカウントは不要です。",
-      "environments.simulatorCost":
-        "AWS の利用料はかかりません。パソコンや準備・運営の手間まで無料になるという意味ではありません。",
-      "environments.simulatorChecked":
-        "TenkaCloud とつなぎ、「Hello World」の1問を正解まで操作した記録があります（2026年11月）。",
-      "environments.simulatorOpen":
-        "ほかの問題との組み合わせ。使える操作は一部に限られます。ブラウザーの1問は Simulator を使っていません。",
-      "environments.simulatorLink": "Simulator の対応範囲を見る ↗",
-      "environments.awsTitle": "実 AWS",
-      "environments.awsRuns": "主催者の AWS アカウントに作る本物の環境。",
-      "environments.awsNeeds":
-        "主催者の AWS アカウントと事前の設定。参加者は主催者の招待から入ります。",
-      "environments.awsCost": "使った分の AWS 利用料がかかります。終わったら環境の撤収が必要です。",
-      "environments.awsChecked":
-        "確認した範囲は問題の種類ごとに違います。「実行状況」の表にまとめています。",
-      "environments.awsOpen":
-        "いまの版を実 AWS で通した大会。開催の前に、主催者によるリハーサルが必要です。",
-      "environments.awsLink": "実行状況の表を見る →",
-      "environments.awsHref": "./docs/reference/runtime-matrix/",
-      "environments.other":
-        "このほかに、主催者のパソコンの Docker で開く問題もあります（AWS アカウント不要）。Google Cloud、Azure、さくらのクラウドを使う演習は開発中です。大会での動作を確認できていないため、まだ提供していません。",
-      "platform.sceneBefore": "直す前",
-      "platform.sceneAfter": "直したあと",
       "platform.eyebrow": "TenkaCloud / OSS の演習・競技プラットフォーム",
       "platform.h1a":
-        '<span class="motion-line">ニュースで聞く</span><span class="motion-line">情報漏洩を</span>',
-      "platform.h1b": "自分で体験する。",
+        '<span class="motion-line">クラウドと</span><span class="motion-line">セキュリティを</span>',
+      "platform.h1b": "実践で学ぶ。",
       "platform.definition":
-        "他人の住所が見えてしまう架空のサイトを自分の手で直す1問です。TenkaCloud は、こうした演習を開ける OSS 基盤です。",
-      "platform.primary": "この1問をやってみる →",
-      "platform.primaryNote": "登録・インストール・AWS アカウント不要。データはすべて架空です。",
-      "platform.choose": "ほかのゲーム・演習を見る ↓",
-      "platform.preview": "この1問の実際の画面",
+        "自分たちの問題で、環境を動かして学ぶ OSS 基盤。演習の開催から回答・採点まで、ひとつにつながります。",
+      "platform.primary": "1分の紹介動画を見る ↓",
+      "platform.primaryNote": "参加・開催・Simulatorを実際の画面で紹介",
+      "platform.choose": "ゲームで基礎を学ぶ・演習を始める ↓",
+      "platform.sceneQuests": "問題に挑む",
+      "platform.sceneScores": "演習を開く",
+      "platform.preview": "ローカル環境で収録した操作画面",
+      "platform.questionEyebrow": "たとえば、情報漏えい。",
+      "platform.questionLead":
+        "情報漏えいも、クラウドの構築・運用も。さまざまな課題を手を動かして学べます。",
       "platform.whyEyebrow": "なぜ、実践なのか",
       "platform.whyTitle":
         '<span class="copy-phrase">クラウドの設定変更を</span><span class="copy-phrase">本番の前に練習する。</span>',
       "platform.whyLead":
-        "何が危険かを知っていても、自分で原因を探して直せるとは限りません。失敗してもよい場所で試し、結果を見て、もう一度直せます。",
+        "セキュリティは必要。でも何から始めればいい？ 経験者は少なく、頼るには費用もかかる。教科書で学んだことを安全な演習の中で試し、結果から学び直せる場所が必要です。",
       "platform.chooseStep": "問題に挑む",
       "platform.chooseStepBody":
         "主催者が、受講者と目的に合う問題を選びます。基礎ゲーム、Challenge、Battle で学び方を変えられます。",
@@ -333,19 +266,21 @@
         "ローカル開催は AWS アカウント不要。Docker 問題の条件やクラウド開催は起動ガイドで確認できます。",
       "platform.feeNote":
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
-      "platform.exampleEyebrow": "しくみの図解",
+      "platform.exampleEyebrow": "情報漏えいの一例",
       "platform.exampleTitle":
-        '<span class="copy-phrase">他人のデータが見える。</span><span class="copy-phrase">そのしくみを図で見る。</span>',
+        '<span class="copy-phrase">他人のデータが見える。</span><span class="copy-phrase">認可バグを試す。</span>',
+      "platform.exampleHref": "./stop-the-leak/?lang=ja",
+      "platform.exampleLink": "ブラウザーで自分で直してみる →",
       "platform.exampleLead":
-        "最初の1問と同じ不備が起こるしくみを図の動きで説明します。自分で直して確かめたいときは、最初の1問へ進んでください。",
-      "platform.caseSummary": "情報漏洩のしくみを画面で見る",
+        "ユーザーIDを変えて別人の架空データを表示し、所有者チェックで遮断する仕組みを試します。",
+      "platform.caseSummary": "情報漏えいの仕組みを画面で見る",
       "platform.backToTry": "デモ・ゲーム・開催方法を見る ↑",
       "platform.hostEyebrow": "参加者と主催者",
       "platform.hostTitle":
         '<span class="copy-phrase">構築・運用を学ぶ。</span><span class="copy-phrase">自社で演習を開く。</span>',
       "platform.hostLead":
         "参加者は問題に集中。主催者は、イベント・チーム・問題・得点・進捗をひとつの基盤で管理します。公開問題を選ぶことも、独自教材を組み込むこともできます。ローカルと AWS の対応範囲・検証状況は、問題ごとのガイドで確認できます。",
-      "platform.featuresSummary": "運営機能・競技形式・活用例を詳しく見る",
+      "platform.featuresSummary": "運営機能・競技形式を詳しく見る",
       "platform.resourcesSummary": "教材を作る・AI で始める・本で読む",
       "platform.supportEyebrow": "始め方と費用",
       "platform.supportTitle": "費用とサポート。",
@@ -357,7 +292,11 @@
       "platform.finalBody":
         "Simulatorや実環境で、クラウドの構築・設定・トラブル対応を練習。自社のサービスに合わせた演習も作れます。",
       "platform.finalLink": "ゲームで基礎から始める →",
+      "hero.h1a": "ニュースで聞く情報漏えい、",
+      "hero.h1b": "どうやって起こるの？",
+      "hero.tagline": "3分で体験する、セキュリティインシデント。",
       "incident.skip": "本文へ移動",
+      "incident.enter": "漏えいの仕組みを見てみる ↓",
       "incident.title": "たった1つの ID が、境界を越える。",
       "incident.notice": "説明用のローカル演出 · 全データ架空 · 採点付き演習ではありません",
       "incident.boundary": "サーバー側の境界",
@@ -376,18 +315,32 @@
       "incident.next": "ID を1つ変えてみる ↓",
       "incident.step2Title": "ID を変えただけで、<br>他人の情報が見えた。",
       "incident.step2":
-        "1042 → 1043。所有者を確認しないサーバーは、別人の架空の個人情報まで返してしまいます。URL を隠すだけでは、この漏洩は止まりません。",
-      "incident.impact": "漏洩しているのは、別の人の個人情報です。",
-      "incident.step3Title": "止めるのは漏洩。<br>サービスは止めない。",
+        "1042 → 1043。所有者を確認しないサーバーは、別人の架空の個人情報まで返してしまいます。URL を隠すだけでは、この漏えいは止まりません。",
+      "incident.impact": "漏えいしているのは、別の人の個人情報です。",
+      "incident.step3Title": "止めるのは漏えい。<br>サービスは止めない。",
       "incident.step3":
         "サーバー側で、ログインしたユーザーとデータの所有者を照合。自分の情報は 200、他人の情報は 403。全員を遮断するだけでは正解ではありません。左右の ID を切り替えて、両方を確かめてください。",
+      "incident.outroTitle": "「知っている」を<br>「止められる」へ。",
+      "incident.outro":
+        "セキュリティは必要。でも、何から始めればいい？ 経験者は少なく、頼むには費用もかかる。教科書だけでは埋まらない実践との距離を安全で低コストなシミュレーターや実環境での体験で縮めます。",
       "incident.development":
         "この画面は仕組みを説明するためのデモです。架空のデータを使い、採点は行いません。",
+      "incident.demo": "現在公開中の操作デモを見る ↗",
+      "incident.demoNote": "問題を開き、回答する流れを試せます。上の説明画面とは別のデモです。",
+      "hero.preview": "開発中の体験 · 3分は目標時間",
+      "hero.sub": "漏えいの仕組みを知り、手を動かして止めてみよう。",
+      "hero.vibe":
+        "<strong>最初の1問を準備中です。</strong> 他人の架空の顧客情報が見えてしまう。設定を直し、他人は読めず本人は使えることを確かめる演習です。所要時間は未検証で、まだプレーできません。",
+      "hero.quest_meta": "現在公開中 · ブラウザ操作デモ · 登録不要",
+      "hero.quest_badge": "ブラウザ体験版",
+      "hero.quest_diff": "インストール不要",
+      "hero.quest_title": "演習の流れを試してみる。",
       "hero.quest_desc":
         "問題を開いて接続先を確認し、回答を提出する操作デモです。実環境への攻撃・修復を行うものではありません。",
+      "hero.quest_cta": "現在の操作デモを見る",
       "hero.startHref": "/docs/getting-started/#local-start",
       "hero.cta_demo": "起動ガイドへ →",
-      "hero.cta_video": "全体を1分で見る ↗",
+      "hero.cta_video": "▶ 1分で見る",
       "hero.host_prefix": "主催者の方へ:",
       "hero.cta_host": "開催ガイド",
       "hero.hostHref": "./docs/manual/organizer/",
@@ -482,35 +435,6 @@
       "aud.c.more": "問題を作る",
       "aud.c.moreHref": "./docs/manual/problem-author/",
 
-      "uc.eyebrow": "企業での活用",
-      "uc.h2": "セキュリティ研修をゲームにする。",
-      "uc.loop": "遊ぶ → 気づく → また挑む",
-      "uc.lead":
-        "得点や結果を振り返り、次の演習で試す。ゲームとして何度も挑みたくなる体験で、知識の定着につなげることを目指します。",
-      "uc.a.role": "全社員 / 非エンジニア",
-      "uc.a.h": "だまされる場面を体験で学ぶ。",
-      "uc.a.p":
-        "フィッシングやソーシャルエンジニアリングなど、自社で起きそうな場面を問題にして、チームで解きながら気づきを共有します。参加者はブラウザで参加でき、TenkaCloud のインストールは不要です。",
-      "uc.b.role": "新任エンジニア",
-      "uc.b.h": "簡単な問題から、実践へ。",
-      "uc.b.p":
-        "問題文とヒントを読み、答えを提出する短いChallengeから。調査や環境操作を伴う課題まで、主催者が受講者に合わせて問題を選べます。",
-      "uc.c.role": "SRE / SOC",
-      "uc.c.h": "障害・インシデント対応を訓練する。",
-      "uc.c.p":
-        "障害対応や攻防の Battle 問題で、チームで状況を判断して手を動かす訓練ができます。スコアの推移から、どこで詰まったかを振り返れます。",
-      "uc.d.role": "社内イベント",
-      "uc.d.h": "部門横断の CTF を社内で。",
-      "uc.d.p":
-        "大会・チーム・問題・得点を主催者画面で管理し、参加者にはチームごとのキーや招待リンクを渡します。スコアボードで順位を全員で共有します。",
-      "uc.d.more": "運営ガイド",
-      "uc.d.moreHref": "./docs/manual/organizer/",
-      "uc.e.role": "社内ネットワーク",
-      "uc.e.h": "PC 1 台から、社内で開催。",
-      "uc.e.p":
-        "ローカル開催は SQLite で動き、AWS アカウントは不要です。LAN や Tailscale 越しに別の端末から参加できます。接続条件と Docker 問題の利用条件は起動ガイドで確認してください。",
-      "uc.e.more": "起動ガイド",
-      "uc.e.moreHref": "/docs/getting-started/#local-start",
       "mailGame.roles":
         "競技への参加は主催者の招待から。ローカル／クラウドは主催者が選ぶ開催方式です。",
       "mailGame.join": "競技に参加する →",
@@ -522,10 +446,6 @@
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
       "mailGame.cta": "ゲーム一覧へ →",
       "mailGame.href": "./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja",
-      "uc.f.role": "定着の確認",
-      "uc.f.h": "繰り返して、定着を確かめる。",
-      "uc.f.p":
-        "同じ問題や類題を時期を空けて再び出題し、チームの得点や解答状況を前回と比べます。一回の受講で終わらせず、身についたかを確かめられます。",
 
       stats: [
         {
@@ -671,7 +591,6 @@
       "platform.gameDayLink": "How to run a cloud resilience game day",
       "nav.product": "Product",
       "nav.games": "Learn through games",
-      "nav.useCases": "Use cases",
       "nav.problems": "Problems",
       "nav.extend": "Author problems",
       "nav.docs": "Docs",
@@ -742,93 +661,25 @@
       "platform.customFirst":
         "Check configurations and decisions against internal rules as you solve problems.",
       "platform.customGuide": "See how to write a problem →",
-      "firstExercise.href": "./stop-the-leak/en/",
-      "firstExercise.watch": "▶ See the real screen first (about 30 seconds, silent)",
-      "firstExercise.title":
-        '<span class="copy-phrase">Someone else’s data is showing.</span><span class="copy-phrase">Fix it, then check it.</span>',
-      "firstExercise.lead":
-        "For first-timers through mid-level engineers. You do not need the jargon: start by seeing on screen what is dangerous.",
-      "firstExercise.step1Title": "See someone else’s address",
-      "firstExercise.step1Body":
-        "Signed in as Member A, you change a number, and Member B’s address and contact open too.",
-      "firstExercise.step2Title": "Fix the rule behind it",
-      "firstExercise.step2Body":
-        "Choose again who may receive a record. Simply shutting the site down does not pass.",
-      "firstExercise.step3Title": "Check that owners can still use it",
-      "firstExercise.step3Body":
-        "Other members are refused, and owners still open their own records. New records are checked too before you pass.",
-      "firstExercise.filmNote":
-        "This is the real screen of the exercise. A script operates it and waits are shortened, so it does not show how long a person needs.",
-      "firstExercise.limit":
-        "The fix stops future reads. Information that was already seen cannot be taken back.",
-      "platform.whyPersonLabel": "For yourself",
-      "platform.whyPersonTitle": "Practice investigating and fixing, hands-on.",
-      "platform.whyPersonBody":
-        "Find the cause, fix it, check it. Repeat that sequence as often as you like.",
-      "platform.whyTeamLabel": "For companies",
-      "platform.whyTeamTitle": "Give the people you have more chances to gain experience.",
-      "platform.whyTeamBody":
-        "Work on the same problem as a team, then review the answers and scores together. It does not replace specialists or guarantee safety.",
-      "environments.title":
-        '<span class="copy-phrase">What you need depends on</span><span class="copy-phrase">where you practice.</span>',
-      "environments.lead":
-        "The first exercise is a simplified one: you only choose options. Exercises where you run commands or operate a cloud use an environment prepared by an organizer.",
-      "environments.runs": "What runs",
-      "environments.needs": "What you need",
-      "environments.cost": "Cost",
-      "environments.checked": "What we checked",
-      "environments.open": "Not checked yet",
-      "environments.browserTitle": "The browser exercise",
-      "environments.browserRuns":
-        "Only a page of this site. Even the server is played by a program inside the open tab.",
-      "environments.browserNeeds": "Just a browser. No signup, installation or AWS account.",
-      "environments.browserCost": "No usage fee. Your own device and connection costs still apply.",
-      "environments.browserChecked":
-        "Only the correct fix passes. Fixes such as refusing everyone or shutting the site down do not. Checked with Chromium at desktop and phone widths.",
-      "environments.browserOpen": "Real phones, and how long a first-time visitor needs.",
-      "environments.browserLink": "Fix the leak →",
-      "environments.simulatorTitle": "TenkaCloud Simulator (in development)",
-      "environments.simulatorRuns":
-        "A program that imitates some AWS operations. It runs on your own computer and does not connect to real AWS.",
-      "environments.simulatorNeeds": "A macOS or Linux computer (WSL2 on Windows). No AWS account.",
-      "environments.simulatorCost":
-        "No AWS usage fees. That does not make your computer, or the work to prepare and run an exercise, free.",
-      "environments.simulatorChecked":
-        "There is a record of one problem, “Hello World”, being played to a correct answer while connected to TenkaCloud (November 2026).",
-      "environments.simulatorOpen":
-        "Combinations with other problems. Only some operations are supported. The browser exercise does not use the Simulator.",
-      "environments.simulatorLink": "See what the Simulator supports ↗",
-      "environments.awsTitle": "Real AWS",
-      "environments.awsRuns": "A real environment created in the organizer’s AWS account.",
-      "environments.awsNeeds":
-        "The organizer’s AWS account and advance setup. Participants join by invitation.",
-      "environments.awsCost":
-        "AWS charges for what is used. The environment must be torn down afterwards.",
-      "environments.awsChecked":
-        "It differs by kind of problem. The runtime status table lists what has been confirmed.",
-      "environments.awsOpen":
-        "A full event on real AWS with the current version. Organizers need a rehearsal before the event.",
-      "environments.awsLink": "See the runtime status table →",
-      "environments.awsHref": "./docs/reference/runtime-matrix/index.en.html",
-      "environments.other":
-        "Some problems also run in Docker on the organizer’s computer, with no AWS account. Exercises on Google Cloud, Azure and Sakura Cloud are in development. We have not confirmed them in an event, so they are not offered yet.",
-      "platform.sceneBefore": "Before the fix",
-      "platform.sceneAfter": "After the fix",
-      "platform.eyebrow": "Open source / Self-hosted / Apache 2.0",
-      "platform.h1a":
-        '<span class="motion-line">Practice the </span><span class="motion-line">incident before </span>',
-      "platform.h1b": "it pages you.",
+      "platform.eyebrow": "TenkaCloud / Open-source practice and competition platform",
+      "platform.h1a": '<span class="motion-line">Cloud and security,</span>',
+      "platform.h1b": "learned by doing.",
       "platform.definition":
-        "TenkaCloud is an open-source platform for GameDay-style cloud drills and CTF-style security challenges. Host one for your team from a laptop or in the cloud. Start with this one: a fictional site is leaking addresses, and you can fix it in your browser.",
-      "platform.primary": "Fix the leak →",
-      "platform.primaryNote": "No signup, installation or AWS account. All data is fictional.",
-      "platform.choose": "See other games and exercises ↓",
-      "platform.preview": "Real screens of this exercise",
+        "An open-source platform for hands-on cloud and security learning. Bring your own problems, run an exercise, and see participants’ answers and scores.",
+      "platform.primary": "Watch the one-minute introduction ↓",
+      "platform.primaryNote": "See participation, hosting and Simulator in the actual interface",
+      "platform.choose": "Learn the basics or run an exercise ↓",
+      "platform.sceneQuests": "Explore problems",
+      "platform.sceneScores": "See results",
+      "platform.preview": "Actual screens recorded in a local environment",
+      "platform.questionEyebrow": "For example: a data leak.",
+      "platform.questionLead":
+        "From data leaks to cloud infrastructure and operations: learn by working through real tasks.",
       "platform.whyEyebrow": "Why hands-on practice",
       "platform.whyTitle":
         '<span class="copy-phrase">Practice configuration changes</span><span class="copy-phrase">before production.</span>',
       "platform.whyLead":
-        "Knowing what is dangerous does not mean you can find the cause and fix it. Try it where mistakes are fine, see the result, and fix it again.",
+        "Security matters. But where do you start? Experienced people are scarce and costly. Put textbook knowledge to work in a safe exercise, see what happens, and learn from the result.",
       "platform.chooseStep": "Choose a problem",
       "platform.chooseStepBody":
         "Organizers choose problems for their learners and goals: basic games, Challenges or Battles.",
@@ -880,11 +731,13 @@
         "Local hosting needs no AWS account. See the startup guide for Docker problem requirements and cloud hosting.",
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
-      "platform.exampleEyebrow": "How it works, illustrated",
+      "platform.exampleEyebrow": "A data-leak example",
       "platform.exampleTitle":
-        '<span class="copy-phrase">Someone else’s data appears.</span><span class="copy-phrase">See how it happens.</span>',
+        '<span class="copy-phrase">Someone else’s data appears.</span><span class="copy-phrase">Explore an authorization bug.</span>',
+      "platform.exampleHref": "./stop-the-leak/en/",
+      "platform.exampleLink": "Fix it yourself in the browser →",
       "platform.exampleLead":
-        "An animated diagram explains the same kind of mistake as the first exercise. To fix it and check it yourself, go to that exercise.",
+        "Change a user ID to reveal another fictional user’s data, then see how an ownership check blocks the response.",
       "platform.caseSummary": "Explore how a data leak happens",
       "platform.backToTry": "Choose something available now ↑",
       "platform.hostEyebrow": "PARTICIPANTS AND HOSTS",
@@ -892,7 +745,7 @@
         '<span class="copy-phrase">Practice cloud operations.</span><span class="copy-phrase">Run your own training.</span>',
       "platform.hostLead":
         "Participants focus on the problems. Organizers manage events, teams, problems, scores and progress in one platform, using public problems or adding their own materials. Check each problem’s guide for local and AWS support and verification status.",
-      "platform.featuresSummary": "Explore hosting features, formats and use cases",
+      "platform.featuresSummary": "Explore hosting features and formats",
       "platform.resourcesSummary": "Create problems, start with AI, or read the book",
       "platform.supportEyebrow": "Getting started and costs",
       "platform.supportTitle": "Costs and support.",
@@ -905,7 +758,11 @@
       "platform.finalBody":
         "Practice cloud setup, configuration and troubleshooting with supported Simulator or real-environment problems. Create exercises around your own services, too.",
       "platform.finalLink": "Start with the learning games →",
+      "hero.h1a": "Data breaches make the news. ",
+      "hero.h1b": "How do they happen?",
+      "hero.tagline": "Experience a security incident in three minutes.",
       "incident.skip": "Skip to content",
+      "incident.enter": "See how a leak happens ↓",
       "incident.title": "One changed ID. One broken boundary.",
       "incident.notice": "Local illustration · All data is fictional · Not a scored challenge",
       "incident.boundary": "Server-side boundary",
@@ -929,13 +786,28 @@
       "incident.step3Title": "Stop the leak.<br>Keep the service running.",
       "incident.step3":
         "On the server, compare the signed-in user with the data owner. Your data: 200. Someone else’s: 403. Blocking everyone is not a correct fix. Switch between the two IDs to verify both.",
+      "incident.outroTitle": "From knowing about it<br>to stopping it.",
+      "incident.outro":
+        "Security matters. But where do you start? Experienced people are scarce and expensive. Bridge the gap between textbooks and practice with hands-on experiences in safe, low-cost simulators or real environments.",
       "incident.development":
         "This is an explanatory demo using fictional data. It has no scoring.",
+      "incident.demo": "Open the current walkthrough ↗",
+      "incident.demoNote":
+        "Try opening a problem and submitting an answer. This is separate from the explanation above.",
+      "hero.preview": "Experience in development · Three minutes is a target",
+      "hero.sub": "Understand how data leaks, then practice stopping it.",
+      "hero.vibe":
+        "<strong>The first challenge is in development.</strong> Someone else’s fictional customer data is exposed. Fix the settings, then check that others cannot read it while its owner still can. Completion time is unverified; this challenge is not playable yet.",
+      "hero.quest_meta": "Available now · Browser walkthrough · No signup",
+      "hero.quest_badge": "Browser walkthrough",
+      "hero.quest_diff": "No installation",
+      "hero.quest_title": "Try the exercise flow.",
       "hero.quest_desc":
         "This walkthrough shows how to open a problem, check its endpoint and submit an answer. It does not perform attacks or repairs in a real environment.",
+      "hero.quest_cta": "Open the current walkthrough",
       "hero.startHref": "/docs/getting-started/index.en.html#local-start",
       "hero.cta_demo": "Open the startup guide →",
-      "hero.cta_video": "TenkaCloud in one minute ↗",
+      "hero.cta_video": "▶ Watch in one minute",
       "hero.host_prefix": "Hosting an event?",
       "hero.cta_host": "Hosting guide",
       "hero.hostHref": "./docs/manual/organizer/index.en.html",
@@ -1030,35 +902,6 @@
       "aud.c.more": "Author a problem",
       "aud.c.moreHref": "./docs/manual/problem-author/index.en.html",
 
-      "uc.eyebrow": "Enterprise use cases",
-      "uc.h2": "Turn security training into a game.",
-      "uc.loop": "Play → Reflect → Try again",
-      "uc.lead":
-        "Review scores and outcomes, then try what you learned in another exercise. We aim to help knowledge stick through practice that teams want to repeat.",
-      "uc.a.role": "All employees / non-engineers",
-      "uc.a.h": "Learn to spot deception by doing.",
-      "uc.a.p":
-        "Turn phishing, social engineering and other situations your company could face into problems, and share what teams notice as they solve them. Participants join from a browser; they do not install TenkaCloud.",
-      "uc.b.role": "New engineers",
-      "uc.b.h": "Start simple. Put it into practice.",
-      "uc.b.p":
-        "Start with a short Challenge: read the problem and hints, then submit an answer. Organizers can choose topics for their learners, including investigation and hands-on environment tasks.",
-      "uc.c.role": "SRE / SOC",
-      "uc.c.h": "Drill incident response.",
-      "uc.c.p":
-        "Use outage-response and attack/defense Battle problems to practice judging a situation and acting as a team. The score timeline shows where teams got stuck.",
-      "uc.d.role": "Internal events",
-      "uc.d.h": "A cross-team CTF, in-house.",
-      "uc.d.p":
-        "Manage events, teams, problems and scores from the organizer console, and give each team its own key or invitation link. The scoreboard shares rankings with everyone.",
-      "uc.d.more": "Operator guide",
-      "uc.d.moreHref": "./docs/manual/organizer/index.en.html",
-      "uc.e.role": "Internal network",
-      "uc.e.h": "Host from a single PC.",
-      "uc.e.p":
-        "Local hosting runs on SQLite and needs no AWS account. Participants can join from other devices over the LAN or Tailscale. Check the startup guide for connection and Docker problem requirements.",
-      "uc.e.more": "Startup guide",
-      "uc.e.moreHref": "/docs/getting-started/index.en.html#local-start",
       "mailGame.roles":
         "Join a competition through your organizer's invitation. Local and cloud are hosting choices made by the organizer.",
       "mailGame.join": "Join a competition →",
@@ -1070,10 +913,6 @@
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
       "mailGame.cta": "Browse games →",
       "mailGame.href": "./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Den",
-      "uc.f.role": "Checking retention",
-      "uc.f.h": "Repeat rounds to check retention.",
-      "uc.f.p":
-        "Run the same or similar problems again after some time, and compare team scores and solve status with the previous round. Training does not end after one session.",
 
       stats: [
         {

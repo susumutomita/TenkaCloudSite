@@ -15,7 +15,6 @@ There is one recording per language of the [/stop-the-leak/](../public/stop-the-
 - Edits: every frame is a screenshot of the running page. The caption band above it and the blue pointer are added. The page jumps to an answer at once; the recording replays that jump as a short scroll. Waits are cut. The captions say that a script operates the page and that waits are shortened.
 - Data: names, addresses and contacts are fictional, and the numbers are random for each run. No key, account ID, private URL or real person appears.
 - Inspection: contact sheets of 12 frames per language reviewed by eye for fictional data, wording and clipped text.
-- Animations: `docs/assets/stop-the-leak/stop-the-leak.{en,es}.gif` in the TenkaCloud repository are the first 11 seconds of these videos, 432 pixels wide at 10 fps. They stop before the fix so that they do not give the answer away.
 
 ## What it does not show
 

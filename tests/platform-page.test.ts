@@ -16,11 +16,11 @@ describe("platform message and retained detail", () => {
       const main = document.querySelector("main");
       const order = [...(main?.children ?? [])].map((node) => node.id);
       expect(hero?.querySelector("h1")?.textContent).toMatch(
-        /ニュースで聞く情報漏洩を自分で体験する。|Practice the incident before it pages you\./,
+        /クラウドとセキュリティを実践で学ぶ。|Cloud and security, ?learned by doing\./,
       );
-      expect(order.indexOf("platform")).toBeLessThan(order.indexOf("first-exercise"));
-      expect(order.indexOf("first-exercise")).toBeLessThan(order.indexOf("why"));
-      expect(order.indexOf("why")).toBeLessThan(order.indexOf("environments"));
+      expect(order.indexOf("platform")).toBe(0);
+      expect(order.indexOf("film")).toBeLessThan(order.indexOf("why"));
+      expect(order.indexOf("why")).toBeLessThan(order.indexOf("try"));
       expect(order.indexOf("try")).toBeLessThan(order.indexOf("examples"));
       expect(document.querySelectorAll(".platform-start-option")).toHaveLength(3);
       expect(document.querySelector("#try")?.textContent).toMatch(/クラウド|security|cloud/i);
@@ -33,7 +33,7 @@ describe("platform message and retained detail", () => {
 
     it(`${file} preserves operational, authoring and commercial information in native details`, () => {
       const { document } = new JSDOM(read(file)).window;
-      for (const id of ["modes", "use-cases", "extend", "book"]) {
+      for (const id of ["modes", "extend", "book"]) {
         expect(document.querySelectorAll(`#${id}`)).toHaveLength(1);
         expect(document.getElementById(id)?.closest("details")).not.toBeNull();
       }
@@ -42,7 +42,6 @@ describe("platform message and retained detail", () => {
       expect(document.querySelector("#contact a")?.getAttribute("href")).toBe(
         "https://forms.gle/djVprYmq3hFgJA7P9",
       );
-      expect(document.querySelectorAll("#use-cases .col")).toHaveLength(6);
       expect(document.querySelectorAll(".book-edition")).toHaveLength(2);
     });
   }
