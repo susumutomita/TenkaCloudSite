@@ -15,8 +15,9 @@ import unittest
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LEGACY = "eef606196e17ed5e9d3e68e3fd123c733e496f578c3d2508872c4f6a8fbe3364"
-RELEASES = "https://github.com/susumutomita/TenkaCloud/releases/download"
-LEGACY_URL = f"{RELEASES}/keep-it-cold-practice-{LEGACY}/keep-it-cold-practice-inputs-{LEGACY}.tar.gz"
+RELEASES = "https://github.com/susumutomita/TenkaCloudSite/releases/download"
+# The archive in use is a release of TenkaCloud, where this exercise comes from.
+LEGACY_URL = f"https://github.com/susumutomita/TenkaCloud/releases/download/keep-it-cold-practice-{LEGACY}/keep-it-cold-practice-inputs-{LEGACY}.tar.gz"
 
 
 def sha(data):

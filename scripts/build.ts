@@ -1,6 +1,7 @@
 /**
- * Builds the site into `dist`: the files in `public`, and what TenkaCloud contributes from the
- * commit in `tenkacloud.json` — the manuals, the demos of both portals and Keep It Cold.
+ * Builds the site into `dist`: the files in `public`, Keep It Cold from `examples`, and what
+ * TenkaCloud contributes from the commit in `tenkacloud.json` — the manuals and the demos of both
+ * portals.
  *
  *     bun scripts/build.ts                    everything, as Cloudflare Pages publishes it
  *     bun scripts/build.ts --quick            without the demos and Keep It Cold
@@ -8,9 +9,8 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import source from "../tenkacloud.json";
 import { renderDocs } from "./docs";
@@ -33,12 +33,43 @@ function fetchTenkaCloud(directory: string): string {
   return directory;
 }
 
-/** Adds files to the site. Nothing there may already have the same name. */
-function add(directory: string): void {
-  for (const name of readdirSync(directory)) {
-    if (existsSync(join(DIST, name))) throw new Error(`The site already has ${name}.`);
-    cpSync(join(directory, name), join(DIST, name), { recursive: true });
+/** Adds a file or a directory to the site. Nothing there may already have the same name. */
+function add(path: string, name = basename(path)): void {
+  if (existsSync(join(DIST, name))) throw new Error(`The site already has ${name}.`);
+  cpSync(path, join(DIST, name), { recursive: true });
+}
+
+/** The two portals with made-up data, for a visitor to try without an installation. */
+function addDemos(checkout: string): void {
+  const catalog = process.env.CATALOG_SOURCES || "catalog-sources.json";
+  run("bun", ["run", "catalog", "download", catalog], checkout);
+  run("bun", ["run", "catalog", "prepare"], checkout);
+  for (const [app, name] of [
+    ["participant-portal", "portal-demo"],
+    ["application-admin-console", "admin-demo"],
+  ]) {
+    run("bun", ["run", "--filter", `@TenkaCloud/${app}`, "build:pages"], checkout);
+    add(join(checkout, "apps", app, "dist"), name);
   }
+  const config = [
+    ["--cloud-mode", "mock"],
+    ["--event-title", "TenkaCloud Battle Demo"],
+    ["--out", join(DIST, "portal-demo/runtime-config.json")],
+  ];
+  run(
+    "bun",
+    ["run", "scripts/ops/participant-portal-runtime-config.ts", ...config.flat()],
+    checkout,
+  );
+}
+
+/** The exercise with the machines that run it, from the archive that the script names. */
+function addKeepItCold(): void {
+  run("bash", ["scripts/landing/stamp-pages-assets.sh"], ROOT);
+  const landing = join(ROOT, "landing");
+  add(join(landing, "keep-it-cold"));
+  add(join(landing, "_routes.json"));
+  if (existsSync(join(landing, "_headers"))) add(join(landing, "_headers"));
 }
 
 const { values: options } = parseArgs({
@@ -51,14 +82,9 @@ cpSync(join(ROOT, "public"), DIST, { recursive: true });
 await renderDocs(checkout, join(DIST, "docs"));
 
 if (!options.quick) {
-  const work = mkdtempSync(join(tmpdir(), "tenkacloud-site-"));
-  try {
-    if (!options.from) run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], checkout);
-    run("bun", ["run", "build:site", join(work, "parts")], checkout);
-    add(join(work, "parts"));
-  } finally {
-    rmSync(work, { recursive: true, force: true });
-  }
+  if (!options.from) run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], checkout);
+  addDemos(checkout);
+  addKeepItCold();
 }
 
 const missing = options.quick ? ["/portal-demo/", "/admin-demo/", "/keep-it-cold/"] : [];

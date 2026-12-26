@@ -13,7 +13,7 @@ jobs:
   materialize:
     name: Assemble reviewed public materials
     if: >-
-      github.repository == 'susumutomita/TenkaCloud' &&
+      github.repository == 'susumutomita/TenkaCloudSite' &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       github.ref_protected && vars.ARM64_MATERIALS_MAIN_SHA == github.sha
     runs-on: ubuntu-24.04
@@ -49,6 +49,11 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: "24.22.1"
+      # The pinned sources of the exercise are from the time when it was a part of TenkaCloud.
+      - name: Fetch the exact product origin
+        run: >-
+          git fetch --no-tags --no-write-fetch-head --depth=1
+          https://github.com/susumutomita/TenkaCloud.git 2ebc47f73efeb0c64a046bfcd17d2872534838e9
       - name: Fetch only the approved public raw material artifact
         env:
           GH_TOKEN: ${{ github.token }}

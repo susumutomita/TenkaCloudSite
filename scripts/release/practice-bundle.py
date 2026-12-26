@@ -15,7 +15,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 PRACTICE = ROOT / "examples/keep-it-cold/practice"
-REPOSITORY = "susumutomita/TenkaCloud"
+# The archives until December 2026 are releases of TenkaCloud, where this exercise comes from.
+REPOSITORIES = ("susumutomita/TenkaCloudSite", "susumutomita/TenkaCloud")
 SIMULATOR = "https://github.com/susumutomita/TenkaCloudSimulator.git"
 PREFIX = "keep-it-cold-practice-"
 MAX_ARCHIVE = 350 * 1024**2
@@ -55,7 +56,8 @@ def load_request(path):
     request = json.loads(path.read_text())
     require(type(request) is dict and set(request) == {"base", "simulator", "expected"}, "Invalid release request fields")
     base = request["base"]
-    artifact_receipt(base, ("suffix",))
+    artifact_receipt(base, ("repository", "suffix"))
+    require(base["repository"] in REPOSITORIES, "Invalid repository of the existing release")
     require(matches(r"[a-f0-9]{7,64}", base["suffix"]), "Invalid existing release tag suffix")
     simulator = request["simulator"]
     require(type(simulator) is dict and set(simulator) == {"commit", "sourceSha256", "binarySha256", "binaryBytes"}, "Invalid Simulator pins")
@@ -69,7 +71,7 @@ def load_request(path):
 
 def download(base, archive):
     suffix = base["suffix"]
-    url = f"https://github.com/{REPOSITORY}/releases/download/{PREFIX}{suffix}/{PREFIX}inputs-{suffix}.tar.gz"
+    url = f"https://github.com/{base['repository']}/releases/download/{PREFIX}{suffix}/{PREFIX}inputs-{suffix}.tar.gz"
     run("curl", "-qfsSL", "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "5",
         "--max-time", "240", "--connect-timeout", "15", "--retry", "3", "--retry-max-time", "240",
         "--max-filesize", str(base["bytes"]), "-o", str(archive), url)

@@ -15,8 +15,8 @@ import {
 } from "./stage-arm64-pages-release.mjs";
 
 /**
- * Puts the Keep It Cold exercise into `landing/keep-it-cold`, as the web site serves it. The site
- * itself is another repository, which takes this directory from a pinned commit.
+ * Puts the Keep It Cold exercise into `landing/keep-it-cold`, as the web site serves it.
+ * `scripts/build.ts` copies this directory into the site.
  */
 
 const root = join(import.meta.dir, "../..");

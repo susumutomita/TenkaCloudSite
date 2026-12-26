@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-RELEASES = "https://github.com/susumutomita/TenkaCloud/releases/download"
+RELEASES = "https://github.com/susumutomita/TenkaCloudSite/releases/download"
 MAX_ARCHIVE = 1536 * 1024 * 1024
 MAX_MANIFEST = 192 * 1024
 MAX_PIN = 1024

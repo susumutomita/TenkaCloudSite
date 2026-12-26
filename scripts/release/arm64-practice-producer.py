@@ -14,8 +14,8 @@ import tempfile
 from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = "susumutomita/TenkaCloud"
-REPO_ID = 1092597640
+REPO = "susumutomita/TenkaCloudSite"
+REPO_ID = 1512267105
 MAIN = "refs/heads/main"
 WORKFLOW = ".github/workflows/ci.yml"
 BRIDGE = ".github/workflows/arm64-practice-candidate-inputs.yml"

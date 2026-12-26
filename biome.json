@@ -11,7 +11,11 @@
       "**/*.json",
       "!public/exercise",
       "!public/**/*.json",
-      "!public/**/*.mjs"
+      "!public/**/*.mjs",
+      "!examples/**/*.mjs",
+      "!examples/**/build",
+      "!scripts/landing/*.mjs",
+      "!scripts/release/**/*.mjs"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },

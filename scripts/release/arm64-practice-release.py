@@ -18,7 +18,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = "susumutomita/TenkaCloud"
+REPO = "susumutomita/TenkaCloudSite"
 API = f"https://api.github.com/repos/{REPO}/"
 RECEIPT = "scripts/release/arm64-practice-release-request.json"
 WORKFLOW = ".github/workflows/ci.yml"

@@ -1,5 +1,6 @@
 {
   "base": {
+    "repository": "<owner/name-of-the-published-release>",
     "suffix": "<published-release-tag-suffix>",
     "bytes": null,
     "sha256": "<published-archive-sha256>"

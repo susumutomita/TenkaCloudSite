@@ -8,7 +8,7 @@ bytes=$(jq -er '.expected.bytes | select(type == "number")' "$request")
 [[ $digest =~ ^[0-9a-f]{64}$ && $bytes =~ ^[0-9]{1,9}$ && $bytes -gt 0 && $bytes -le 367001600 ]]
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-repo=susumutomita/TenkaCloud
+repo=susumutomita/TenkaCloudSite
 tag=keep-it-cold-practice-$digest
 name=keep-it-cold-practice-inputs-$digest.tar.gz
 url=https://github.com/$repo/releases/download/$tag/$name

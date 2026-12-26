@@ -90,7 +90,7 @@ standalone API reference in embedded mode and keeps language changes inside the 
 The `build/embedded-logs.patch` overlay limits the Logs view to read-only actions.
 The `build/embedded-trail.patch` overlay lists CloudTrail for the exercise's own event history page.
 The Simulator checkout itself stays unchanged. Validate the resulting UI and navigation
-with `node build/check-console-workspace.cjs OUTPUT_DIR` using TenkaCloud's dependency install.
+with `node build/check-console-workspace.cjs OUTPUT_DIR` using this repository's dependency install.
 The pinned release already supplies the exact upstream source and lockfile.
 Pages verifies and rebuilds the embedded console from those source bytes, then
 publishes the generated UI, license notices and this integration source alongside

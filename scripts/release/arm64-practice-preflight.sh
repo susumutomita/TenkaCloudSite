@@ -7,7 +7,7 @@ receipt=scripts/release/arm64-practice-release-request.json
 selectors=(scripts/landing/stamp-pages-assets.sh scripts/landing/keep-it-cold-arm64-pin.json
   scripts/landing/fetch-arm64-pages-release.py scripts/landing/stamp-asset-versions.ts)
 publisher=scripts/release/arm64-practice-release.py
-[[ ${GITHUB_REPOSITORY:-} == susumutomita/TenkaCloud ]] || exit 0
+[[ ${GITHUB_REPOSITORY:-} == susumutomita/TenkaCloudSite ]] || exit 0
 case "$event" in
   pull_request) [[ ${GITHUB_BASE_REF:-} == main ]] || exit 0 ;;
   push) [[ ${GITHUB_REF:-} == refs/heads/main ]] || exit 0 ;;

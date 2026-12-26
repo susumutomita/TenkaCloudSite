@@ -20,8 +20,8 @@ from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = "susumutomita/TenkaCloud"
-REPO_ID = 1092597640
+REPO = "susumutomita/TenkaCloudSite"
+REPO_ID = 1512267105
 MAIN = "refs/heads/main"
 BRIDGE = ".github/workflows/arm64-practice-candidate-inputs.yml"
 JOB = "qualify"

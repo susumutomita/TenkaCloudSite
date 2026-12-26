@@ -18,7 +18,7 @@ jobs:
   qualify-raw:
     name: Qualify Keep It Cold ARM64 raw inputs
     if: >-
-      github.repository == 'susumutomita/TenkaCloud' &&
+      github.repository == 'susumutomita/TenkaCloudSite' &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       github.ref_protected && vars.ARM64_RAW_QUALIFICATION_MAIN_SHA == github.sha
     environment: keep-it-cold-arm64-raw-qualification
@@ -49,6 +49,7 @@ jobs:
       - name: Check out the exact product origin
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: susumutomita/TenkaCloud
           ref: 2ebc47f73efeb0c64a046bfcd17d2872534838e9
           path: product
           persist-credentials: false
@@ -75,6 +76,7 @@ jobs:
       - name: Check out the exact source measurement kit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: susumutomita/TenkaCloud
           ref: d8a6094d516d78b81c71dab8ea68ed96f34aef95
           path: source-kit
           persist-credentials: false

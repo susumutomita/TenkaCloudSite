@@ -17,7 +17,7 @@ jobs:
     # This environment is an approval boundary, never a confidentiality boundary.
     if: >-
       needs.qualify-x64.result == 'success' &&
-      github.repository == 'susumutomita/TenkaCloud' &&
+      github.repository == 'susumutomita/TenkaCloudSite' &&
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' && github.ref_protected &&
       vars.ARM64_CANDIDATE_INPUTS_MAIN_SHA == github.sha
@@ -140,7 +140,7 @@ jobs:
   qualify-x64:
     name: Verify sealed ARM64 candidate on x86-64
     if: >-
-      github.repository == 'susumutomita/TenkaCloud' &&
+      github.repository == 'susumutomita/TenkaCloudSite' &&
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' && github.ref_protected &&
       vars.ARM64_CANDIDATE_INPUTS_MAIN_SHA == github.sha

@@ -92,7 +92,7 @@ stage_reviewed=true には、下記のレビュー済み補助 ZIP が必要で�
 
 実際に再配布できる補助 ZIP が完成した場合だけ、独立した承認者が以下を固定します。
 
-- 補助 ZIP を現在と同じ TenkaCloud リポジトリの公開可能な入力として保管する。タグは keep-it-cold-review-supplement- に ZIP の SHA-256 を続け、アセット名には同じ文字列と .zip を使う。ワークフローはこの固定名から読み取るだけで、アセットやタグを作成しない。
+- 補助 ZIP をこのリポジトリの公開可能な入力として保管する。タグは keep-it-cold-review-supplement- に ZIP の SHA-256 を続け、アセット名には同じ文字列と .zip を使う。ワークフローはこの固定名から読み取るだけで、アセットやタグを作成しない。
 - ARM64_RAW_SUPPLEMENT_APPROVAL に format: 1、scope: reviewed-arm64-qualification-supplement-only、前節の承認を入れた rawApproval、ZIP の bytes と sha256 を入れた supplement を設定する。
 - ARM64_RAW_SUPPLEMENT_APPROVAL_SHA256 には、外部から確定した承認 JSON の SHA-256 を設定する。承認も ZIP の固定値もない場合、ネイティブビルドを始める前に止まる。
 

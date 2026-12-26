@@ -109,7 +109,7 @@ cp "$ASSET" "$2"
 """)
             (root / "gh").chmod(0o755)
             (root / "curl").chmod(0o755)
-            env = {**os.environ, "GITHUB_REPOSITORY": "susumutomita/TenkaCloud",
+            env = {**os.environ, "GITHUB_REPOSITORY": "susumutomita/TenkaCloudSite",
                    "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "push",
                    "GITHUB_SHA": commit, "FIXTURE": tmp, "ASSET": str(asset),
                    "PATH": f"{root}:{os.environ['PATH']}"}
@@ -185,7 +185,7 @@ cp "$ASSET" "$2"
             name = f"keep-it-cold-practice-inputs-{digest}.tar.gz"
             metadata = {"tag_name": tag, "draft": False, "assets": [{
                 "name": name, "digest": f"sha256:{digest}", "size": 4, "state": "uploaded",
-                "browser_download_url": f"https://github.com/susumutomita/TenkaCloud/releases/download/{tag}/{name}",
+                "browser_download_url": f"https://github.com/susumutomita/TenkaCloudSite/releases/download/{tag}/{name}",
             }]}
             (root / "metadata.json").write_text(json.dumps(metadata))
             mock = root / "curl"
@@ -294,6 +294,22 @@ esac
         with self.assertRaisesRegex(ValueError, "Invalid archive size"):
             bundle.load_request(path)
 
+    def test_the_existing_release_is_from_this_repository_or_tenkacloud(self):
+        request = json.loads((here / "practice-release-request.example.json").read_text())
+        request["base"].update(suffix="a" * 64, bytes=4, sha256="b" * 64)
+        request["simulator"].update(commit="c" * 40, sourceSha256="d" * 64, binarySha256="e" * 64, binaryBytes=4)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "request.json"
+            for repository in ("susumutomita/TenkaCloudSite", "susumutomita/TenkaCloud"):
+                request["base"]["repository"] = repository
+                path.write_text(json.dumps(request))
+                self.assertEqual(bundle.load_request(path), request)
+            for repository in ("example/fork", "susumutomita/TenkaCloud/../fork", None):
+                request["base"]["repository"] = repository
+                path.write_text(json.dumps(request))
+                with self.assertRaisesRegex(ValueError, "Invalid repository"):
+                    bundle.load_request(path)
+
     def test_publisher_cannot_run_on_a_pull_request_or_another_repo(self):
         publisher = here / "publish-practice-bundle.sh"
         invalid = [
@@ -302,7 +318,7 @@ esac
             {"GITHUB_REF": "refs/heads/other"},
         ]
         for patch in invalid:
-            env = {**os.environ, "GITHUB_REPOSITORY": "susumutomita/TenkaCloud",
+            env = {**os.environ, "GITHUB_REPOSITORY": "susumutomita/TenkaCloudSite",
                    "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "push",
                    "GITHUB_SHA": "a" * 40, **patch}
             process = subprocess.run(["bash", str(publisher)], env=env, capture_output=True)

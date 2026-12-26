@@ -6,7 +6,7 @@
 ## 1. GitHub Actionsでアーカイブを作成する
 
 `practice-release-request.example.json`は未入力のひな形です。`practice-release-request.json`にコピーし、値を埋めて PR を作ります。
-`base`には`scripts/landing/stamp-pages-assets.sh`が選ぶ公開済みアーカイブのタグ末尾、サイズ、SHA-256 を指定します。
+`base`には`scripts/landing/stamp-pages-assets.sh`が選ぶ公開済みアーカイブのリポジトリ、タグ末尾、サイズ、SHA-256 を指定します。
 `simulator`には配布したいコミット、対応ソースの SHA-256、展開後の Linux 386 実行ファイルのサイズと SHA-256 を指定します。
 ビルド中にだけ作業用のソースへ新しい値を適用します。この PR では、現在の Pages が読む値や URL は変更しません。
 同じ Simulator を使うときは、元の配布ファイルから一致するバイナリと対応ソースを引き継ぎます。更新するときは、固定コミットから Go 1.26.3 で再ビルドして照合します。異なるバイナリは受け付けません。
@@ -32,5 +32,7 @@ GitHub での最新リリースは変更しません。同じタグ・同じバ�
 同じ PR で`shared-practice.mjs`、`bundle-console.sh`、`build/package-recovery-runtime.py`、`build/release-source-inventory.md`もリクエストの Simulator に揃えます。
 PR の CI は Pages の取り込みスクリプトを直接実行してから通過します。リリースのリクエストと、Pages の振り分けを同じ PR に入れると CI が止めます。
 Preview で冷蔵庫上級編が起動し、ログを読んでから復旧できるところまで確認します。マージ後は公開サイトでも確認します。
+
+2026 年 12 月までのアーカイブは TenkaCloud のリリースにあり、移動していません。新しいアーカイブはこのリポジトリのリリースになります。
 
 最初のワークフロー導入だけでは新しいリリースは作られません。例示用のファイルを既存のリリースへ添付したり、既存の Pages 設定を消したりする必要はありません。
