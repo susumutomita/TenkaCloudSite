@@ -9,8 +9,8 @@ const bootstrap = read("cloud-master/analytics.js");
 
 test("Cloud Master loads the existing LP destination once with a locale-ready standard page title", () => {
   const url = `https://www.googletagmanager.com/gtag/js?id=${property}`;
+  expect(read("index.ja.html")).toContain(url);
   expect(read("index.html")).toContain(url);
-  expect(read("index.en.html")).toContain(url);
   expect(html.match(/https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=/g)).toHaveLength(1);
   expect(html.match(/src="\.\/analytics\.js\?v=/g)).toHaveLength(1);
   expect(html).toContain(`<script async src="${url}">`);

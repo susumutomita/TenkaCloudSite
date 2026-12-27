@@ -1,11 +1,11 @@
 /**
  * Builds the site into `dist`: the files in `public`, Keep It Cold from `examples`, and what
- * TenkaCloud contributes from the commit in `tenkacloud.json` — the manuals and the demos of both
- * portals.
+ * TenkaCloud contributes from the commits in `tenkacloud.json`: the manuals, and the demos of both
+ * portals. The demos stay at the last commit with the portals that they are built from.
  *
  *     bun scripts/build.ts                    everything, as Cloudflare Pages publishes it
  *     bun scripts/build.ts --quick            without the demos and Keep It Cold
- *     bun scripts/build.ts --from <checkout>  from a checkout of TenkaCloud with its packages
+ *     bun scripts/build.ts --from <checkout>  with the manuals of a checkout of TenkaCloud
  */
 
 import { execFileSync } from "node:child_process";
@@ -22,14 +22,16 @@ const DIST = join(ROOT, "dist");
 const run = (command: string, args: string[], cwd: string) =>
   execFileSync(command, args, { cwd, stdio: "inherit" });
 
-/** Fetches the commit alone. A checkout that is there already is brought to it. */
-function fetchTenkaCloud(directory: string): string {
+/** Fetches one commit alone. A checkout that is there already is brought to it. */
+function fetchTenkaCloud(part: "manuals" | "demos"): string {
+  const directory = join(ROOT, ".tenkacloud", part);
+  const commit = source[part];
   if (!existsSync(join(directory, ".git"))) {
     mkdirSync(directory, { recursive: true });
     run("git", ["init", "--quiet"], directory);
   }
-  run("git", ["fetch", "--quiet", "--depth", "1", source.repository, source.commit], directory);
-  run("git", ["checkout", "--quiet", "--force", "--detach", source.commit], directory);
+  run("git", ["fetch", "--quiet", "--depth", "1", source.repository, commit], directory);
+  run("git", ["checkout", "--quiet", "--force", "--detach", commit], directory);
   return directory;
 }
 
@@ -75,15 +77,16 @@ function addKeepItCold(): void {
 const { values: options } = parseArgs({
   options: { quick: { type: "boolean", default: false }, from: { type: "string" } },
 });
-const checkout = options.from ? resolve(options.from) : fetchTenkaCloud(join(ROOT, ".tenkacloud"));
+const manuals = options.from ? resolve(options.from) : fetchTenkaCloud("manuals");
 
 rmSync(DIST, { recursive: true, force: true });
 cpSync(join(ROOT, "public"), DIST, { recursive: true });
-await renderDocs(checkout, join(DIST, "docs"));
+await renderDocs(manuals, join(DIST, "docs"));
 
 if (!options.quick) {
-  if (!options.from) run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], checkout);
-  addDemos(checkout);
+  const demos = fetchTenkaCloud("demos");
+  run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], demos);
+  addDemos(demos);
   addKeepItCold();
 }
 

@@ -14,9 +14,9 @@ import { marked } from "marked";
 const GITHUB_REPO = "https://github.com/susumutomita/TenkaCloud";
 const SITE_ORIGIN = "https://tenkacloud.com";
 
-/** Japanese is at the root of the site, English beside it as `index.en.html`. */
-type Locale = "ja" | "en";
-const LOCALES: readonly Locale[] = ["ja", "en"];
+/** English is at the address of a page, Japanese beside it as `index.ja.html`. */
+type Locale = "en" | "ja";
+const LOCALES: readonly Locale[] = ["en", "ja"];
 const SOURCE_FILES = { en: "page.mdx", ja: "page.ja.mdx" } as const;
 
 interface Page {
@@ -39,7 +39,6 @@ interface Reference {
   readonly metadataFields: readonly Field<"description">[];
   readonly cliCommands: readonly { name: string; usage: string }[];
   readonly validationErrors: readonly { code: string; explanation: string }[];
-  readonly provenanceFacts: readonly { title: string; detail: string; maturity: Maturity }[];
 }
 type Field<Text extends string> = Readonly<
   { name: string; type: string; required: boolean } & Record<Text, string>
@@ -99,12 +98,6 @@ function referenceTables(reference: Reference): Readonly<Record<string, string>>
       ["Code", "What it means / how to fix it"],
       reference.validationErrors.map((error) => [code(error.code), escapeHtml(error.explanation)]),
     ),
-    ProvenanceFactList: `<dl class="reference-facts">\n${reference.provenanceFacts
-      .map(
-        (fact) =>
-          `<div><dt>${escapeHtml(fact.title)} ${badge(fact.maturity)}</dt><dd>${escapeHtml(fact.detail)}</dd></div>`,
-      )
-      .join("\n")}\n</dl>`,
   };
 }
 
@@ -121,7 +114,7 @@ export function readPage(
     .slice(head.length)
     .replace(/<MaturityBadge level="([a-z]+)"\s*\/>/g, (_match, level: string) => badge(level))
     .replace(/<([A-Z][A-Za-z]*)\s*\/>/g, (component, name: string) => tables[name] ?? component)
-    // A link from an English page has to stay in English.
+    // A link has to stay in the language of its page.
     .replace(
       /\]\(\/docs\/(?!assets\/)([^)#?]*?)\/?([#?][^)]*)?\)/g,
       (_match, path: string, rest = "") => `](${docsUrl(path || null, locale)}${rest})`,
@@ -137,12 +130,12 @@ const BRAND_MARK = `<svg viewBox="0 0 120 120" width="1.05em" height="1.05em" ar
 
 function docsUrl(slug: string | null, locale: Locale): string {
   const base = slug ? `/docs/${slug}/` : "/docs/";
-  return locale === "en" ? `${base}index.en.html` : base;
+  return locale === "ja" ? `${base}index.ja.html` : base;
 }
 
 const CHROME = {
-  ja: { home: "ホーム", homeHref: "/", docsHome: "Docs ホーム" },
-  en: { home: "Home", homeHref: "/index.en.html", docsHome: "Docs home" },
+  ja: { home: "ホーム", homeHref: "/index.ja.html", docsHome: "Docs ホーム" },
+  en: { home: "Home", homeHref: "/?lang=en", docsHome: "Docs home" },
 } as const;
 
 /** The sections of the menu, with the pages in one language. */
@@ -187,6 +180,7 @@ function shell(args: {
 <link rel="canonical" href="${SITE_ORIGIN}${args.locale === "ja" ? jaUrl : enUrl}" />
 <link rel="alternate" hreflang="ja" href="${SITE_ORIGIN}${jaUrl}" />
 <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${enUrl}" />
+<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${enUrl}" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -224,11 +218,11 @@ ${args.article}
 const HOME_COPY = {
   ja: {
     title: "TenkaCloud ドキュメント",
-    lede: `開発者・競技開催者・競技参加者・問題作成者の4つの役割から、今日行う作業に合うマニュアルを選べます。まず「役割から選ぶマニュアル」を開いてください。ソースは <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">GitHub</a> のリポジトリと同期しています。`,
+    lede: `自分のパソコンで試す、競技に参加する、競技を開く、問題を作る。行う作業のページを選んでください。文章は、説明しているコードと同じ <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">GitHub</a> のリポジトリにあります。`,
   },
   en: {
     title: "TenkaCloud documentation",
-    lede: `Choose the manual for the work you are doing today: developer, competition organizer, competition participant, or problem author. Start with “Manuals by role.” The source is kept in sync with the <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">GitHub</a> repository.`,
+    lede: `Try TenkaCloud on your computer, take part in an event, run one, or write a problem: choose the page for what you want to do. The texts live with the code that they describe, in the <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">GitHub</a> repository.`,
   },
 } as const;
 
@@ -251,7 +245,7 @@ export async function renderDocs(checkout: string, output: string): Promise<void
   const sections = JSON.parse(read("sections.json")) as readonly Section[];
   const tables = referenceTables(JSON.parse(read("reference.json")) as Reference);
   const write = (slug: string, locale: Locale, html: string) => {
-    const path = join(output, slug, locale === "en" ? "index.en.html" : "index.html");
+    const path = join(output, slug, locale === "ja" ? "index.ja.html" : "index.html");
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, html);
   };

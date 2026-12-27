@@ -7,7 +7,7 @@ const root = join(import.meta.dir, "..");
 const read = (name: string) => readFileSync(join(root, "public", name), "utf8");
 
 describe("platform message and retained detail", () => {
-  for (const file of ["index.html", "index.en.html"]) {
+  for (const file of ["index.ja.html", "index.html"]) {
     it(`${file} distinguishes the product, available actions and one explanatory example`, () => {
       const { document } = new JSDOM(read(file)).window;
       const hero = document.querySelector(".hero");
@@ -47,7 +47,7 @@ describe("platform message and retained detail", () => {
   }
 
   it("prints preserved details and restores the reader's open choices across repeated prints", () => {
-    const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
+    const dom = new JSDOM(read("index.ja.html"), { runScripts: "outside-only" });
     const { window } = dom;
     const items = [...window.document.querySelectorAll<HTMLDetailsElement>("details")];
     const initiallyOpen = items[1];
@@ -72,7 +72,7 @@ describe("platform message and retained detail", () => {
 
 describe("full-size product scene", () => {
   function setup(mode: "dom" | "canvas" | "failure", reduced = false) {
-    const dom = new JSDOM(read("index.html"), {
+    const dom = new JSDOM(read("index.ja.html"), {
       runScripts: "outside-only",
       pretendToBeVisual: true,
     });

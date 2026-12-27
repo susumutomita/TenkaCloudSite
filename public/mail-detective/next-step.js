@@ -66,11 +66,11 @@ export function createNextStep(lang) {
       lang === "en" ? "Explore themes and practice" : "テーマと実践問題を見る",
     ],
     [
-      `../docs/manual/participant/${lang === "en" ? "index.en.html" : ""}`,
+      `../docs/manual/participant/${lang === "en" ? "" : "index.ja.html"}`,
       lang === "en" ? "Join with an organizer's invitation" : "主催者の招待から参加する",
     ],
     [
-      `../docs/manual/organizer/${lang === "en" ? "index.en.html" : ""}`,
+      `../docs/operate/run-an-event/${lang === "en" ? "" : "index.ja.html"}`,
       lang === "en"
         ? "Try or host it yourself (setup guide)"
         : "自分で試す・開催する（準備ガイド）",

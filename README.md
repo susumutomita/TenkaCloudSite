@@ -19,11 +19,11 @@ Open `http://127.0.0.1:4610/`. The demos and Keep It Cold are not part of this p
 
 | To change | Go to |
 | --- | --- |
-| Landing page and pricing | Structure in `public/index.html` and `public/pricing.html`, Japanese and English text in `public/app.js`, styles in `public/styles/`. `bun run stamp` writes the English pages, `*.en.html` |
+| Landing page and pricing | Structure in `public/index.ja.html` and `public/pricing.html`, Japanese and English text in `public/app.js`, styles in `public/styles/`. `bun run stamp` writes the English pages from them, `index.html` and `pricing.en.html` |
 | Talks | The list in `public/presentations/`, and one folder for each talk |
 | Games | `public/cloud-master/`, `mail-detective/`, `stop-the-leak/`, `trace-lab/`, `work-dm/` |
 | Keep It Cold | The exercise in `examples/keep-it-cold/`, its place on the site in `scripts/landing/`, the virtual machine's release in `scripts/release/` ([steps](scripts/release/practice-release.md)) |
-| Manuals | `docs/site/` in TenkaCloud. After changing them there, move the commit in `tenkacloud.json` forward |
+| Manuals | `docs/site/` in TenkaCloud. After changing them there, move the commit `manuals` in `tenkacloud.json` forward |
 
 After changing text, CSS, JavaScript or a video, run `bun run stamp`. It puts a hash of the content into the addresses that load the file, so that a browser never mixes old and new files.
 
@@ -40,7 +40,7 @@ When a pull request is merged into `main`, Cloudflare Pages builds this reposito
 | Build command | `bun install --frozen-lockfile && bun run build` |
 | Output folder | `dist` (written in `wrangler.toml`) |
 
-`bun run build` runs the tests and then fetches TenkaCloud at the commit in `tenkacloud.json`. From it, it builds the manuals and the demos of the organizer and participant screens, and joins them with `public/`. It builds Keep It Cold from the source in this repository and the published virtual machine, which needs Go and Node.js. If a single link leads nowhere, it stops without publishing.
+`bun run build` runs the tests and then fetches TenkaCloud at the two commits in `tenkacloud.json`: `manuals` for the manuals, and `demos` for the demos of the organizer and participant screens. It joins them with `public/`. `demos` stays where it is, because later commits do not have the screens that the demos are built from. It builds Keep It Cold from the source in this repository and the published virtual machine, which needs Go and Node.js. If a single link leads nowhere, it stops without publishing.
 
 ## Records
 

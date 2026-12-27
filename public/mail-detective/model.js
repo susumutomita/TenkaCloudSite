@@ -1,5 +1,5 @@
-import { inspectionRow } from "./cases.js?v=09ce225f20";
-import { chooseVariant, LEVELS, levelCase } from "./levels.js?v=09ce225f20";
+import { inspectionRow } from "./cases.js?v=0778e4653b";
+import { chooseVariant, LEVELS, levelCase } from "./levels.js?v=0778e4653b";
 
 export function createRun(
   random = Math.random,

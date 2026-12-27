@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 
 const read = (name: string) => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
 function setup({ reduced = false, unsupported = false, canvas = true } = {}) {
-  const dom = new JSDOM(read("index.html"), {
+  const dom = new JSDOM(read("index.ja.html"), {
     runScripts: "outside-only",
     pretendToBeVisual: true,
     url: "https://tenkacloud.example/",
@@ -178,7 +178,7 @@ describe("entry screen selection and motion", () => {
     page.window.close();
   });
   it("explains Simulator’s subset and leaves the approved legal and pricing details intact", () => {
-    const doc = new JSDOM(read("index.html")).window.document;
+    const doc = new JSDOM(read("index.ja.html")).window.document;
     expect(doc.querySelector("#how-it-works")?.textContent).toContain("TenkaCloud Simulator");
     expect(doc.querySelector("#how-it-works")?.textContent).toContain("対応APIは一部");
     expect(doc.querySelector(".hero .hero-trust")).toBeNull();

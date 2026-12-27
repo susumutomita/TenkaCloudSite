@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { JSDOM } from "jsdom";
 
 const root = join(import.meta.dir, "..");
-const html = readFileSync(join(root, "public/index.html"), "utf8");
+const html = readFileSync(join(root, "public/index.ja.html"), "utf8");
 const script = readFileSync(join(root, "public/incident-story.js"), "utf8");
 
 function setup(mode: "unsupported" | "drawable" | "failure" = "unsupported", reduced = false) {
@@ -250,7 +250,7 @@ describe("incident explanation", () => {
   });
 
   it("publishes readable Japanese and English explanations without JavaScript", () => {
-    for (const name of ["index.html", "index.en.html"]) {
+    for (const name of ["index.ja.html", "index.html"]) {
       const document = new JSDOM(readFileSync(join(root, "public", name), "utf8")).window.document;
       expect(document.querySelectorAll(".incident-chapter")).toHaveLength(3);
       expect(document.querySelector(".incident-chapters")?.textContent).toContain("403");
