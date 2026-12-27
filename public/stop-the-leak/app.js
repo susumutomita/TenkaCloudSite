@@ -1,6 +1,6 @@
-import { COPY } from "./copy.js?v=75aeb0a6c9";
-import { policyFor, SCOPES } from "./exercise-server.js?v=75aeb0a6c9";
-import { openSession } from "./session.js?v=75aeb0a6c9";
+import { COPY } from "./copy.js?v=89523e7029";
+import { policyFor, SCOPES } from "./exercise-server.js?v=89523e7029";
+import { openSession } from "./session.js?v=89523e7029";
 
 const byId = (id) => document.getElementById(id);
 // The rule in force comes first; the rest are listed without hinting at the right one.
@@ -224,11 +224,11 @@ function render() {
   for (const locale of LOCALES) byId(locale).setAttribute("aria-pressed", String(lang === locale));
   // The rest of the site is in Japanese and English.
   const site = lang === "ja" ? "ja" : "en";
-  const top = site === "ja" ? "/?lang=ja" : "/index.en.html";
+  const top = site === "ja" ? "/index.ja.html" : "/?lang=en";
   byId("home").href = top;
   byId("games").href = `/portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${site}`)}`;
   byId("next-host").href =
-    `/docs/getting-started/${site === "ja" ? "" : "index.en.html"}#local-start`;
+    `/docs/getting-started/${site === "ja" ? "index.ja.html" : ""}#local-start`;
 
   const observed = view.sawOwn && view.sawLeak;
   byId("lost").hidden = !view.lost;

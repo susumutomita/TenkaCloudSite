@@ -5,7 +5,7 @@ import { generateEnglishLanding, generatePricingPage } from "../scripts/locales"
 
 const read = (file: string) => readFileSync(new URL(`../public/${file}`, import.meta.url), "utf8");
 function setup(reduced = false, rejected = false) {
-  const dom = new JSDOM(read("index.html"), {
+  const dom = new JSDOM(read("index.ja.html"), {
     runScripts: "outside-only",
     pretendToBeVisual: true,
   });
@@ -121,16 +121,16 @@ describe("LP motion controls", () => {
 
 describe("visual entries and separate pricing", () => {
   it("preserves the local-language copy through repeated nested-span generation", () => {
-    expect(generateEnglishLanding()).toBe(read("index.en.html"));
+    expect(generateEnglishLanding()).toBe(read("index.html"));
     expect(generateEnglishLanding()).toBe(generateEnglishLanding());
-    const doc = new JSDOM(read("index.html")).window.document;
+    const doc = new JSDOM(read("index.ja.html")).window.document;
     expect(doc.querySelectorAll("h1 .motion-line")).toHaveLength(2);
     expect(doc.querySelector("h1")?.textContent?.match(/セキュリティ/g)).toHaveLength(1);
   });
   for (const locale of ["ja", "en"] as const) {
     const suffix = locale === "en" ? ".en" : "";
     it(`${locale} keeps real screens, accessible names and full original service terms on the separate page`, () => {
-      const name = locale === "ja" ? "index.html" : "index.en.html";
+      const name = locale === "ja" ? "index.ja.html" : "index.html";
       const doc = new JSDOM(read(name)).window.document;
       expect(
         doc.querySelectorAll("#try .platform-entry-media video[muted][playsinline][poster]"),
@@ -163,7 +163,7 @@ describe("visual entries and separate pricing", () => {
 describe("team-specific practice is visible before individual incident examples", () => {
   for (const locale of ["ja", "en"] as const) {
     it(`${locale} labels the authoring example and links to the real author guide`, () => {
-      const doc = new JSDOM(read(locale === "ja" ? "index.html" : "index.en.html")).window.document;
+      const doc = new JSDOM(read(locale === "ja" ? "index.ja.html" : "index.html")).window.document;
       const sections = [...doc.querySelectorAll("main > section")].map((section) => section.id);
       expect(sections.indexOf("custom-problems")).toBeLessThan(sections.indexOf("why"));
       const section = doc.getElementById("custom-problems");
@@ -177,7 +177,7 @@ describe("team-specific practice is visible before individual incident examples"
       expect(section?.textContent).toMatch(/企業ポリシー|company policy/);
       expect(section?.textContent).toMatch(/デプロイと撤収|deploy and tear down/);
       expect(section?.querySelector("a")?.getAttribute("href")).toBe(
-        `./docs/manual/problem-author/${locale === "en" ? "index.en.html" : ""}`,
+        `./docs/manual/problem-author/${locale === "en" ? "" : "index.ja.html"}`,
       );
       expect(section?.querySelectorAll("button,form")).toHaveLength(0);
       expect(doc.querySelector(".hero-secondary a")?.getAttribute("href")).toBe(

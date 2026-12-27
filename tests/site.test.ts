@@ -41,11 +41,21 @@ test("no file is too large for Cloudflare Pages", () => {
 
 describe("the front page and the prices, in both languages", () => {
   const PAIRS = [
-    ["index.html", "index.en.html", "https://tenkacloud.com/?lang=ja"],
-    ["pricing.html", "pricing.en.html", "https://tenkacloud.com/pricing.html"],
+    [
+      "index.ja.html",
+      "index.html",
+      "https://tenkacloud.com/index.ja.html",
+      "https://tenkacloud.com/",
+    ],
+    [
+      "pricing.html",
+      "pricing.en.html",
+      "https://tenkacloud.com/pricing.html",
+      "https://tenkacloud.com/pricing.en.html",
+    ],
   ] as const;
 
-  test.each(PAIRS)("%s and %s have the same parts and name each other", (ja, en, canonical) => {
+  test.each(PAIRS)("%s and %s have the same parts and name each other", (ja, en, jaUrl, enUrl) => {
     const [japanese, english] = [page(ja), page(en)];
     const outline = (document: Document) =>
       [
@@ -57,26 +67,43 @@ describe("the front page and the prices, in both languages", () => {
     expect([japanese.documentElement.lang, english.documentElement.lang]).toEqual(["ja", "en"]);
     const address = (document: Document) =>
       document.querySelector('link[rel="canonical"]')?.getAttribute("href");
-    expect(address(japanese)).toBe(canonical);
-    expect(address(english)).toBe(`https://tenkacloud.com/${en}`);
+    expect(address(japanese)).toBe(jaUrl);
+    expect(address(english)).toBe(enUrl);
     for (const document of [japanese, english])
       for (const [language, href] of [
-        ["ja", canonical],
-        ["en", `https://tenkacloud.com/${en}`],
+        ["ja", jaUrl],
+        ["en", enUrl],
       ])
         expect(
           document
             .querySelector(`link[rel="alternate"][hreflang="${language}"]`)
             ?.getAttribute("href"),
-        ).toBe(href as string);
+        ).toBe(href);
     // What only the Japanese page shows, the title of the Japanese book and names of other pages.
     const kept = "pre, footer, [hreflang], script, .only-ja, .book-edition-title";
     for (const node of english.querySelectorAll(kept)) node.remove();
     expect(english.body.textContent).not.toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/);
   });
 
+  test.each([
+    ["index.html", "", "ja-JP", "ja"],
+    ["index.html", "", "en-US", "en"],
+    ["index.html", "", "fr-FR", "en"],
+    ["index.html", "?lang=en", "ja-JP", "en"],
+    ["index.ja.html", "", "en-US", "ja"],
+  ])("%s%s opened by a %s browser is in %s", (path, query, browser, language) => {
+    const { window } = new JSDOM(read(path), {
+      url: `https://tenkacloud.com/${path}${query}`,
+      runScripts: "outside-only",
+    });
+    Object.defineProperty(window.navigator, "language", { value: browser });
+    window.eval(read("app.js"));
+    expect(window.document.documentElement.lang).toBe(language);
+    window.close();
+  });
+
   test("the front page says what the software is, for search engines as well", () => {
-    for (const path of ["index.html", "index.en.html"]) {
+    for (const path of ["index.ja.html", "index.html"]) {
       const text = page(path).querySelector('script[type="application/ld+json"]')?.textContent;
       const { "@graph": graph } = JSON.parse(text ?? "{}") as { "@graph": { "@type": string }[] };
       expect(graph.map((entry) => entry["@type"]).sort()).toEqual([
@@ -104,7 +131,7 @@ describe("caches", () => {
   test("pages name the current content of what they load", () => {
     const versions = currentVersions();
     for (const path of PAGES) expect(stampPage(read(path), versions), path).toBe(read(path));
-    expect(read("index.html")).toContain(`styles/main.css?v=${versions["styles/main.css"]}`);
+    expect(read("index.ja.html")).toContain(`styles/main.css?v=${versions["styles/main.css"]}`);
     expect(assetVersion("a")).toMatch(/^[0-9a-f]{10}$/);
   });
 
@@ -119,7 +146,7 @@ describe("caches", () => {
   });
 
   test("pages in other languages match their source", () => {
-    expect(read("index.en.html")).toBe(generateEnglishLanding());
+    expect(read("index.html")).toBe(generateEnglishLanding());
     expect(read("pricing.html")).toBe(generatePricingPage("ja"));
     expect(read("pricing.en.html")).toBe(generatePricingPage("en"));
     for (const locale of EXERCISE_LOCALES)

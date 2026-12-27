@@ -19,7 +19,7 @@ function assertClickTargets(window: DOMWindow, gallery: Element) {
 
 describe("clickable exercise scenes and clear first impressions", () => {
   it("keeps the video id in every YouTube watch link", () => {
-    for (const name of ["index.html", "index.en.html", "app.js"]) {
+    for (const name of ["index.ja.html", "index.html", "app.js"]) {
       const links = read(name).match(/https:\/\/www\.youtube\.com\/watch[^"'&<\s]*/g) ?? [];
       expect(links.length).toBeGreaterThan(0);
       for (const link of links) expect(new URL(link).searchParams.get("v")).toMatch(/^[\w-]{11}$/);
@@ -27,7 +27,7 @@ describe("clickable exercise scenes and clear first impressions", () => {
   });
 
   it("never lets hidden-until-found panels intercept a selected link", () => {
-    const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
+    const dom = new JSDOM(read("index.ja.html"), { runScripts: "outside-only" });
     const { window } = dom;
     const style = window.document.createElement("style");
     style.textContent = read("styles/platform.css");
@@ -50,7 +50,7 @@ describe("clickable exercise scenes and clear first impressions", () => {
     }
     window.close();
   });
-  for (const name of ["index.html", "index.en.html"]) {
+  for (const name of ["index.ja.html", "index.html"]) {
     it(`${name} leads with the real film, and leaves only a pricing link`, () => {
       const doc = new JSDOM(read(name)).window.document;
       const sections = [...doc.querySelectorAll("main > section")].map((e) => e.id);
@@ -82,7 +82,7 @@ describe("clickable exercise scenes and clear first impressions", () => {
 });
 
 it("keeps every primary English heading translated after copy changes", () => {
-  const doc = new JSDOM(read("index.en.html")).window.document;
+  const doc = new JSDOM(read("index.html")).window.document;
   for (const selector of [
     ".hero h1",
     "#practice-question-title",
@@ -238,7 +238,7 @@ describe("pricing motion is optional and leaves financial content readable", () 
 
 // The 1316px split-screen column is narrower than the first Japanese phrase.
 it("keeps the sample heading words intact when its phrase wraps", () => {
-  const dom = new JSDOM(read("index.html"));
+  const dom = new JSDOM(read("index.ja.html"));
   const style = dom.window.document.createElement("style");
   style.textContent = read("styles/platform.css");
   dom.window.document.head.append(style);
@@ -258,19 +258,19 @@ it("keeps the sample heading words intact when its phrase wraps", () => {
 
 it("removes the unused workflow promotion in both locales", () => {
   expect(read("app.js")).not.toContain('"platform.tryLead"');
-  for (const name of ["index.html", "index.en.html"]) {
+  for (const name of ["index.ja.html", "index.html"]) {
     const doc = new JSDOM(read(name)).window.document;
     expect(doc.querySelector(".platform-final .platform-primary")?.getAttribute("href")).toContain(
       "goto=%2Fproblems",
     );
     expect(doc.querySelector(".platform-final h2")?.textContent).toContain(
-      name === "index.html" ? "本番で試せないことを" : "Practice what you can’t",
+      name === "index.ja.html" ? "本番で試せないことを" : "Practice what you can’t",
     );
   }
 });
 
 it("keeps Japanese landing copy free of a comma immediately after を", () => {
-  for (const name of ["index.html", "pricing.html", "app.js"]) {
+  for (const name of ["index.ja.html", "pricing.html", "app.js"]) {
     expect(read(name)).not.toContain("を、");
   }
 });

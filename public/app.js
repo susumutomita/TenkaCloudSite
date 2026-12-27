@@ -6,7 +6,7 @@
         "TenkaCloudはローカルとクラウドで開催するOSSの競技基盤です。チーム、問題、得点を共通の画面で管理します。対応する実行環境と検証状況は運営ガイドで確認できます。",
       socialDescription:
         "ローカルとクラウドで開催するApache 2.0のOSS競技基盤。対応する問題、実行環境、費用と検証状況は運営ガイドで確認できます。",
-      canonical: "https://tenkacloud.com/?lang=ja",
+      canonical: "https://tenkacloud.com/index.ja.html",
       locale: "ja_JP",
       alternateLocale: "en_US",
       image: "https://tenkacloud.com/assets/og-image.png",
@@ -20,7 +20,7 @@
         "TenkaCloud is an open-source platform for local and cloud competitions. Manage teams, problems and scores in shared consoles; check the guide for supported runtimes and verification status.",
       socialDescription:
         "Host local and cloud competitions with shared consoles for teams, problems and scores. Check current runtime support, costs and verification status.",
-      canonical: "https://tenkacloud.com/index.en.html",
+      canonical: "https://tenkacloud.com/",
       locale: "en_US",
       alternateLocale: "ja_JP",
       image: "https://tenkacloud.com/assets/og-image.en.png",
@@ -171,7 +171,7 @@
       "platform.authorLink": "独自の問題を作る →",
       "platform.pricingHref": "./pricing.html",
       "pricingPage.back": "LP に戻る",
-      "pricingPage.backHref": "./?lang=ja",
+      "pricingPage.backHref": "./index.ja.html",
       "pricingPage.title": "料金と提供範囲",
       "flow.lead":
         "主催者が問題とチームを用意し、参加者は環境を操作して回答。採点結果を確認しながら演習を進められます。",
@@ -338,12 +338,12 @@
       "hero.quest_desc":
         "問題を開いて接続先を確認し、回答を提出する操作デモです。実環境への攻撃・修復を行うものではありません。",
       "hero.quest_cta": "現在の操作デモを見る",
-      "hero.startHref": "/docs/getting-started/#local-start",
+      "hero.startHref": "/docs/getting-started/index.ja.html#local-start",
       "hero.cta_demo": "起動ガイドへ →",
       "hero.cta_video": "▶ 1分で見る",
       "hero.host_prefix": "主催者の方へ:",
       "hero.cta_host": "開催ガイド",
-      "hero.hostHref": "./docs/manual/organizer/",
+      "hero.hostHref": "./docs/operate/run-an-event/index.ja.html",
       "hero.cta_quote": "Hosted Event の見積もり",
       "hero.trust": "合同会社 BULL 運営 · Apache 2.0",
       "app.lang": "◉ 日本語 ▼",
@@ -427,20 +427,20 @@
       "aud.b.p":
         "イベント、チーム、問題、得点を共通の画面で管理します。ローカルと AWS 開催では実行環境が異なります。問題ごとの接続条件と検証状況は運営ガイドで確認できます。",
       "aud.b.more": "運営ガイド",
-      "aud.b.moreHref": "./docs/manual/organizer/",
+      "aud.b.moreHref": "./docs/operate/run-an-event/index.ja.html",
       "aud.c.role": "エンジニア / 個人参加",
       "aud.c.h": "実戦で、腕を上げる。",
       "aud.c.p":
         "問題を解いて学ぶ OSS の競技基盤です。勉強会・学校・コミュニティでローカル開催でき、AWS 問題はクラウド開催で扱います。OSS ライセンスは無料ですが、クラウド資源の利用料は別です。",
       "aud.c.more": "問題を作る",
-      "aud.c.moreHref": "./docs/manual/problem-author/",
+      "aud.c.moreHref": "./docs/manual/problem-author/index.ja.html",
 
       "mailGame.roles":
         "競技への参加は主催者の招待から。ローカル／クラウドは主催者が選ぶ開催方式です。",
       "mailGame.join": "競技に参加する →",
-      "mailGame.joinHref": "./docs/manual/participant/",
+      "mailGame.joinHref": "./docs/manual/participant/index.ja.html",
       "mailGame.host": "競技を開催する →",
-      "mailGame.hostHref": "./docs/manual/organizer/",
+      "mailGame.hostHref": "./docs/operate/run-an-event/index.ja.html",
       "mailGame.h": "ゲームで遊ぶ",
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
@@ -479,7 +479,7 @@
       "extend.cta1": "問題カタログを見る",
       "extend.cta2": "new-problem skill",
       "extend.cta3": "問題作成ガイド",
-      "extend.cta3Href": "./docs/manual/problem-author/",
+      "extend.cta3Href": "./docs/manual/problem-author/index.ja.html",
       "extend.agent_title": "AI エージェントで始める",
       "extend.agent_lead":
         'Claude Code や Codex に下のプロンプトを貼り付けると、エージェントが TenkaCloud の説明から「遊ぶ / 立てる」の案内までやってくれます。中身は LLM 向けブリーフィング <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a> です。',
@@ -632,7 +632,7 @@
       "platform.authorLink": "Create your own problems →",
       "platform.pricingHref": "./pricing.en.html",
       "pricingPage.back": "Back to TenkaCloud",
-      "pricingPage.backHref": "./index.en.html",
+      "pricingPage.backHref": "./?lang=en",
       "pricingPage.title": "Pricing and service scope",
       "flow.lead":
         "Hosts prepare problems and teams. Participants work in an exercise environment and submit answers, then check the grading results.",
@@ -805,12 +805,12 @@
       "hero.quest_desc":
         "This walkthrough shows how to open a problem, check its endpoint and submit an answer. It does not perform attacks or repairs in a real environment.",
       "hero.quest_cta": "Open the current walkthrough",
-      "hero.startHref": "/docs/getting-started/index.en.html#local-start",
+      "hero.startHref": "/docs/getting-started/#local-start",
       "hero.cta_demo": "Open the startup guide →",
       "hero.cta_video": "▶ Watch in one minute",
       "hero.host_prefix": "Hosting an event?",
       "hero.cta_host": "Hosting guide",
-      "hero.hostHref": "./docs/manual/organizer/index.en.html",
+      "hero.hostHref": "./docs/operate/run-an-event/",
       "hero.cta_quote": "Get a Hosted Event quote",
       "hero.trust": "Operated by BULL LLC · Apache 2.0",
       "app.lang": "◉ English ▼",
@@ -894,20 +894,20 @@
       "aud.b.p":
         "Manage events, teams, problems and scores in shared consoles. Local and AWS hosting use different runtimes. Check the organizer guide for each problem’s access conditions and verification status.",
       "aud.b.more": "Operator guide",
-      "aud.b.moreHref": "./docs/manual/organizer/index.en.html",
+      "aud.b.moreHref": "./docs/operate/run-an-event/",
       "aud.c.role": "Engineers / individual learners",
       "aud.c.h": "Sharpen on the real thing.",
       "aud.c.p":
         "An open-source platform for learning through competitions. Communities and schools can host locally; AWS exercises use cloud hosting. The OSS license is free; cloud resources are billed separately.",
       "aud.c.more": "Author a problem",
-      "aud.c.moreHref": "./docs/manual/problem-author/index.en.html",
+      "aud.c.moreHref": "./docs/manual/problem-author/",
 
       "mailGame.roles":
         "Join a competition through your organizer's invitation. Local and cloud are hosting choices made by the organizer.",
       "mailGame.join": "Join a competition →",
-      "mailGame.joinHref": "./docs/manual/participant/index.en.html",
+      "mailGame.joinHref": "./docs/manual/participant/",
       "mailGame.host": "Host a competition →",
-      "mailGame.hostHref": "./docs/manual/organizer/index.en.html",
+      "mailGame.hostHref": "./docs/operate/run-an-event/",
       "mailGame.h": "Play a game",
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
@@ -946,7 +946,7 @@
       "extend.cta1": "Browse the catalog",
       "extend.cta2": "new-problem skill",
       "extend.cta3": "Problem author guide",
-      "extend.cta3Href": "./docs/manual/problem-author/index.en.html",
+      "extend.cta3Href": "./docs/manual/problem-author/",
       "extend.agent_title": "Start with an AI agent",
       "extend.agent_lead":
         'Paste the prompt below into Claude Code or Codex and the agent will explain TenkaCloud and guide you through playing or hosting. It reads the LLM briefing <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a>.',
@@ -1122,19 +1122,19 @@
         "./privacy.en.html": "./privacy.html",
         "./terms.en.html": "./terms.html",
         "./legal.en.html": "./legal.html",
-        "./docs/index.en.html": "./docs/",
+        "./docs/": "./docs/index.ja.html",
       },
       en: {
         "./privacy.html": "./privacy.en.html",
         "./terms.html": "./terms.en.html",
         "./legal.html": "./legal.en.html",
-        "./docs/": "./docs/index.en.html",
+        "./docs/index.ja.html": "./docs/",
       },
     };
     var hrefMap = LEGAL_HREF_MAP[lang] || {};
     document
       .querySelectorAll(
-        'footer a[href$="privacy.html"], footer a[href$="terms.html"], footer a[href$="legal.html"], footer a[href$="privacy.en.html"], footer a[href$="terms.en.html"], footer a[href$="legal.en.html"], a[href="./docs/"], a[href="./docs/index.en.html"]',
+        'footer a[href$="privacy.html"], footer a[href$="terms.html"], footer a[href$="legal.html"], footer a[href$="privacy.en.html"], footer a[href$="terms.en.html"], footer a[href$="legal.en.html"], a[href="./docs/index.ja.html"], a[href="./docs/"]',
       )
       .forEach((a) => {
         var src = a.getAttribute("href");
@@ -1145,7 +1145,7 @@
   /**
    * Resolve the initial language with this priority:
    *   1. `?lang=ja|en` URL query (= shareable links)
-   *   2. static page language (= index.en.html is crawlable without JavaScript)
+   *   2. static page language (= index.ja.html is crawlable without JavaScript)
    *   3. localStorage `tenkacloud.lang` (= sticky user choice)
    *   4. navigator.language starts with `ja` (= visitor's browser preference)
    *   5. default `en` (= 英語を 1st citizen に置く OSS / 海外への露出を想定)

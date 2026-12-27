@@ -1,6 +1,33 @@
 # Short addresses that people type or guess when the site is shared abroad.
-/en  /index.en.html  302
+/en  /?lang=en  302
+/ja  /index.ja.html  302
 /es  /stop-the-leak/es/  302
+
+# English moved to the address of each page itself, and Japanese to `index.ja.html` beside it.
+/index.en.html  /?lang=en  301
+/index.en  /?lang=en  301
+
+# Pages of the manual that were joined with others.
+/docs/manual/  /docs/  301
+/docs/manual/index.en  /docs/  301
+/docs/manual/index.en.html  /docs/  301
+/docs/reference/onboarding-analytics/*  /docs/  301
+/docs/manual/organizer/*  /docs/operate/run-an-event/  301
+/docs/manual/developer/*  https://github.com/susumutomita/TenkaCloud/blob/main/CONTRIBUTING.md  301
+/docs/concepts/architecture/*  https://github.com/susumutomita/TenkaCloud/blob/main/docs/architecture/README.md  301
+/docs/concepts/problem-packs/*  /docs/manual/problem-author/  301
+/docs/tutorials/first-pack/*  /docs/manual/problem-author/  301
+/docs/reference/runtime-matrix/*  /docs/operate/use-existing-pack/  301
+/docs/reference/pack-manifest/*  /docs/reference/cli/  301
+/docs/reference/problem-metadata/*  /docs/reference/cli/  301
+/docs/reference/validation-errors/*  /docs/reference/cli/  301
+/docs/reference/security-provenance/*  https://github.com/susumutomita/TenkaCloud/blob/main/docs/architecture/cloud-access.md  301
+/docs/index.en.html  /docs/  301
+/docs/index.en  /docs/  301
+/docs/:page/index.en.html  /docs/:page/  301
+/docs/:page/index.en  /docs/:page/  301
+/docs/:part/:page/index.en.html  /docs/:part/:page/  301
+/docs/:part/:page/index.en  /docs/:part/:page/  301
 
 # An address that an earlier talk was shared with.
 /landing/acp2026/*  /acp2026/  301

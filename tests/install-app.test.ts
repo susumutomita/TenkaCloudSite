@@ -78,7 +78,7 @@ function installPrompt(outcome: "accepted" | "dismissed") {
 }
 
 test("both pages declare the same standalone app and the manifest links real PNGs", () => {
-  for (const page of ["index.html", "index.en.html"]) {
+  for (const page of ["index.ja.html", "index.html"]) {
     expect(read(page)).toContain('rel="manifest" href="./manifest.webmanifest"');
   }
   const manifest = JSON.parse(read("manifest.webmanifest")) as {
@@ -97,7 +97,7 @@ test("both pages declare the same standalone app and the manifest links real PNG
     scope: "./",
     display: "standalone",
   });
-  expect(read("index.html")).toContain(
+  expect(read("index.ja.html")).toContain(
     `<meta name="theme-color" content="${manifest.theme_color}" />`,
   );
   expect(manifest.icons.map(({ sizes, purpose }) => `${sizes} ${purpose}`)).toEqual([

@@ -1,15 +1,15 @@
-import { inspectionRow } from "./cases.js?v=09ce225f20";
-import { COPY } from "./copy.js?v=09ce225f20";
+import { inspectionRow } from "./cases.js?v=0778e4653b";
+import { COPY } from "./copy.js?v=0778e4653b";
 import {
   advanceClock,
   createClock,
   inspectionOpen,
   progress,
   viewAfterAnswer,
-} from "./deadline.js?v=09ce225f20";
-import { button, element } from "./dom.js?v=09ce225f20";
-import { updateIdnFonts } from "./idn-explanation.js?v=09ce225f20";
-import { createEmail } from "./mail-view.js?v=09ce225f20";
+} from "./deadline.js?v=0778e4653b";
+import { button, element } from "./dom.js?v=0778e4653b";
+import { updateIdnFonts } from "./idn-explanation.js?v=0778e4653b";
+import { createEmail } from "./mail-view.js?v=0778e4653b";
 import {
   createRun,
   currentCase,
@@ -22,8 +22,8 @@ import {
   roundScore,
   tap,
   totals,
-} from "./model.js?v=09ce225f20";
-import { createResultsView } from "./result-view.js?v=09ce225f20";
+} from "./model.js?v=0778e4653b";
+import { createResultsView } from "./result-view.js?v=0778e4653b";
 
 const byId = (id) => document.getElementById(id);
 let lang = new URL(location.href).searchParams.get("lang") === "en" ? "en" : "ja";

@@ -6,7 +6,7 @@ import { JSDOM } from "jsdom";
 
 const landing = join(import.meta.dir, "../public");
 const read = (path: string) => readFileSync(join(landing, path), "utf8");
-const PAGES = { ja: "index.html", en: "index.en.html" } as const;
+const PAGES = { ja: "index.ja.html", en: "index.html" } as const;
 
 describe("the landing page's way into the first exercise", () => {
   for (const locale of ["ja", "en"] as const) {

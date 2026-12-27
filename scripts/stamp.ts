@@ -41,7 +41,7 @@ const ASSETS = [
 ];
 export const PAGES = [
   "index.html",
-  "index.en.html",
+  "index.ja.html",
   "pricing.html",
   "pricing.en.html",
   "ss-bootcamp4-2026-11/index.html",
