@@ -1,7 +1,11 @@
 # Short addresses that people type or guess when the site is shared abroad.
 /en  /?lang=en  302
 /ja  /index.ja.html  302
-/es  /stop-the-leak/es/  302
+/es  /?lang=en  302
+
+# Exercises that were taken off the site. Their addresses were shared, so they lead to the front page.
+/stop-the-leak/*  /  302
+/trace-lab/*  /  302
 
 # English moved to the address of each page itself, and Japanese to `index.ja.html` beside it.
 /index.en.html  /?lang=en  301

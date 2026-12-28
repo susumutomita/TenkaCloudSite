@@ -180,7 +180,7 @@ describe("entry screen selection and motion", () => {
   it("explains Simulator’s subset and leaves the approved legal and pricing details intact", () => {
     const doc = new JSDOM(read("index.ja.html")).window.document;
     expect(doc.querySelector("#how-it-works")?.textContent).toContain("TenkaCloud Simulator");
-    expect(doc.querySelector("#how-it-works")?.textContent).toContain("対応APIは一部");
+    expect(doc.querySelector("#how-it-works")?.textContent).toContain("対応するAPIやコンソール");
     expect(doc.querySelector(".hero .hero-trust")).toBeNull();
     expect(doc.querySelector("footer")?.textContent).toContain("Apache License 2.0");
     expect(doc.querySelector("#try h2")?.textContent).not.toContain("今、試せること");

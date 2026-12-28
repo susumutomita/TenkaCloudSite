@@ -18,7 +18,7 @@
 
 ## Choose by the user's goal
 
-- Try an exercise in the browser: [Stop the leak](https://tenkacloud.com/stop-the-leak/en/) · [Detén la fuga](https://tenkacloud.com/stop-the-leak/es/) · [情報漏洩を止める1問](https://tenkacloud.com/stop-the-leak/?lang=ja). No account or install. The server is a program inside the browser tab, not AWS and not the TenkaCloud Simulator; all data is fictional.
+- Learn the basics in a browser game: [API Guardian (Cloud Master)](https://tenkacloud.com/cloud-master/?lang=en) · [Spot the risky email difference](https://tenkacloud.com/mail-detective/?lang=en) · [APIの番人](https://tenkacloud.com/cloud-master/?lang=ja) · [メールの間違いさがし。](https://tenkacloud.com/mail-detective/?lang=ja). No account or install.
 - Plan a cloud resilience drill: [English game day guide](https://tenkacloud.com/gameday/) · [クラウド障害対応訓練（ゲームデイ）の始め方](https://tenkacloud.com/gameday/ja/). Defines recovery checks, isolated team environments, scoring, and cleanup.
 - [Start on your computer](https://tenkacloud.com/docs/getting-started/): installation, a first event, stopping and resuming.
 - [Take part in an event](https://tenkacloud.com/docs/manual/participant/): the organizer's address and team key; answer in the format requested by the problem.

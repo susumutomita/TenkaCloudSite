@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
-import { writeExercisePages } from "./stop-the-leak-pages.mjs";
 
 /**
  * Cloudflare can keep a changed file for a while in each region. So a page names the content of
@@ -16,24 +15,20 @@ export function assetVersion(content: string | Buffer): string {
 }
 
 /** The games load their modules from each other, so all files of a game share one version. */
-export const GAMES = ["cloud-master", "mail-detective", "work-dm", "stop-the-leak", "trace-lab"];
+export const GAMES = ["cloud-master", "mail-detective", "work-dm"];
 
 /** Other files that pages load, from the root of the site. */
 const ASSETS = [
   "styles/main.css",
-  "styles/incident.css",
   "styles/platform.css",
   "styles/pricing.css",
   "app.js",
   "entry-scenes.js",
-  "incident-story.js",
   "install-app.js",
   "platform-motion.js",
   "platform-page.js",
   "pricing-page.js",
   "videos/lp/tenkacloud-60s.mp4",
-  "videos/lp/stop-the-leak.ja.mp4",
-  "videos/lp/stop-the-leak.en.mp4",
   "assets/lp-motion/participant.mp4",
   "assets/lp-motion/organizer.mp4",
   "assets/lp-motion/game.mp4",
@@ -111,7 +106,6 @@ function stampGame(directory: string) {
 
 if (import.meta.main) {
   for (const game of GAMES) stampGame(join(site, game));
-  writeExercisePages();
   const versions = currentVersions();
   for (const page of PAGES) {
     const path = join(site, page);
