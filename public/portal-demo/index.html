@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>TenkaCloud</title>
+<script>
+  // The demo that was here made up its data. TenkaCloud itself now runs in the browser. The
+  // addresses of the demo were shared, so each leads to what it showed.
+  (function () {
+    var given = decodeURIComponent(location.search);
+    var spoken = /[?&]lang=(ja|en)/.exec(given);
+    var language = spoken ? spoken[1] : navigator.language.indexOf("ja") === 0 ? "ja" : "en";
+    var page = language === "ja" ? "index.ja.html" : "";
+    if (/[?&]goto=\/problems\/01HZX0M1L0CALPLAYTENKA0002/.test(given))
+      location.replace("/docs/getting-started/" + page);
+    else if (/[?&]goto=\/problems(?:[?#&]|$)/.test(given)) location.replace("/games/" + page);
+    else location.replace("/play/?lang=" + language);
+  })();
+</script>
+</head>
+<body>
+<p><a href="/play/">Play in your browser / ブラウザで遊ぶ</a></p>
+<p><a href="/games/">Games / ゲーム</a></p>
+</body>
+</html>

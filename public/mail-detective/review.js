@@ -1,4 +1,4 @@
-import { element as node } from "./dom.js?v=0778e4653b";
+import { element as node } from "./dom.js?v=71f8e08def";
 
 // Original learning copy. Official links are separate from the inert fictional email targets.
 const source = {

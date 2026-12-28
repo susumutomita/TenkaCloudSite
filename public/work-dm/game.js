@@ -1,5 +1,5 @@
-import { COPY, shareHref } from "./copy.js?v=f21bf31672";
-import { choose, elapse, hits, ROUND_MS, score, start, TASKS } from "./model.js?v=f21bf31672";
+import { COPY, shareHref } from "./copy.js?v=51c1478308";
+import { choose, elapse, hits, ROUND_MS, score, start, TASKS } from "./model.js?v=51c1478308";
 
 let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ja";
 let state = start();
@@ -438,7 +438,7 @@ function render() {
   $("instruction").textContent = "";
   $("format").textContent = training ? "" : t.format;
   $("safety").textContent = training ? t.introMock : t.safety;
-  $("games").href = `../portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${lang}`)}`;
+  $("games").href = `../games/${lang === "ja" ? "index.ja.html" : ""}`;
   for (const l of ["ja", "en"]) $(l).setAttribute("aria-pressed", String(lang === l));
   $("feedback").textContent = "";
   $("app").replaceChildren(...(state.outcome ? [messageWindow(t), result(t)] : [play(t)]));

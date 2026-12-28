@@ -11,7 +11,7 @@
 - Problems: AWS (CloudFormation) on the built-in Simulator or in the AWS accounts of the teams; Docker, on a computer only; Battles that consist of rules, such as Cryptography Battle. Google Cloud, Azure and Sakura Cloud have not been tried with real accounts.
 - Content: the [TenkaCloudChallenge](https://github.com/susumutomita/TenkaCloudChallenge) catalog, or private Problem Packs.
 - Integrations: [MCP server](https://github.com/susumutomita/TenkaCloud/blob/main/docs/mcp.md) for AI agents; [CTFd plugin](https://github.com/susumutomita/TenkaCloud/blob/main/integrations/ctfd/README.md) that starts TenkaCloud Docker exercises from CTFd challenges.
-- Try it: [demo portal](https://tenkacloud.com/portal-demo/?demo=1) in the browser, or `brew install susumutomita/tap/tenkacloud` and then `tenkacloud` on macOS or Linux.
+- Try it: [a whole competition in the browser](https://tenkacloud.com/play/), without an account, or `brew install susumutomita/tap/tenkacloud` and then `tenkacloud` on macOS or Linux.
 - Keywords: hands-on cloud training, GameDay-style exercises, CTF, hands-on labs, cloud competition platform, multi-cloud, self-hosted, open source.
 
 [English site](https://tenkacloud.com/) · [公式サイト](https://tenkacloud.com/index.ja.html)

@@ -147,10 +147,10 @@
       "motion.pause": "動きを止める",
       "motion.play": "動きを再生",
       "platform.demoBody":
-        "サンプル問題で、接続先の確認から回答の提出まで試せます。実AWSへの接続は不要です。",
+        "サーバーも、画面も、模擬の AWS も、ページの中で動きます。参加者として問題を解くことも、主催者として大会を開くこともできます。",
       "platform.gameBody": "セキュリティの基礎をブラウザーで。",
       "platform.localShort": "問題を選んで、チームを招待。",
-      "platform.entryNotes": "利用条件とデモの範囲",
+      "platform.entryNotes": "動く条件とデータの扱い",
       "platform.youtube": "YouTube で見る ↗",
       "platform.filmEyebrow": "1分で見る",
       "platform.filmTitle":
@@ -188,8 +188,9 @@
       "platform.h1b": "実践で学ぶ。",
       "platform.definition":
         "自分たちの問題で、環境を動かして学ぶ OSS 基盤。演習の開催から回答・採点まで、ひとつにつながります。",
-      "platform.primary": "1分の紹介動画を見る ↓",
-      "platform.primaryNote": "参加・開催・Simulatorを実際の画面で紹介",
+      "platform.primary": "ブラウザで遊んでみる →",
+      "platform.primaryNote":
+        "登録もインストールも要りません。大会がまるごと、ブラウザの中で動きます。",
       "platform.brewTitle": "Mac なら、すぐ入ります。",
       "platform.brewCopy": "コピー",
       "platform.brewNote":
@@ -232,16 +233,16 @@
         "回答を提出すると採点結果が返り、得点に反映。主催者も結果を確認し、研修や競技を進められます。",
       "flow.scoreMeta": "参加者・主催者 / 回答と結果",
       "entry.legend": "試したいことを選ぶ",
-      "entry.demo": "回答と採点",
+      "entry.demo": "大会を遊ぶ",
       "entry.game": "基礎を学ぶ",
       "entry.host": "演習を開く",
       "platform.tryEyebrow": "最初の一歩",
       "platform.tryTitle":
         '<span class="copy-phrase">ゲームで基礎を学ぶ。</span><span class="copy-phrase">チームで演習する。</span>',
-      "platform.demoStatus": "登録不要 / 参加画面のサンプル",
+      "platform.demoStatus": "登録不要 / 実物の画面",
       "platform.demoTitle":
-        '<span class="copy-phrase"><span class="copy-word">回答・</span><span class="copy-word">ヒント・</span><span class="copy-word">採点を</span></span><span class="copy-phrase"><span class="copy-word">6ステップで</span><span class="copy-word">体験。</span></span>',
-      "platform.demoLink": "サンプル問題に進む →",
+        '<span class="copy-phrase"><span class="copy-word">大会を</span><span class="copy-word">まるごと、</span></span><span class="copy-phrase"><span class="copy-word">ブラウザの</span><span class="copy-word">中で。</span></span>',
+      "platform.demoLink": "大会を始める →",
       "platform.gameStatus": "ブラウザー / AWS・登録不要",
       "platform.localStatus": "自分のPC / AWS不要",
       "platform.localTitle":
@@ -270,13 +271,8 @@
       "hero.sub": "漏えいの仕組みを知り、手を動かして止めてみよう。",
       "hero.vibe":
         "<strong>最初の1問を準備中です。</strong> 他人の架空の顧客情報が見えてしまう。設定を直し、他人は読めず本人は使えることを確かめる演習です。所要時間は未検証で、まだプレーできません。",
-      "hero.quest_meta": "現在公開中 · ブラウザ操作デモ · 登録不要",
-      "hero.quest_badge": "ブラウザ体験版",
-      "hero.quest_diff": "インストール不要",
-      "hero.quest_title": "演習の流れを試してみる。",
-      "hero.quest_desc":
-        "問題を開いて接続先を確認し、回答を提出する操作デモです。実環境への攻撃・修復を行うものではありません。",
-      "hero.quest_cta": "現在の操作デモを見る",
+      "platform.playBody":
+        "ブラウザの大会は、実際の AWS にはつながりません。入力した内容はブラウザの外へ出ず、ページを閉じると消えます。1 人で試すためのものです。ほかの人と競うときは、大会を開きます。",
       "hero.startHref": "/docs/getting-started/index.ja.html",
       "hero.cta_demo": "起動ガイドへ →",
       "hero.cta_video": "▶ 1分で見る",
@@ -380,7 +376,8 @@
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
       "mailGame.cta": "ゲーム一覧へ →",
-      "mailGame.href": "./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja",
+      "mailGame.href": "./games/index.ja.html",
+      "play.href": "/play/?lang=ja",
 
       stats: [
         {
@@ -423,7 +420,7 @@
       "extend.agent_video_href": "https://www.youtube.com/watch?v=nLsSJ3npdfw",
       "extend.agent_video_embed_src": "https://www.youtube.com/embed/nLsSJ3npdfw",
       "extend.agent_video_title": "ローカル起動の紹介動画（現行手順は体験版・ガイド参照）",
-      "extend.agent_tutorial": "ブラウザ体験版で進める →",
+      "extend.agent_tutorial": "先にブラウザで遊んでみる →",
 
       "book.eyebrow": "本で読む",
       "book.h2": "作り方を一冊にまとめてあります。",
@@ -540,10 +537,10 @@
       "motion.pause": "Pause motion",
       "motion.play": "Play motion",
       "platform.demoBody":
-        "Follow a sample problem from opening its endpoint to submitting an answer. No connection to real AWS is needed.",
+        "The server, the screens and a simulated AWS all run inside the page. Solve problems as a team, or run the event as its organizer.",
       "platform.gameBody": "Security basics, in your browser.",
       "platform.localShort": "Choose problems. Invite your team.",
-      "platform.entryNotes": "Requirements and walkthrough scope",
+      "platform.entryNotes": "Requirements and your data",
       "platform.youtube": "Watch on YouTube ↗",
       "platform.filmEyebrow": "Watch in one minute",
       "platform.filmTitle":
@@ -586,8 +583,9 @@
       "platform.h1b": "learned by doing.",
       "platform.definition":
         "An open-source platform for hands-on cloud and security learning. Bring your own problems, run an exercise, and see participants’ answers and scores.",
-      "platform.primary": "Watch the one-minute introduction ↓",
-      "platform.primaryNote": "See participation, hosting and Simulator in the actual interface",
+      "platform.primary": "Play in your browser →",
+      "platform.primaryNote":
+        "No account and no installation. A whole competition runs inside your browser.",
       "platform.brewTitle": "On a Mac, it installs in one line.",
       "platform.brewCopy": "Copy",
       "platform.brewNote":
@@ -630,16 +628,16 @@
         "Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.",
       "flow.scoreMeta": "PARTICIPANT & HOST / ANSWERS AND RESULTS",
       "entry.legend": "Choose what to try",
-      "entry.demo": "Answers & scores",
+      "entry.demo": "Play a competition",
       "entry.game": "Learn basics",
       "entry.host": "Host an exercise",
       "platform.tryEyebrow": "Start here",
       "platform.tryTitle":
         '<span class="copy-phrase">Learn through games.</span><span class="copy-phrase">Run exercises with your team.</span>',
-      "platform.demoStatus": "NO SIGNUP / SAMPLE PARTICIPANT WORKFLOW",
+      "platform.demoStatus": "NO SIGNUP / THE REAL SCREENS",
       "platform.demoTitle":
-        '<span class="copy-phrase">Try answers, hints and grading.</span><span class="copy-phrase">In six steps.</span>',
-      "platform.demoLink": "Open the sample problem →",
+        '<span class="copy-phrase">Play a whole competition.</span><span class="copy-phrase">In your browser.</span>',
+      "platform.demoLink": "Start a competition →",
       "platform.gameStatus": "Browser / no AWS or signup",
       "platform.localStatus": "Your PC / no AWS account",
       "platform.localTitle":
@@ -669,13 +667,8 @@
       "hero.sub": "Understand how data leaks, then practice stopping it.",
       "hero.vibe":
         "<strong>The first challenge is in development.</strong> Someone else’s fictional customer data is exposed. Fix the settings, then check that others cannot read it while its owner still can. Completion time is unverified; this challenge is not playable yet.",
-      "hero.quest_meta": "Available now · Browser walkthrough · No signup",
-      "hero.quest_badge": "Browser walkthrough",
-      "hero.quest_diff": "No installation",
-      "hero.quest_title": "Try the exercise flow.",
-      "hero.quest_desc":
-        "This walkthrough shows how to open a problem, check its endpoint and submit an answer. It does not perform attacks or repairs in a real environment.",
-      "hero.quest_cta": "Open the current walkthrough",
+      "platform.playBody":
+        "The competition in the browser never reaches the real AWS. What you enter stays in your browser and is gone when you close the page. It is for trying alone. To compete with others, host an event.",
       "hero.startHref": "/docs/getting-started/",
       "hero.cta_demo": "Open the startup guide →",
       "hero.cta_video": "▶ Watch in one minute",
@@ -779,7 +772,8 @@
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
       "mailGame.cta": "Browse games →",
-      "mailGame.href": "./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Den",
+      "mailGame.href": "./games/",
+      "play.href": "/play/?lang=en",
 
       stats: [
         {
@@ -823,7 +817,7 @@
       "extend.agent_video_embed_src": "https://www.youtube.com/embed/GDu9FhWrQns",
       "extend.agent_video_title":
         "Local startup introduction; use the walkthrough and guide for current steps",
-      "extend.agent_tutorial": "Continue in the browser walkthrough →",
+      "extend.agent_tutorial": "Play in your browser first →",
 
       "book.eyebrow": "Read the book",
       "book.h2": "The whole method, in one book.",

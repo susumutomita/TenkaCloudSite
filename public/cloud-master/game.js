@@ -1,5 +1,5 @@
-import { loadCatalog } from "./api-catalog.js?v=3638284e92";
-import { CORRECT_PER_LEVEL, lessonForLevel } from "./curriculum.js?v=3638284e92";
+import { loadCatalog } from "./api-catalog.js?v=fc03be4418";
+import { CORRECT_PER_LEVEL, lessonForLevel } from "./curriculum.js?v=fc03be4418";
 import {
   collect,
   createGame,
@@ -13,18 +13,18 @@ import {
   showLesson,
   start,
   tickInput,
-} from "./engine.js?v=3638284e92";
-import { explanationCard } from "./explanation.js?v=3638284e92";
-import { decisionFact, reasonDuration, reviewEntries } from "./feedback.js?v=3638284e92";
-import { formatCount, getLocale, setLocale, tr } from "./i18n.js?v=3638284e92";
-import { CARD_GAP, fieldCapacity } from "./layout.js?v=3638284e92";
-import { flowPositions } from "./motion.js?v=3638284e92";
-import { lessonNotice } from "./notices.js?v=3638284e92";
-import { clearSlices, pulseCombo, sliceCard } from "./paper-cut.js?v=3638284e92";
-import { createPaperSound } from "./paper-sound.js?v=3638284e92";
-import { loadQuestionLocale, questionView } from "./question-locales.js?v=3638284e92";
-import { buildShare } from "./share.js?v=3638284e92";
-import { formatSurvival } from "./time.js?v=3638284e92";
+} from "./engine.js?v=fc03be4418";
+import { explanationCard } from "./explanation.js?v=fc03be4418";
+import { decisionFact, reasonDuration, reviewEntries } from "./feedback.js?v=fc03be4418";
+import { formatCount, getLocale, setLocale, tr } from "./i18n.js?v=fc03be4418";
+import { CARD_GAP, fieldCapacity } from "./layout.js?v=fc03be4418";
+import { flowPositions } from "./motion.js?v=fc03be4418";
+import { lessonNotice } from "./notices.js?v=fc03be4418";
+import { clearSlices, pulseCombo, sliceCard } from "./paper-cut.js?v=fc03be4418";
+import { createPaperSound } from "./paper-sound.js?v=fc03be4418";
+import { loadQuestionLocale, questionView } from "./question-locales.js?v=fc03be4418";
+import { buildShare } from "./share.js?v=fc03be4418";
+import { formatSurvival } from "./time.js?v=fc03be4418";
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -620,7 +620,7 @@ function result() {
   );
   const practice = document.createElement("a");
   const practiceLang = document.documentElement.lang === "en" ? "en" : "ja";
-  practice.href = `../portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${practiceLang}#cloud-practice`)}`;
+  practice.href = `../play/?lang=${practiceLang}`;
   practice.textContent =
     practiceLang === "en"
       ? "Put safe cloud operations into practice"
@@ -1023,11 +1023,7 @@ for (let node = walker.nextNode(); node; node = walker.nextNode()) {
 function applyStaticLocale() {
   const locale = getLocale();
   document.documentElement.lang = locale;
-  attribute(
-    $("games-link"),
-    "href",
-    `../portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${locale}`)}`,
-  );
+  attribute($("games-link"), "href", `../games/${locale === "ja" ? "index.ja.html" : ""}`);
   attribute($("games-link"), "aria-label", tr("ゲーム一覧へ戻る"));
   attribute($("privacy-link"), "href", locale === "en" ? "../privacy.en.html" : "../privacy.html");
   document.title = tr("APIの番人。 | 目指せクラウドマスター");

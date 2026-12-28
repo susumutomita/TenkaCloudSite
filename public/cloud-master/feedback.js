@@ -1,5 +1,5 @@
-import { tr } from "./i18n.js?v=3638284e92";
-import { questionView } from "./question-locales.js?v=3638284e92";
+import { tr } from "./i18n.js?v=fc03be4418";
+import { questionView } from "./question-locales.js?v=fc03be4418";
 export const REASON_DURATION_MS = 2000;
 export function decisionFact(question, locale = "ja") {
   const view = questionView(question, locale);

@@ -19,7 +19,7 @@ const SITE = join(import.meta.dir, "../public");
 const read = (path: string) => readFileSync(join(SITE, path), "utf8");
 const page = (path: string) => new JSDOM(read(path)).window.document;
 /** What the build adds from TenkaCloud. The build checks the links again with these in place. */
-const FROM_TENKACLOUD = ["/docs/", "/portal-demo/", "/admin-demo/", "/keep-it-cold/"];
+const FROM_TENKACLOUD = ["/docs/", "/play/", "/keep-it-cold/"];
 
 test("no link leads nowhere", () => {
   expect(brokenLinks(SITE, FROM_TENKACLOUD)).toEqual([]);
@@ -32,7 +32,7 @@ test("no file is too large for Cloudflare Pages", () => {
   expect(large).toEqual([]);
 });
 
-describe("the front page and the prices, in both languages", () => {
+describe("the front page, the prices and the games, in both languages", () => {
   const PAIRS = [
     [
       "index.ja.html",
@@ -45,6 +45,12 @@ describe("the front page and the prices, in both languages", () => {
       "pricing.en.html",
       "https://tenkacloud.com/pricing.html",
       "https://tenkacloud.com/pricing.en.html",
+    ],
+    [
+      "games/index.ja.html",
+      "games/index.html",
+      "https://tenkacloud.com/games/index.ja.html",
+      "https://tenkacloud.com/games/",
     ],
   ] as const;
 
@@ -176,7 +182,7 @@ describe("what search engines and agents read", () => {
     const full = read("llms-full.txt");
     for (const part of [
       "Instructions for the agent reading this",
-      "https://tenkacloud.com/portal-demo/?demo=1&goto=start",
+      "https://tenkacloud.com/play/",
       "brew install susumutomita/tap/tenkacloud",
       "make local",
       "tenkacloud cloud deploy",
@@ -206,10 +212,37 @@ describe("talks", () => {
   });
 });
 
-test("a missing page answers for itself at any depth, and leads back into a demo", () => {
+/** Where a script in the head of a page sends a browser that opens this address. */
+function leads(path: string, address: string, language = "en-US"): string | undefined {
+  const targets: string[] = [];
+  const { pathname, search } = new URL(address, "https://tenkacloud.com");
+  const location = { pathname, search, replace: (to: string) => targets.push(to) };
+  const script = page(path).querySelector("head script")?.textContent ?? "";
+  new Function("location", "navigator", script)(location, { language });
+  return targets[0];
+}
+
+test.each([
+  ["/portal-demo/?demo=1", "en-US", "/play/?lang=en"],
+  ["/portal-demo/?demo=1&goto=start", "ja-JP", "/play/?lang=ja"],
+  ["/portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja", "en-US", "/games/index.ja.html"],
+  ["/portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Den%23cloud-practice", "ja-JP", "/games/"],
+  [
+    "/portal-demo/?demo=1&goto=/problems/01HZX0M1L0CALPLAYTENKA0002",
+    "en-US",
+    "/docs/getting-started/",
+  ],
+  ["/portal-demo/?goto=%2Fproblems%2F01HZX0M0UNDR5TND7ENKA0CL0D", "en-US", "/play/?lang=en"],
+])("the address of the old demo %s leads a %s browser to %s", (address, language, target) => {
+  expect(leads("portal-demo/index.html", address, language)).toBe(target);
+});
+
+test("a missing page answers for itself at any depth, and knows the paths of the old demo", () => {
   const html = read("404.html");
-  expect(html).toContain("portal-demo|admin-demo");
-  expect(html).toContain('"/?goto=" + encodeURIComponent');
+  expect(leads("404.html", "/somewhere")).toBeUndefined();
+  expect(leads("404.html", "/portal-demo/problems?lang=ja")).toBe(
+    "/portal-demo/?goto=%2Fproblems%3Flang%3Dja",
+  );
   expect(html).not.toMatch(/(?:href|src)="\.\.?\//);
   expect(html).not.toContain('rel="stylesheet"');
   expect(html).toContain('name="robots" content="noindex"');

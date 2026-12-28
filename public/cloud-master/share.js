@@ -1,5 +1,5 @@
-import { tr } from "./i18n.js?v=3638284e92";
-import { formatSurvival } from "./time.js?v=3638284e92";
+import { tr } from "./i18n.js?v=fc03be4418";
+import { formatSurvival } from "./time.js?v=fc03be4418";
 
 const PREVIEW_ORIGIN = "https://feat-cloud-master-game.tenkacloud-www.pages.dev";
 const PRODUCTION_HOSTS = new Set([

@@ -62,8 +62,8 @@ export function createNextStep(lang) {
   section.append(title, note);
   const links = [
     [
-      `../portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${lang}#social-practice`)}`,
-      lang === "en" ? "Explore themes and practice" : "テーマと実践問題を見る",
+      `../games/${lang === "ja" ? "index.ja.html" : ""}`,
+      lang === "en" ? "Other games and practice" : "ほかのゲームと演習を見る",
     ],
     [
       `../docs/manual/participant/${lang === "en" ? "" : "index.ja.html"}`,

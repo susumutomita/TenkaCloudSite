@@ -3,14 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <script>
-  // A reload inside a demo asks for a path that is no file. If the rewrite in `_redirects`
-  // does not catch it, this page leads back into the demo, which restores the path.
+  // The old demo had paths of its own, and they were shared. Its page knows where each leads now.
   (function () {
-    var m = location.pathname.match(/^\/(portal-demo|admin-demo)\/([^.]+)$/);
-    if (m) {
-      var rest = location.search ? "&" + location.search.slice(1) : "";
-      location.replace("/" + m[1] + "/?goto=" + encodeURIComponent("/" + m[2]) + rest);
-    }
+    var m = location.pathname.match(/^\/portal-demo\/([^.]+)$/);
+    if (m) location.replace("/portal-demo/?goto=" + encodeURIComponent("/" + m[1] + location.search));
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,7 +55,7 @@
   </p>
   <nav class="back">
     <a href="/">トップへ戻る / Back to home</a>
-    <a href="/portal-demo/?demo=1&amp;goto=start">デモを試す / Try the demo</a>
+    <a href="/play/">ブラウザで遊ぶ / Play in your browser</a>
   </nav>
 </main>
 </body>

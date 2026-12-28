@@ -1,4 +1,4 @@
-import { CASES } from "./cases.js?v=0778e4653b";
+import { CASES } from "./cases.js?v=71f8e08def";
 
 const text = (ja, en) => ({ ja, en });
 export const LEVELS = [

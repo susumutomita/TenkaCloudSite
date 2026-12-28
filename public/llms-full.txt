@@ -11,6 +11,7 @@ again. This guide is a map to current sources, not a substitute for checking the
 | User goal | Read first | First observable result |
 | --- | --- | --- |
 | Learn the basics in a browser game | [API Guardian (Cloud Master)](https://tenkacloud.com/cloud-master/?lang=en) or [Spot the risky email difference](https://tenkacloud.com/mail-detective/?lang=en); in Japanese [APIの番人](https://tenkacloud.com/cloud-master/?lang=ja) or [メールの間違いさがし。](https://tenkacloud.com/mail-detective/?lang=ja) | The game starts without an account, and shows the result at the end of a round |
+| Try TenkaCloud without installing it | [Play in the browser](https://tenkacloud.com/play/) | The team's screen shows a problem, and its answer a score. It is for one visitor, and everything ends when the page is closed |
 | Plan a cloud resilience game day | [English guide](https://tenkacloud.com/gameday/) or [日本語ガイド](https://tenkacloud.com/gameday/ja/) | A dry run demonstrates the recovery criteria, scoring, and cleanup |
 | Try it on a computer, no cloud account | [Start on your computer](https://tenkacloud.com/docs/getting-started/) | A team signs in, and the answer to a problem produces a result |
 | Run an event | [Run an event](https://tenkacloud.com/docs/operate/run-an-event/) | A test team's answer appears in the score, and Teardown removes every environment |
@@ -42,8 +43,7 @@ tools](https://tenkacloud.com/docs/getting-started/#install) and run `make local
 <https://github.com/susumutomita/TenkaCloud>. There the commands are `make down`, `make local-reset` and
 `make local-clear`, and the events are kept apart from those of `tenkacloud`.
 
-AWS problems run on the built-in Simulator there and never reach AWS. The [browser
-demo](https://tenkacloud.com/portal-demo/?demo=1&goto=start) is a separate preview with made-up data.
+AWS problems run on the built-in Simulator there and never reach AWS.
 
 ## In the user's cloud
 

@@ -98,7 +98,7 @@ describe("LP motion controls", () => {
     expect(page.videos[0]?.dataset.playback).toBe("poster");
     expect(
       page.window.document.querySelector("#try .platform-entry-media")?.getAttribute("href"),
-    ).toContain("portal-demo");
+    ).toContain("/play/");
     page.dom.window.close();
   });
 });

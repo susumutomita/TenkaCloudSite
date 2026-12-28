@@ -1,6 +1,6 @@
-import { LESSONS, lessonForLevel } from "./curriculum.js?v=3638284e92";
-import { tr } from "./i18n.js?v=3638284e92";
-import { PRESSURE_STAGES } from "./recognition.js?v=3638284e92";
+import { LESSONS, lessonForLevel } from "./curriculum.js?v=fc03be4418";
+import { tr } from "./i18n.js?v=fc03be4418";
+import { PRESSURE_STAGES } from "./recognition.js?v=fc03be4418";
 
 export function lessonNotice(level, locale = "ja") {
   const lesson = lessonForLevel(level);
