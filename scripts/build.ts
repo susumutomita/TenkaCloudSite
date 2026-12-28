@@ -14,6 +14,7 @@ import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { problemViews } from "../quests";
 import source from "../tenkacloud.json";
+import { dropRemovedGames } from "./demo-games";
 import { renderDocs } from "./docs";
 import { brokenLinks } from "./links";
 
@@ -107,6 +108,7 @@ await renderDocs(manuals, join(DIST, "docs"));
 
 if (!options.quick) {
   const demos = fetchTenkaCloud("demos");
+  dropRemovedGames(demos);
   run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], demos);
   addDemos(demos);
   addKeepItCold();

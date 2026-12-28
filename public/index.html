@@ -126,11 +126,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 <link rel="stylesheet" href="./styles/main.css?v=6f930e2dab" />
-<link rel="stylesheet" href="./styles/incident.css?v=2c9a2150f4" />
-<link rel="stylesheet" href="./styles/platform.css?v=cf6406ab75" />
+<link rel="stylesheet" href="./styles/platform.css?v=3f4b2e843f" />
 </head>
 <body class="platform-landing">
-<a class="landing-skip" href="#main-start" data-i18n="incident.skip">Skip to content</a>
+<a class="landing-skip" href="#main-start" data-i18n="nav.skip">Skip to content</a>
 
 <nav class="nav">
   <div class="wrap">
@@ -180,97 +179,7 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <a href="#try" data-i18n="platform.choose">Learn the basics or run an exercise ↓</a>
 <a href="./sales/" data-cta="sales-deck" data-i18n="platform.salesDeck">Business presentation (Japanese slides and PDF) →</a>
 </div>
-<div class="platform-preview">
-<p  data-i18n="platform.preview">Actual screens recorded in a local environment</p>
-<div class="platform-scene" data-scene="0">
-<div class="platform-scene-panels" aria-hidden="true">
-<div class="platform-scene-panel" data-scene-panel="0"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="portal-preview">
-            <div class="portal-page-title" data-i18n="preview.quests.title">Problem list (Quests)</div>
-            <div class="portal-page-desc" data-i18n="preview.quests.desc">A catalog of problems deployed to your team. Jump directly to each access URL from its card.</div>
-            <div class="portal-tabs" aria-label="カテゴリで絞り込み">
-              <span class="portal-tab active" data-i18n="preview.quests.all">All (3)</span>
-              <span class="portal-tab">Battle (2)</span>
-              <span class="portal-tab">Challenge (1)</span>
-            </div>
-            <div class="portal-container">
-              <div class="portal-container-title" data-i18n="preview.quests.unsolved">Unsolved (3)</div>
-              <div class="quest-card-list">
-                <div class="quest-card">
-                  <code>microservice-migration-battle</code>
-                  <span class="portal-badge red">Battle</span>
-                  <span class="portal-badge grey" data-i18n="preview.quests.diff_mid">Difficulty: intermediate</span>
-                  <span class="status-text" data-i18n="preview.quests.in_progress">In progress</span>
-                </div>
-                <div class="quest-card">
-                  <code>hello-world</code>
-                  <span class="portal-badge blue">Challenge</span>
-                  <span class="portal-badge grey" data-i18n="preview.quests.diff_intro">Difficulty: intro</span>
-                  <span class="status-text pending" data-i18n="preview.quests.unsolved_status">Unanswered</span>
-                </div>
-                <div class="quest-card">
-                  <code>hello-world-battle</code>
-                  <span class="portal-badge red">Battle</span>
-                  <span class="portal-badge grey" data-i18n="preview.quests.diff_mid">Difficulty: intermediate</span>
-                  <span class="status-text" data-i18n="preview.quests.in_progress">In progress</span>
-                </div>
-              </div>
-            </div>
-            <div class="portal-collapsed" data-i18n="preview.quests.cleared">⌄ Cleared (0)</div>
-          </div></div>
-<div class="platform-scene-panel" data-scene-panel="1"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="portal-preview score-events-preview">
-            <div class="portal-page-title" data-i18n="preview.score_events.title">Score events</div>
-            <div class="portal-page-desc" data-i18n="preview.score_events.desc">Your team's score-change history, auto-refreshed every 30 seconds. Up to 100 newest events.</div>
-            <div class="portal-container">
-              <div class="portal-container-title" data-i18n="preview.score_events.chart">Cumulative score trend</div>
-              <svg class="portal-chart" viewBox="0 0 560 210" role="img" aria-label="score events chart">
-                <rect width="560" height="210" fill="#fff"/>
-                <g stroke="#e5e9f0" stroke-width="1">
-                  <path d="M45 20H535M45 58H535M45 96H535M45 134H535M45 172H535"/>
-                  <path d="M45 20V172M125 20V172M205 20V172M285 20V172M365 20V172M445 20V172M535 20V172"/>
-                </g>
-                <polyline fill="none" stroke="#0972d3" stroke-width="3" points="45,165 86,158 126,148 166,140 206,128 246,120 286,108 326,99 366,87 406,79 446,66 535,42"/>
-                <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5d6877">
-                  <text x="8" y="24">2000</text><text x="8" y="62">1500</text><text x="8" y="100">1000</text><text x="14" y="138">500</text><text x="18" y="176">0</text>
-                  <text x="40" y="197">21:37:00</text><text x="198" y="197">21:43:00</text><text x="356" y="197">21:49:00</text>
-                </g>
-              </svg>
-            </div>
-            <div class="portal-container">
-              <div class="portal-container-title" data-i18n="preview.score_events.history">History (100)</div>
-              <table class="portal-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="preview.score_events.col_time">Occurred</th>
-                    <th data-i18n="preview.score_events.col_problem">Problem</th>
-                    <th data-i18n="preview.score_events.col_type">Type</th>
-                    <th data-i18n="preview.score_events.col_points">Delta</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-i18n="preview.score_events.time_now">Seconds ago</td>
-                    <td><code class="portal-code">microservice-migration-battle</code></td>
-                    <td><span class="portal-badge green">Battle (uptime)</span></td>
-                    <td><span class="portal-points negative">-100 pt</span></td>
-                  </tr>
-                  <tr>
-                    <td data-i18n="preview.score_events.time_minute">1 min ago</td>
-                    <td><code class="portal-code">hello-world</code></td>
-                    <td><span class="portal-badge blue">Challenge (flag)</span></td>
-                    <td><span class="portal-points positive">+800 pt</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div></div>
-<canvas class="platform-scene-canvas" content="drawable" aria-hidden="true"></canvas>
-</div>
-<div class="platform-scene-controls" hidden>
-<button type="button" class="platform-motion-toggle" data-motion-toggle><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button>
-<button type="button" data-scene-select="0" aria-pressed="true"><span>01</span> <span data-i18n="platform.sceneQuests">Explore problems</span></button>
-<button type="button" data-scene-select="1" aria-pressed="false"><span>02</span> <span data-i18n="platform.sceneScores">See results</span></button>
-</div>
-</div></div><p class="hero-secondary"><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-cta="watch-60s"><span data-i18n="hero.cta_video">▶ Watch in one minute</span></a>
+<div class="platform-preview" aria-hidden="true"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none"></video></div><p class="hero-secondary"><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-cta="watch-60s"><span data-i18n="hero.cta_video">▶ Watch in one minute</span></a>
 <button type="button" id="install-app" class="platform-install" data-i18n="install.button" hidden>Install as an app</button><span id="install-app-status" role="status"></span></p></div></div></section>
 
 
@@ -280,7 +189,7 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <div class="platform-entry-toolbar"><fieldset class="platform-entry-picker"><legend data-i18n="flow.legend">Explore the exercise workflow</legend><div class="platform-entry-options"><label><input type="radio" name="workflow-scene" value="0" checked><span data-i18n="flow.prepare">01 Prepare</span></label>
 <label><input type="radio" name="workflow-scene" value="1"><span data-i18n="flow.practice">02 Practice</span></label>
 <label><input type="radio" name="workflow-scene" value="2"><span data-i18n="flow.score">03 Submit & score</span></label>
-</div></fieldset><button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button></div><div data-entry-stage><article data-entry-panel="0" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="./docs/manual/problem-author/" aria-labelledby="workflow-prepare-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.prepareMeta">HOST / CREATE AN EXERCISE</p><h3 id="workflow-prepare-title" data-i18n="flow.prepareTitle">Run an exercise<br>with your own problems.</h3><p data-i18n="flow.prepareBody">Choose existing problems or create your own around your team’s needs. Select problems and teams, then start an exercise.</p><a href="./docs/manual/problem-author/" data-i18n="platform.customGuide">See how to write a problem →</a></div></div></article><article data-entry-panel="1" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="https://github.com/susumutomita/TenkaCloudSimulator#readme" aria-labelledby="workflow-practice-title"><video data-ambient-video data-src="/assets/lp-motion/simulator.mp4?v=41f98ddb11" poster="./assets/lp-motion/simulator.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.practiceMeta">STANDALONE SIMULATOR / LOCAL ENVIRONMENT</p><h3 id="workflow-practice-title" data-i18n="flow.practiceTitle">Practice cloud operations.<br>On your own computer.</h3><p data-i18n="flow.practiceBody">TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.</p><a href="https://github.com/susumutomita/TenkaCloudSimulator#readme" data-i18n="flow.practiceLink">Explore Simulator →</a></div></div></article><article data-entry-panel="2" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="/portal-demo/?demo=1&amp;goto=start" aria-labelledby="workflow-score-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.scoreMeta">PARTICIPANT & HOST / ANSWERS AND RESULTS</p><h3 id="workflow-score-title" data-i18n="flow.scoreTitle">Submit. Check the result.<br>Take the next challenge.</h3><p data-i18n="flow.scoreBody">Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.</p><a href="/portal-demo/?demo=1&amp;goto=start" data-i18n="platform.demoLink">Open the sample problem →</a></div></div></article></div><details class="platform-entry-notes"><summary data-i18n="flow.conditions">Scope and requirements</summary><p data-i18n="flow.scope">These are locally recorded examples. The Simulator footage shows standalone operation; participant permissions depend on the problem. Only a documented subset of APIs is implemented. Environment requirements, grading and costs vary by problem.</p><a href="https://github.com/susumutomita/TenkaCloudSimulator#readme" data-i18n="flow.scopeLink">Simulator scope and setup</a></details></div></section>
+</div></fieldset><button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button></div><div data-entry-stage><article data-entry-panel="0" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="./docs/manual/problem-author/" aria-labelledby="workflow-prepare-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.prepareMeta">HOST / CREATE AN EXERCISE</p><h3 id="workflow-prepare-title" data-i18n="flow.prepareTitle">Run an exercise<br>with your own problems.</h3><p data-i18n="flow.prepareBody">Choose existing problems or create your own around your team’s needs. Select problems and teams, then start an exercise.</p><a href="./docs/manual/problem-author/" data-i18n="platform.customGuide">See how to write a problem →</a></div></div></article><article data-entry-panel="1" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="https://github.com/susumutomita/TenkaCloudSimulator#readme" aria-labelledby="workflow-practice-title"><video data-ambient-video data-src="/assets/lp-motion/simulator.mp4?v=41f98ddb11" poster="./assets/lp-motion/simulator.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.practiceMeta">STANDALONE SIMULATOR / LOCAL ENVIRONMENT</p><h3 id="workflow-practice-title" data-i18n="flow.practiceTitle">Practice cloud operations.<br>On your own computer.</h3><p data-i18n="flow.practiceBody">TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.</p><a href="https://github.com/susumutomita/TenkaCloudSimulator#readme" data-i18n="flow.practiceLink">Explore Simulator →</a></div></div></article><article data-entry-panel="2" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="/portal-demo/?demo=1&amp;goto=start" aria-labelledby="workflow-score-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.scoreMeta">PARTICIPANT & HOST / ANSWERS AND RESULTS</p><h3 id="workflow-score-title" data-i18n="flow.scoreTitle">Submit. Check the result.<br>Take the next challenge.</h3><p data-i18n="flow.scoreBody">Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.</p><a href="/portal-demo/?demo=1&amp;goto=start" data-i18n="platform.demoLink">Open the sample problem →</a></div></div></article></div></div></section>
 
 <section class="platform-section platform-custom" id="custom-problems" aria-labelledby="custom-title">
 <div class="wrap platform-custom-layout">
@@ -340,94 +249,8 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 </section>
 
 
-<section class="platform-section platform-soft" id="examples">
+<section class="platform-section platform-more">
 <div class="wrap">
-<span class="platform-chapter-index" aria-hidden="true">04</span>
-<p class="eyebrow" data-i18n="platform.exampleEyebrow">A data-leak example</p>
-<h2  data-i18n="platform.exampleTitle"><span class="copy-phrase">Someone else’s data appears.</span><span class="copy-phrase">Explore an authorization bug.</span></h2>
-<p class="platform-lead" data-i18n="platform.exampleLead">Change a user ID to reveal another fictional user’s data, then see how an ownership check blocks the response.</p>
-<p><a href="./stop-the-leak/en/" data-cta="first-exercise" data-i18n-href="platform.exampleHref" data-i18n="platform.exampleLink">Fix it yourself in the browser →</a></p>
-<details class="platform-case">
-<summary><span  data-i18n="platform.caseSummary">Explore how a data leak happens</span>
-</summary>
-<section class="incident-story" id="incident" aria-labelledby="incident-title" data-phase="0" data-person="own">
-  <div class="wrap incident-intro">
-    <p class="incident-kicker">CASE 001 / BROKEN ACCESS CONTROL</p>
-    <h3 id="incident-title" data-i18n="incident.title">One changed ID. One broken boundary.</h3>
-    <p data-i18n="incident.notice">Local illustration · All data is fictional · Not a scored challenge</p>
-  </div>
-  <div class="wrap incident-layout">
-    <div class="incident-stage">
-      <div class="incident-stage-top"><span>ACCESS / TRACE</span><span class="incident-stage-number">001 — 003</span></div>
-      <div class="incident-world" aria-hidden="true">
-        <svg class="incident-wires" viewBox="0 0 640 420" preserveAspectRatio="none">
-          <path class="wire-own" d="M25 100H160Q190 100 190 130V210H610"/>
-          <path class="wire-other" d="M25 320H120Q150 320 150 290V210H610"/>
-          <path class="wire-blocked" d="M25 320H120Q150 320 150 290V210H298"/>
-          <circle class="wire-node" cx="190" cy="210" r="12"/>
-          <path class="wire-gate" d="M300 60V360"/>
-        </svg>
-        <div class="incident-echo"><i></i><i></i><i></i></div>
-        <canvas class="incident-canvas" content="drawable"></canvas>
-        <span class="incident-boundary" data-i18n="incident.boundary">Server-side boundary</span>
-      </div>
-      <div class="incident-request"><span data-i18n="incident.signed">Signed in: user 1042</span><code>GET /users/<b data-request-id>1042</b></code></div>
-      <div class="incident-record" data-record>
-        <div class="record-header"><span>FICTIONAL / CUSTOMER</span><span class="record-dot"></span></div>
-        <div class="record-person" data-record-own><span class="record-avatar">A</span><div><strong>Aoi Example</strong><span>aoi@example.invalid</span></div></div>
-        <div class="record-person" data-record-other hidden><span class="record-avatar">R</span><div><strong>Ren Example</strong><span>ren@example.invalid</span></div></div>
-        <div class="record-denied" data-record-denied hidden><span class="record-lock">×</span><strong>ACCESS DENIED</strong></div>
-        <div class="record-footer"><span data-i18n="incident.fiction">Fictional customer data</span><code data-record-id>ID 1042</code></div>
-      </div>
-      <div class="incident-result" role="status" aria-live="polite" aria-atomic="true">
-        <strong data-http>200 OK</strong>
-        <span data-result="own" data-i18n="incident.ownResult">Your information is visible. Expected behavior.</span>
-        <span data-result="leak" data-i18n="incident.leakResult" hidden>Someone else’s information is visible. Authorization is missing.</span>
-        <span data-result="fixed" data-i18n="incident.fixedResult" hidden>No one else’s data is returned. The boundary holds.</span>
-      </div>
-      <div class="incident-controls" hidden>
-        <div class="incident-identities" role="group" aria-label="User ID">
-          <button type="button" data-person-select="own" aria-pressed="true"><span data-i18n="incident.own">You</span> / 1042</button>
-          <button type="button" data-person-select="other" aria-pressed="false"><span data-i18n="incident.other">Someone else</span> / 1043</button>
-        </div>
-        <button class="incident-fix" type="button" data-fix data-i18n="incident.fix">Add an ownership check →</button>
-        <button class="incident-reset" type="button" data-reset data-i18n="incident.reset">Start over</button>
-      </div>
-    </div>
-    <div class="incident-chapters">
-      <article class="incident-chapter" data-step="0">
-        <span class="incident-kicker">01 / REQUEST</span>
-        <h4 data-i18n="incident.step1Title">You’re signed in.<br>Are you safe?</h4>
-        <p data-i18n="incident.step1">Your page requests data for ID 1042. Authentication checks who you are. Authorization checks whose data you may read. Those are different questions.</p>
-        <a href="#incident-step2" data-i18n="incident.next">Change just one ID ↓</a>
-      </article>
-      <article class="incident-chapter" data-step="1" id="incident-step2">
-        <span class="incident-kicker">02 / EXPOSURE</span>
-        <h4 data-i18n="incident.step2Title">Change the ID.<br>See someone else’s data.</h4>
-        <p data-i18n="incident.step2">1042 → 1043. Without an ownership check, the server returns another person’s fictional information. Hiding the URL will not stop this leak.</p>
-        <p class="incident-insight" data-i18n="incident.impact">The exposed personal data belongs to someone else.</p>
-      </article>
-      <article class="incident-chapter" data-step="2">
-        <span class="incident-kicker">03 / CONTAINMENT</span>
-        <h4 data-i18n="incident.step3Title">Stop the leak.<br>Keep the service running.</h4>
-        <p data-i18n="incident.step3">On the server, compare the signed-in user with the data owner. Your data: 200. Someone else’s: 403. Blocking everyone is not a correct fix. Switch between the two IDs to verify both.</p>
-        <code class="incident-rule">session.userId === record.ownerId</code>
-      </article>
-    </div>
-  </div>
-  <div class="wrap incident-outro"><p class="incident-development" data-i18n="incident.development">This is an explanatory demo using fictional data. It has no scoring.</p><a href="#try" data-i18n="platform.backToTry">Choose something available now ↑</a></div>
-</section></details></div></section>
-
-
-<section class="platform-section" id="hosting">
-<div class="wrap">
-<span class="platform-chapter-index" aria-hidden="true">05</span>
-<p class="eyebrow" data-i18n="platform.hostEyebrow">PARTICIPANTS AND HOSTS</p>
-<h2  data-i18n="platform.hostTitle"><span class="copy-phrase">Practice cloud operations.</span><span class="copy-phrase">Run your own training.</span></h2>
-<div class="platform-roles">
-<article class="platform-role"><img src="./assets/lp-motion/participant.jpg" alt="" width="1060" height="600" loading="lazy"><p class="eyebrow" data-i18n="platform.learnerLabel">For participants</p><h3 data-i18n="platform.learnerTitle"><span class="copy-phrase">Work in an environment.</span><span class="copy-phrase">Practice building and operating it.</span></h3><p data-i18n="platform.learnerBody">Try building and changing configurations, then learn from your answers and grading results.</p><a href="./docs/manual/participant/" data-i18n-href="mailGame.joinHref" data-i18n="platform.learnerLink">How to take part →</a></article>
-<article class="platform-role"><img src="./assets/lp-motion/organizer.jpg" alt="" width="1060" height="600" loading="lazy"><p class="eyebrow" data-i18n="platform.authorLabel">For authors and organizers</p><h3 data-i18n="platform.authorTitle"><span class="copy-phrase">Train your team.</span><span class="copy-phrase">With problems you create.</span></h3><p data-i18n="platform.authorBody">Build your service architecture and internal rules into the brief, hints and answers.</p><a href="./docs/manual/problem-author/" data-i18n-href="aud.c.moreHref" data-i18n="platform.authorLink">Create your own problems →</a> <a href="./docs/operate/run-an-event/" data-i18n-href="hero.hostHref" data-i18n="hero.cta_host" data-cta="deploy-aws">Hosting guide</a></article>
-</div>
 <details class="platform-details">
 <summary><span  data-i18n="platform.featuresSummary">Explore hosting features and formats</span>
 </summary>
@@ -669,12 +492,11 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
   </div>
 </footer>
 
-<script src="./platform-motion.js?v=634c658c2f" defer></script>
-<script src="./platform-page.js?v=b0701d9579" defer></script>
-<script src="./incident-story.js?v=ba1b4811ea" defer></script>
+<script src="./platform-motion.js?v=bc5a8bc619" defer></script>
+<script src="./platform-page.js?v=ea43f0525b" defer></script>
 <script defer src="./entry-scenes.js?v=996ba16de2"></script>
 <script src="./install-app.js?v=72a90298d3" defer></script>
-<script src="./app.js?v=85a15a9274" defer></script>
+<script src="./app.js?v=6703c5bb20" defer></script>
 
 </body>
 </html>

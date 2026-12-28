@@ -1,11 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
-import {
-  EXERCISE_LOCALES,
-  exercisePagePath,
-  generateExercisePage,
-} from "./stop-the-leak-pages.mjs";
 
 interface SeoMetadata {
   title: string;
@@ -289,10 +284,6 @@ if (import.meta.main) {
     { path: englishPath, generated: generateEnglishLanding() },
     { path: join(root, "public/pricing.html"), generated: generatePricingPage("ja") },
     { path: join(root, "public/pricing.en.html"), generated: generatePricingPage("en") },
-    ...EXERCISE_LOCALES.map((locale) => ({
-      path: exercisePagePath(locale),
-      generated: generateExercisePage(locale),
-    })),
   ];
   for (const { path, generated } of pages) {
     if (checking) {
