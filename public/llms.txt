@@ -2,12 +2,12 @@
 
 > TenkaCloud is self-hostable, Apache-2.0 software for hosting hands-on cloud training events and competitions, such as GameDay-style team battles and CTF-style flag challenges. It is for organizers of in-house cloud training, study groups and community events. It is one executable: run it on your own computer without a cloud account, or as a service in your own cloud.
 
-日本語: GameDay 型のチーム戦や CTF 型のフラグ問題のような、ハンズオン形式のクラウド研修・競技会を開くためのセルフホスト型 OSS（Apache-2.0）です。自分のパソコンでも、自分のクラウド（AWS Lambda または Cloudflare Workers と、データベースの Turso）でも動きます。クラウドの利用料はかかります。
+日本語: GameDay 型のチーム戦や CTF 型のフラグ問題のような、ハンズオン形式のクラウド研修・競技会を開くためのセルフホスト型 OSS（Apache-2.0）です。自分のパソコンでも、自分のクラウド（AWS Lambda と Turso のデータベース、または Cloudflare Workers）でも動きます。クラウドの利用料はかかります。
 
 ## At a glance
 
 - Audience: organizers of in-house cloud training, study groups and community events. Participants join with the address and the team key from their organizer.
-- Hosting: on a computer (one process with SQLite, no cloud account), or as a service for one or many organizations on AWS Lambda or Cloudflare Workers with a database at Turso. The service is a preview: it has been set up and deleted in a real AWS account, but no event has been held there. Cloudflare has not been tried.
+- Hosting: on a computer (one process with SQLite, no cloud account), or as a service for one or many organizations on AWS Lambda with a database at Turso, or on Cloudflare Workers with a database at Cloudflare or Turso. The service is a preview: it has been set up and deleted in a real AWS account, and a small event of one team ran there. Cloudflare has not been tried.
 - Problems: AWS (CloudFormation) on the built-in Simulator or in the AWS accounts of the teams; Docker, on a computer only; Battles that consist of rules, such as Cryptography Battle. Google Cloud, Azure and Sakura Cloud have not been tried with real accounts.
 - Content: the [TenkaCloudChallenge](https://github.com/susumutomita/TenkaCloudChallenge) catalog, or private Problem Packs.
 - Integrations: [MCP server](https://github.com/susumutomita/TenkaCloud/blob/main/docs/mcp.md) for AI agents; [CTFd plugin](https://github.com/susumutomita/TenkaCloud/blob/main/integrations/ctfd/README.md) that starts TenkaCloud Docker exercises from CTFd challenges.

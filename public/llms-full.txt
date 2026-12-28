@@ -54,8 +54,8 @@ for Google Cloud, Azure and Amazon ECS comes from `tenkacloud cloud template`.
 
 - AWS problems run in AWS accounts that their owners connect with a CloudFormation stack. Docker problems do
   not run there.
-- This is a preview. It has been set up and deleted in a real AWS account with Turso, but no event has been
-  held there. Cloudflare and the other clouds have not been tried. Rehearse one event before inviting people.
+- This is a preview. It has been set up and deleted in a real AWS account with Turso, and a small event of one
+  team ran there. Cloudflare and the other clouds have not been tried. Rehearse one event before inviting people.
 - AWS, Cloudflare, Turso and the environments of the problems can cost money. State that, and how to remove
   everything, before anything touches a real account. The first spending limit on Lambda is 5 US dollars for
   twelve hours; AWS reports with some minutes of delay.
