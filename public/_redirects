@@ -4,7 +4,9 @@
 /es  /?lang=en  302
 
 # Exercises that were taken off the site. Their addresses were shared, so they lead to the front page.
+/stop-the-leak  /  302
 /stop-the-leak/*  /  302
+/trace-lab  /  302
 /trace-lab/*  /  302
 
 # English moved to the address of each page itself, and Japanese to `index.ja.html` beside it.
