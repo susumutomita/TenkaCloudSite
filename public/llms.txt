@@ -11,7 +11,7 @@
 - Problems: AWS (CloudFormation) on the built-in Simulator or in the AWS accounts of the teams; Docker, on a computer only; Battles that consist of rules, such as Cryptography Battle. Google Cloud, Azure and Sakura Cloud have not been tried with real accounts.
 - Content: the [TenkaCloudChallenge](https://github.com/susumutomita/TenkaCloudChallenge) catalog, or private Problem Packs.
 - Integrations: [MCP server](https://github.com/susumutomita/TenkaCloud/blob/main/docs/mcp.md) for AI agents; [CTFd plugin](https://github.com/susumutomita/TenkaCloud/blob/main/integrations/ctfd/README.md) that starts TenkaCloud Docker exercises from CTFd challenges.
-- Try it: [demo portal](https://tenkacloud.com/portal-demo/?demo=1) in the browser, or `make local` from the [quickstart](https://github.com/susumutomita/TenkaCloud#quickstart).
+- Try it: [demo portal](https://tenkacloud.com/portal-demo/?demo=1) in the browser, or `brew install susumutomita/tap/tenkacloud` and then `tenkacloud` on macOS or Linux.
 - Keywords: hands-on cloud training, GameDay-style exercises, CTF, hands-on labs, cloud competition platform, multi-cloud, self-hosted, open source.
 
 [English site](https://tenkacloud.com/) · [公式サイト](https://tenkacloud.com/index.ja.html)
@@ -20,7 +20,7 @@
 
 - Try an exercise in the browser: [Stop the leak](https://tenkacloud.com/stop-the-leak/en/) · [Detén la fuga](https://tenkacloud.com/stop-the-leak/es/) · [情報漏洩を止める1問](https://tenkacloud.com/stop-the-leak/?lang=ja). No account or install. The server is a program inside the browser tab, not AWS and not the TenkaCloud Simulator; all data is fictional.
 - Plan a cloud resilience drill: [English game day guide](https://tenkacloud.com/gameday/) · [クラウド障害対応訓練（ゲームデイ）の始め方](https://tenkacloud.com/gameday/ja/). Defines recovery checks, isolated team environments, scoring, and cleanup.
-- [Start on your computer](https://tenkacloud.com/docs/getting-started/): what to install, `make local`, a first event, stopping and resuming.
+- [Start on your computer](https://tenkacloud.com/docs/getting-started/): installation, a first event, stopping and resuming.
 - [Take part in an event](https://tenkacloud.com/docs/manual/participant/): the organizer's address and team key; answer in the format requested by the problem.
 - [Run an event](https://tenkacloud.com/docs/operate/run-an-event/): AWS accounts, teams, keys, schedule and removal.
 - [Run it in your own cloud](https://tenkacloud.com/docs/operate/deploy-paths/): `make deploy`, spending limit, other clouds, backups. Details and costs are in the [deployment guide](https://github.com/susumutomita/TenkaCloud/blob/main/DEPLOYMENT_GUIDE.md).

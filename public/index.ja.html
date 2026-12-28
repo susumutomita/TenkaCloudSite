@@ -126,7 +126,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 <link rel="stylesheet" href="./styles/main.css?v=6f930e2dab" />
 <link rel="stylesheet" href="./styles/incident.css?v=2c9a2150f4" />
-<link rel="stylesheet" href="./styles/platform.css?v=0c8909c82f" />
+<link rel="stylesheet" href="./styles/platform.css?v=cf6406ab75" />
 </head>
 <body class="platform-landing">
 <a class="landing-skip" href="#main-start" data-i18n="incident.skip">本文へ移動</a>
@@ -171,7 +171,12 @@
 </h1>
 <p class="sub" data-i18n="platform.definition">自分たちの問題で、環境を動かして学ぶ OSS 基盤。演習の開催から回答・採点まで、ひとつにつながります。</p>
 <div class="platform-hero-actions"><a class="platform-primary" href="#film" data-cta="watch-60s" data-i18n="platform.primary">1分の紹介動画を見る ↓</a>
-<p class="platform-muted" data-i18n="platform.primaryNote">参加・開催・Simulatorを実際の画面で紹介</p><a href="#try" data-i18n="platform.choose">ゲームで基礎を学ぶ・演習を始める ↓</a>
+<p class="platform-muted" data-i18n="platform.primaryNote">参加・開催・Simulatorを実際の画面で紹介</p>
+<div class="platform-brew" id="install"><p class="platform-brew-title" data-i18n="platform.brewTitle">Mac なら、すぐ入ります。</p>
+<div class="platform-brew-command"><pre id="brew-command">brew install susumutomita/tap/tenkacloud
+tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-target="brew-command" data-i18n="platform.brewCopy">コピー</button></div>
+<p class="platform-muted"><span data-i18n="platform.brewNote">Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。</span> <a href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="brew-guide">起動ガイドへ →</a></p></div>
+<a href="#try" data-i18n="platform.choose">ゲームで基礎を学ぶ・演習を始める ↓</a>
 <a href="./sales/" data-cta="sales-deck" data-i18n="platform.salesDeck">法人向け導入資料（スライド・PDF） →</a>
 </div>
 <div class="platform-preview">
@@ -326,7 +331,7 @@
 <div class="platform-start-list" data-entry-stage>
 <article class="platform-start-option" data-entry-panel="0"><div class="platform-entry-scene"><a class="platform-entry-media" href="/portal-demo/?demo=1&amp;goto=start" aria-labelledby="entry-demo-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.demoStatus">登録不要 / 参加画面のサンプル</p><h3 id="entry-demo-title" data-i18n="platform.demoTitle"><span class="copy-phrase"><span class="copy-word">回答・</span><span class="copy-word">ヒント・</span><span class="copy-word">採点を</span></span><span class="copy-phrase"><span class="copy-word">6ステップで</span><span class="copy-word">体験。</span></span></h3><p data-i18n="platform.demoBody">サンプル問題で、接続先の確認から回答の提出まで試せます。実AWSへの接続は不要です。</p><a href="/portal-demo/?demo=1&amp;goto=start" data-i18n="platform.demoLink">サンプル問題に進む →</a></div></div></article>
 <article class="platform-start-option" data-entry-panel="1" id="security-minigames"><div class="platform-entry-scene"><a class="platform-entry-media" href="./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja" data-i18n-href="mailGame.href" aria-labelledby="entry-game-title"><video data-ambient-video data-src="/assets/lp-motion/game.mp4?v=bd46212461" poster="./assets/lp-motion/game.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.gameStatus">ブラウザー / AWS・登録不要</p><h3 id="entry-game-title" data-i18n="entry.gameTitle"><span class="copy-phrase">セキュリティの基礎を</span><span class="copy-phrase">ゲームで学ぶ。</span></h3><p data-i18n="platform.gameBody">セキュリティの基礎をブラウザーで。</p><a href="./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja" data-i18n-href="mailGame.href" data-i18n="mailGame.cta">ゲーム一覧へ →</a></div></div></article>
-<article class="platform-start-option" data-entry-panel="2"><div class="platform-entry-scene"><a class="platform-entry-media" href="/docs/getting-started/index.ja.html#local-start" data-i18n-href="hero.startHref" aria-labelledby="entry-host-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.localStatus">自分のPC / AWS不要</p><h3 id="entry-host-title" data-i18n="platform.localTitle"><span class="copy-phrase">チームの演習を</span><span class="copy-phrase">自分のPCで開く。</span></h3><p data-i18n="platform.localShort">問題を選んで、チームを招待。</p><a href="/docs/getting-started/index.ja.html#local-start" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="local-start">起動ガイドへ →</a></div></div></article>
+<article class="platform-start-option" data-entry-panel="2"><div class="platform-entry-scene"><a class="platform-entry-media" href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" aria-labelledby="entry-host-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.localStatus">自分のPC / AWS不要</p><h3 id="entry-host-title" data-i18n="platform.localTitle"><span class="copy-phrase">チームの演習を</span><span class="copy-phrase">自分のPCで開く。</span></h3><p data-i18n="platform.localShort">問題を選んで、チームを招待。</p><a href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="local-start">起動ガイドへ →</a></div></div></article>
 </div><details class="platform-entry-notes"><summary data-i18n="platform.entryNotes">利用条件とデモの範囲</summary><p data-i18n="hero.quest_desc">問題を開いて接続先を確認し、回答を提出する操作デモです。実環境への攻撃・修復を行うものではありません。</p><p data-i18n="platform.localBody">ローカル開催は AWS アカウント不要。Docker 問題の条件やクラウド開催は起動ガイドで確認できます。</p></details>
 
 
@@ -604,7 +609,7 @@
 </section></div></details></div></section>
 
 
-<section class="platform-section platform-final"><div class="wrap"><h2  data-i18n="platform.finalTitle"><span class="copy-phrase">本番で試せないことを</span><span class="copy-phrase">演習で学ぼう。</span></h2><p class="platform-lead" data-i18n="platform.finalBody">Simulatorや実環境で、クラウドの構築・設定・トラブル対応を練習。自社のサービスに合わせた演習も作れます。</p><a class="platform-primary" href="./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja" data-i18n-href="mailGame.href" data-i18n="platform.finalLink">ゲームで基礎から始める →</a><div class="platform-closing-links"><a href="/docs/getting-started/index.ja.html#local-start" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo">起動ガイドへ →</a><span class="platform-price-link" id="pricing"><a href="./pricing.html" data-i18n-href="platform.pricingHref" target="_blank" rel="noopener noreferrer" data-i18n="platform.pricingLink" data-cta="get-quote">料金と提供範囲を見る ↗</a></span><span id="contact"><a href="https://forms.gle/djVprYmq3hFgJA7P9" target="_blank" rel="noopener noreferrer" data-i18n="contact.form">お問い合わせフォーム</a></span></div></div></section>
+<section class="platform-section platform-final"><div class="wrap"><h2  data-i18n="platform.finalTitle"><span class="copy-phrase">本番で試せないことを</span><span class="copy-phrase">演習で学ぼう。</span></h2><p class="platform-lead" data-i18n="platform.finalBody">Simulatorや実環境で、クラウドの構築・設定・トラブル対応を練習。自社のサービスに合わせた演習も作れます。</p><a class="platform-primary" href="./portal-demo/?demo=1&goto=%2Fproblems%3Flang%3Dja" data-i18n-href="mailGame.href" data-i18n="platform.finalLink">ゲームで基礎から始める →</a><div class="platform-closing-links"><a href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo">起動ガイドへ →</a><span class="platform-price-link" id="pricing"><a href="./pricing.html" data-i18n-href="platform.pricingHref" target="_blank" rel="noopener noreferrer" data-i18n="platform.pricingLink" data-cta="get-quote">料金と提供範囲を見る ↗</a></span><span id="contact"><a href="https://forms.gle/djVprYmq3hFgJA7P9" target="_blank" rel="noopener noreferrer" data-i18n="contact.form">お問い合わせフォーム</a></span></div></div></section>
 
 </main>
 
@@ -668,7 +673,7 @@
 <script src="./incident-story.js?v=ba1b4811ea" defer></script>
 <script defer src="./entry-scenes.js?v=996ba16de2"></script>
 <script src="./install-app.js?v=72a90298d3" defer></script>
-<script src="./app.js?v=d56907e844" defer></script>
+<script src="./app.js?v=85a15a9274" defer></script>
 
 </body>
 </html>

@@ -203,6 +203,10 @@
         "自分たちの問題で、環境を動かして学ぶ OSS 基盤。演習の開催から回答・採点まで、ひとつにつながります。",
       "platform.primary": "1分の紹介動画を見る ↓",
       "platform.primaryNote": "参加・開催・Simulatorを実際の画面で紹介",
+      "platform.brewTitle": "Mac なら、すぐ入ります。",
+      "platform.brewCopy": "コピー",
+      "platform.brewNote":
+        "Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。",
       "platform.choose": "ゲームで基礎を学ぶ・演習を始める ↓",
       "platform.sceneQuests": "問題に挑む",
       "platform.sceneScores": "演習を開く",
@@ -338,7 +342,7 @@
       "hero.quest_desc":
         "問題を開いて接続先を確認し、回答を提出する操作デモです。実環境への攻撃・修復を行うものではありません。",
       "hero.quest_cta": "現在の操作デモを見る",
-      "hero.startHref": "/docs/getting-started/index.ja.html#local-start",
+      "hero.startHref": "/docs/getting-started/index.ja.html",
       "hero.cta_demo": "起動ガイドへ →",
       "hero.cta_video": "▶ 1分で見る",
       "hero.host_prefix": "主催者の方へ:",
@@ -668,6 +672,10 @@
         "An open-source platform for hands-on cloud and security learning. Bring your own problems, run an exercise, and see participants’ answers and scores.",
       "platform.primary": "Watch the one-minute introduction ↓",
       "platform.primaryNote": "See participation, hosting and Simulator in the actual interface",
+      "platform.brewTitle": "On a Mac, it installs in one line.",
+      "platform.brewCopy": "Copy",
+      "platform.brewNote":
+        "Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.",
       "platform.choose": "Learn the basics or run an exercise ↓",
       "platform.sceneQuests": "Explore problems",
       "platform.sceneScores": "See results",
@@ -805,7 +813,7 @@
       "hero.quest_desc":
         "This walkthrough shows how to open a problem, check its endpoint and submit an answer. It does not perform attacks or repairs in a real environment.",
       "hero.quest_cta": "Open the current walkthrough",
-      "hero.startHref": "/docs/getting-started/#local-start",
+      "hero.startHref": "/docs/getting-started/",
       "hero.cta_demo": "Open the startup guide →",
       "hero.cta_video": "▶ Watch in one minute",
       "hero.host_prefix": "Hosting an event?",
