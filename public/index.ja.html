@@ -125,7 +125,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 <link rel="stylesheet" href="./styles/main.css?v=6f930e2dab" />
-<link rel="stylesheet" href="./styles/platform.css?v=8b9d8bbb78" />
+<link rel="stylesheet" href="./styles/platform.css?v=869459b862" />
 </head>
 <body class="platform-landing">
 <a class="landing-skip" href="#main-start" data-i18n="nav.skip">本文へ移動</a>
@@ -252,10 +252,33 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <div class="wrap">
 <span class="platform-chapter-index" aria-hidden="true">04</span>
 <p class="eyebrow" data-i18n="platform.hostEyebrow">参加者と主催者</p>
-<h2  data-i18n="platform.hostTitle"><span class="copy-phrase">構築・運用を学ぶ。</span><span class="copy-phrase">自社で演習を開く。</span></h2>
+<h2 data-i18n="platform.hostTitle"><span class="copy-phrase">参加者は、問題を解く。</span><span class="copy-phrase">主催者は、演習を開く。</span></h2>
+<p class="platform-lead" data-i18n="platform.hostLead">TenkaCloud の使い方は、この2つです。社内の研修や勉強会、競技会に使えます。</p>
 <div class="platform-roles">
-<article class="platform-role"><img src="./assets/lp-motion/participant.jpg" alt="" width="1060" height="600" loading="lazy"><p class="eyebrow" data-i18n="platform.learnerLabel">参加する人</p><h3 data-i18n="platform.learnerTitle"><span class="copy-phrase">環境を操作して、</span><span class="copy-phrase">構築・運用を練習。</span></h3><p data-i18n="platform.learnerBody">構築や設定変更を試し、回答と採点結果を見比べて学べます。</p><a href="./docs/manual/participant/index.ja.html" data-i18n-href="mailGame.joinHref" data-i18n="platform.learnerLink">参加方法を見る →</a></article>
-<article class="platform-role"><img src="./assets/lp-motion/organizer.jpg" alt="" width="1060" height="600" loading="lazy"><p class="eyebrow" data-i18n="platform.authorLabel">問題を作り、開催する人</p><h3 data-i18n="platform.authorTitle"><span class="copy-phrase">オリジナル問題で、</span><span class="copy-phrase">チームを育成。</span></h3><p data-i18n="platform.authorBody">自社のサービスや社内ルールを問題文・ヒント・正解に反映。</p><a href="./docs/manual/problem-author/index.ja.html" data-i18n-href="aud.c.moreHref" data-i18n="platform.authorLink">独自の問題を作る →</a> <a href="./docs/operate/run-an-event/index.ja.html" data-i18n-href="hero.hostHref" data-i18n="hero.cta_host" data-cta="deploy-aws">開催ガイド</a></article>
+<article class="platform-role">
+<p class="eyebrow" data-i18n="platform.learnerLabel">参加者がすること</p>
+<h3 data-i18n="platform.learnerTitle">ブラウザーで、問題を解く。</h3>
+<figure><img src="./assets/lp-motion/role-participant.ja.webp" data-i18n-src="platform.learnerImage" alt="" width="1208" height="824" loading="lazy"><figcaption data-i18n="platform.learnerCaption">参加者の画面。4問のうち2問に正解し、60点を取ったところ。</figcaption></figure>
+<ol class="platform-role-steps">
+<li data-i18n="platform.learnerStep1">主催者から届いた URL を開き、チームのキーでサインインする。</li>
+<li data-i18n="platform.learnerStep2">問題を読み、チーム専用の環境を開いて調べる。たとえば、実際に動いている WordPress サイト。</li>
+<li data-i18n="platform.learnerStep3">答えを提出する。正しいかどうかと得点が、すぐに出る。</li>
+</ol>
+<p data-i18n="platform.learnerBody">クラウドのアカウントは要りません。</p>
+<a href="./docs/manual/participant/index.ja.html" data-i18n-href="mailGame.joinHref" data-i18n="platform.learnerLink">参加方法を見る →</a>
+</article>
+<article class="platform-role">
+<p class="eyebrow" data-i18n="platform.authorLabel">主催者がすること</p>
+<h3 data-i18n="platform.authorTitle">問題を選んで、演習を開く。</h3>
+<figure><img src="./assets/lp-motion/role-organizer.ja.webp" data-i18n-src="platform.authorImage" alt="" width="1208" height="824" loading="lazy"><figcaption data-i18n="platform.authorCaption">主催者の画面。3チームの得点の動きが、1つのグラフで分かる。</figcaption></figure>
+<ol class="platform-role-steps">
+<li data-i18n="platform.authorStep1">一覧から問題を選び、チームの数を決める。1〜40チームまで。</li>
+<li data-i18n="platform.authorStep2">URL とチームのキーを参加者に送る。</li>
+<li data-i18n="platform.authorStep3">演習を始め、全チームの得点と順位を見る。</li>
+</ol>
+<p data-i18n="platform.authorBody">自社のサービスを題材にした問題も作れます。</p>
+<a href="./docs/operate/run-an-event/index.ja.html" data-i18n-href="hero.hostHref" data-i18n="platform.hostLink" data-cta="deploy-aws">演習の開き方を見る →</a> <a href="./docs/manual/problem-author/index.ja.html" data-i18n-href="aud.c.moreHref" data-i18n="platform.authorLink">問題の作り方を見る →</a>
+</article>
 </div>
 <details class="platform-details">
 <summary><span  data-i18n="platform.featuresSummary">運営機能・競技形式を詳しく見る</span>
@@ -502,7 +525,7 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <script src="./platform-page.js?v=ea43f0525b" defer></script>
 <script defer src="./entry-scenes.js?v=996ba16de2"></script>
 <script src="./install-app.js?v=72a90298d3" defer></script>
-<script src="./app.js?v=1e7f438981" defer></script>
+<script src="./app.js?v=2e04cb7aef" defer></script>
 
 </body>
 </html>

@@ -182,7 +182,12 @@
 .platform-film > p { grid-column: 2; color: var(--ink-3); font-size: 12px; margin: -10px 0 0; }
 .platform-roles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 56px; margin-block: 50px; }
 .platform-role { border-top: 1px solid var(--line); padding-top: 24px; }
-.platform-role > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; }
+.platform-role figure { margin: 20px 0 24px; }
+.platform-role img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.platform-role figcaption { margin-top: 10px; color: var(--ink-3); font-size: 13px; line-height: 1.7; }
+.platform-role-steps { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; counter-reset: role-step; }
+.platform-role-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 16px; line-height: 1.75; counter-increment: role-step; }
+.platform-role-steps li::before { content: counter(role-step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; font-weight: 700; }
 .platform-role h3 { font-size: 28px; line-height: 1.5; margin-block: 10px; }
 .platform-role p:not(.eyebrow) { font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
 .platform-role a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 600; margin-right: 18px; }
@@ -211,7 +216,6 @@
   .platform-start-option .platform-entry-media { aspect-ratio: 16 / 9; }
   .platform-film { margin-top: 64px; gap: 20px; }
   .platform-film > p { grid-column: auto; margin: 0; }
-  .platform-role > img { margin-bottom: 16px; }
   .platform-role h3 { font-size: 25px; }
 }
 @media print { .platform-landing .hero .platform-preview, .platform-entry-media { display: none; } .platform-start-list,.platform-roles,.platform-film { display: block; } .platform-film > video { display: none; } }
@@ -357,7 +361,7 @@
   .platform-problem-sheet dl > div { padding-block: 12px; }
   .platform-roles { margin-block: 28px; gap: 28px; }
   .platform-role { padding-top: 18px; }
-  .platform-role > img { height: 150px; object-fit: contain; background: #f4f4f2; margin-bottom: 12px; }
+  .platform-role figure { margin: 12px 0 16px; }
   .platform-role h3 { font-size: 24px; margin-block: 8px; }
   .platform-role p:not(.eyebrow) { margin-bottom: 12px; }
   .platform-author-flow { margin-bottom: 12px; }

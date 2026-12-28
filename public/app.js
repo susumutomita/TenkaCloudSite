@@ -156,19 +156,26 @@
       "platform.filmTitle":
         '<span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span>',
       "platform.filmNote": "ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。",
-      "platform.learnerLabel": "参加する人",
-      "platform.learnerTitle":
-        '<span class="copy-phrase">環境を操作して、</span><span class="copy-phrase">構築・運用を練習。</span>',
-      "platform.learnerBody": "構築や設定変更を試し、回答と採点結果を見比べて学べます。",
+      "platform.learnerLabel": "参加者がすること",
+      "platform.learnerTitle": "ブラウザーで、問題を解く。",
+      "platform.learnerBody": "クラウドのアカウントは要りません。",
+      "platform.learnerImage": "./assets/lp-motion/role-participant.ja.webp",
+      "platform.learnerCaption": "参加者の画面。4問のうち2問に正解し、60点を取ったところ。",
+      "platform.learnerStep1": "主催者から届いた URL を開き、チームのキーでサインインする。",
+      "platform.learnerStep2":
+        "問題を読み、チーム専用の環境を開いて調べる。たとえば、実際に動いている WordPress サイト。",
+      "platform.learnerStep3": "答えを提出する。正しいかどうかと得点が、すぐに出る。",
       "platform.learnerLink": "参加方法を見る →",
-      "platform.authorLabel": "問題を作り、開催する人",
-      "platform.authorTitle":
-        '<span class="copy-phrase">オリジナル問題で、</span><span class="copy-phrase">チームを育成。</span>',
-      "platform.authorBody": "自社のサービスや社内ルールを問題文・ヒント・正解に反映。",
-      "platform.authorStep1": "題材を決める",
-      "platform.authorStep2": "問題を書く",
-      "platform.authorStep3": "チームで試す",
-      "platform.authorLink": "独自の問題を作る →",
+      "platform.authorLabel": "主催者がすること",
+      "platform.authorTitle": "問題を選んで、演習を開く。",
+      "platform.authorBody": "自社のサービスを題材にした問題も作れます。",
+      "platform.authorImage": "./assets/lp-motion/role-organizer.ja.webp",
+      "platform.authorCaption": "主催者の画面。3チームの得点の動きが、1つのグラフで分かる。",
+      "platform.authorStep1": "一覧から問題を選び、チームの数を決める。1〜40チームまで。",
+      "platform.authorStep2": "URL とチームのキーを参加者に送る。",
+      "platform.authorStep3": "演習を始め、全チームの得点と順位を見る。",
+      "platform.hostLink": "演習の開き方を見る →",
+      "platform.authorLink": "問題の作り方を見る →",
       "platform.pricingHref": "./pricing.html",
       "pricingPage.back": "LP に戻る",
       "pricingPage.backHref": "./index.ja.html",
@@ -265,9 +272,9 @@
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
       "platform.hostEyebrow": "参加者と主催者",
       "platform.hostTitle":
-        '<span class="copy-phrase">構築・運用を学ぶ。</span><span class="copy-phrase">自社で演習を開く。</span>',
+        '<span class="copy-phrase">参加者は、問題を解く。</span><span class="copy-phrase">主催者は、演習を開く。</span>',
       "platform.hostLead":
-        "参加者は問題に集中。主催者は、イベント・チーム・問題・得点・進捗をひとつの基盤で管理します。公開問題を選ぶことも、独自教材を組み込むこともできます。ローカルと AWS の対応範囲・検証状況は、問題ごとのガイドで確認できます。",
+        "TenkaCloud の使い方は、この2つです。社内の研修や勉強会、競技会に使えます。",
       "platform.featuresSummary": "運営機能・競技形式を詳しく見る",
       "platform.resourcesSummary": "教材を作る・AI で始める・本で読む",
       "platform.supportEyebrow": "始め方と費用",
@@ -572,21 +579,28 @@
         '<span class="copy-phrase">TenkaCloud</span><span class="copy-phrase">in one minute</span>',
       "platform.filmNote":
         "Recorded in a local environment. The video has Japanese titles, music and sound effects.",
-      "platform.learnerLabel": "For participants",
-      "platform.learnerTitle":
-        '<span class="copy-phrase">Work in an environment.</span><span class="copy-phrase">Practice building and operating it.</span>',
-      "platform.learnerBody":
-        "Try building and changing configurations, then learn from your answers and grading results.",
+      "platform.learnerLabel": "WHAT A PARTICIPANT DOES",
+      "platform.learnerTitle": "Solve problems in a browser.",
+      "platform.learnerBody": "No cloud account is needed.",
+      "platform.learnerImage": "./assets/lp-motion/role-participant.en.webp",
+      "platform.learnerCaption":
+        "A participant’s screen: two of four answers are right, for 60 points.",
+      "platform.learnerStep1": "Open the URL from the organizer and sign in with the team key.",
+      "platform.learnerStep2":
+        "Read the problem, open your team’s own environment and look into it. One example is a running WordPress site.",
+      "platform.learnerStep3": "Submit an answer. You see at once if it is right, and your points.",
       "platform.learnerLink": "How to take part →",
-      "platform.authorLabel": "For authors and organizers",
-      "platform.authorTitle":
-        '<span class="copy-phrase">Train your team.</span><span class="copy-phrase">With problems you create.</span>',
-      "platform.authorBody":
-        "Build your service architecture and internal rules into the brief, hints and answers.",
-      "platform.authorStep1": "Choose a topic",
-      "platform.authorStep2": "Write the problem",
-      "platform.authorStep3": "Try it with your team",
-      "platform.authorLink": "Create your own problems →",
+      "platform.authorLabel": "WHAT AN ORGANIZER DOES",
+      "platform.authorTitle": "Choose problems and run the event.",
+      "platform.authorBody": "You can also write problems about your own service.",
+      "platform.authorImage": "./assets/lp-motion/role-organizer.en.webp",
+      "platform.authorCaption":
+        "The organizer’s screen: the scores of three teams over time, in one chart.",
+      "platform.authorStep1": "Choose problems from the list and set up 1 to 40 teams.",
+      "platform.authorStep2": "Send the URL and the team keys to the participants.",
+      "platform.authorStep3": "Start the event and see the score and rank of every team.",
+      "platform.hostLink": "How to run an event →",
+      "platform.authorLink": "How to write problems →",
       "platform.pricingHref": "./pricing.en.html",
       "pricingPage.back": "Back to TenkaCloud",
       "pricingPage.backHref": "./?lang=en",
@@ -685,11 +699,11 @@
         "Local hosting needs no AWS account. See the startup guide for Docker problem requirements and cloud hosting.",
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
-      "platform.hostEyebrow": "PARTICIPANTS AND HOSTS",
+      "platform.hostEyebrow": "PARTICIPANTS AND ORGANIZERS",
       "platform.hostTitle":
-        '<span class="copy-phrase">Practice cloud operations.</span><span class="copy-phrase">Run your own training.</span>',
+        '<span class="copy-phrase">Participants solve problems.</span><span class="copy-phrase">Organizers run the event.</span>',
       "platform.hostLead":
-        "Participants focus on the problems. Organizers manage events, teams, problems, scores and progress in one platform, using public problems or adding their own materials. Check each problem’s guide for local and AWS support and verification status.",
+        "These are the two ways to use TenkaCloud. It suits training at work, study groups and competitions.",
       "platform.featuresSummary": "Explore hosting features and formats",
       "platform.resourcesSummary": "Create problems, start with AI, or read the book",
       "platform.supportEyebrow": "Getting started and costs",
