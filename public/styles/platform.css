@@ -11,7 +11,7 @@
 .platform-hero-actions { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; }
 .platform-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 999px; color: var(--paper); background: var(--blue); font-size: 14px; font-weight: 700; text-decoration: none; }
 .platform-primary:hover { background: #075197; }
-.platform-hero-actions > a:not(.platform-primary), .platform-role-links a, .platform-section a:not(.platform-primary) { color: var(--blue); text-underline-offset: 4px; }
+.platform-hero-actions > a:not(.platform-primary), .platform-section a:not(.platform-primary) { color: var(--blue); text-underline-offset: 4px; }
 .platform-muted { color: var(--ink-3); font-size: 12px; line-height: 1.8; }
 .platform-preview { grid-column: 2; grid-row: 1 / span 5; min-width: 0; align-self: center; }
 .platform-section { padding: 64px 0; }
@@ -29,8 +29,6 @@
 .platform-start-option > p:not(.platform-option-meta) { font-size: 13px; color: var(--ink-2); line-height: 1.8; }
 .platform-start-option > a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; }
 .platform-fee-note { margin-top: 20px; max-width: 800px; color: var(--ink-3); font-size: 12px; line-height: 1.85; }
-.platform-role-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0 0 28px; font-size: 14px; font-weight: 700; }
-.platform-role-links a { min-height: 44px; display: inline-flex; align-items: center; }
 .platform-details { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .platform-details > summary { padding: 20px 24px; color: var(--ink); cursor: pointer; font-size: 15px; font-weight: 700; line-height: 1.7; min-height: 44px; }
 .platform-details > summary::marker { color: var(--blue); }
@@ -65,7 +63,7 @@
 
 .platform-phrase { display: inline-block; }
 
-/* A sequence of full-size scenes: product media, a question, practice and hosting. */
+/* A sequence of full-size scenes: product media, a question and practice. */
 .platform-landing .hero { position: relative; isolation: isolate; overflow: clip; padding: 76px 0 40px; background: #0753b3; color: #fff; min-height: min(960px, 110dvh); }
 .platform-landing .hero > .wrap { position: relative; max-width: 1440px; padding-inline: 5.5%; }
 .platform-landing .hero-copy { display: block; }
@@ -105,9 +103,7 @@
 .platform-start-option { padding-block: 36px; }
 .platform-start-option h3 { font-size: 26px; }
 .platform-start-option > p:not(.platform-option-meta) { font-size: 15px; }
-#hosting { background: #fff; }
-#hosting > .wrap > h2 { max-width: 1100px; }
-#hosting .platform-role-links { margin-block: 42px; }
+.platform-section.platform-more { padding-top: 0; background: #fff; }
 .platform-details { border-radius: 0; border-inline: 0; background: transparent; }
 .platform-details > summary { padding: 28px 4px; font-size: 18px; }
 .platform-details[open] { background: #fff; }
@@ -180,23 +176,15 @@
 .platform-film h3 { font-size: 30px; line-height: 1.5; }
 .platform-film > video { width: 100%; aspect-ratio: 16 / 9; background: #07111f; }
 .platform-film > p { grid-column: 2; color: var(--ink-3); font-size: 12px; margin: -10px 0 0; }
-.platform-roles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 56px; margin-block: 50px; }
-.platform-role { border-top: 1px solid var(--line); padding-top: 24px; }
-.platform-role > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; }
-.platform-role h3 { font-size: 28px; line-height: 1.5; margin-block: 10px; }
-.platform-role p:not(.eyebrow) { font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
-.platform-role a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 600; margin-right: 18px; }
-.platform-author-flow { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 20px; margin: 10px 0 20px; font-size: 12px; }
-.platform-author-flow li { padding: 6px 16px 6px 0; }
 .platform-price-link { margin: 26px 0; }
 #support #contact { padding: 16px 0 0; font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-motion="running"] .hero .motion-line, html[data-motion="running"] .hero h1 > em { animation: hero-type-arrive 1.3s cubic-bezier(.22,.7,.2,1) both; }
   html[data-motion="running"] .hero .motion-line:nth-child(2) { animation-delay: .12s; }
   html[data-motion="running"] .hero h1 > em { animation-delay: .24s; }
-  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > :is(h2,.platform-lead,.platform-start-list,.platform-roles) { animation: chapter-type-arrive 1.1s cubic-bezier(.22,.7,.2,1) both; }
+  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > :is(h2,.platform-lead,.platform-start-list) { animation: chapter-type-arrive 1.1s cubic-bezier(.22,.7,.2,1) both; }
   html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > .platform-lead { animation-delay: .12s; }
-  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > :is(.platform-start-list,.platform-roles) { animation-delay: .2s; }
+  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > .platform-start-list { animation-delay: .2s; }
   @keyframes hero-type-arrive { from { transform: translateY(45px) skewX(7deg) scaleX(1.08); opacity: .7; } to { transform: none; opacity: 1; } }
   @keyframes chapter-type-arrive { from { transform: translateY(16px) skewY(.5deg); opacity: .85; } to { transform: none; opacity: 1; } }
 }
@@ -207,14 +195,12 @@
   .platform-landing .hero-copy { padding-bottom: 100px; }
   .platform-background-video { object-position: 54% center; }
   .platform-landing .hero .platform-preview::after { background: linear-gradient(90deg,rgba(6,36,83,.94),rgba(7,45,101,.76) 62%,rgba(7,25,49,.55)); }
-  .platform-start-list, .platform-roles, .platform-film { grid-template-columns: 1fr; gap: 40px; }
+  .platform-start-list, .platform-film { grid-template-columns: 1fr; gap: 40px; }
   .platform-start-option .platform-entry-media { aspect-ratio: 16 / 9; }
   .platform-film { margin-top: 64px; gap: 20px; }
   .platform-film > p { grid-column: auto; margin: 0; }
-  .platform-role > img { margin-bottom: 16px; }
-  .platform-role h3 { font-size: 25px; }
 }
-@media print { .platform-landing .hero .platform-preview, .platform-entry-media { display: none; } .platform-start-list,.platform-roles,.platform-film { display: block; } .platform-film > video { display: none; } }
+@media print { .platform-landing .hero .platform-preview, .platform-entry-media { display: none; } .platform-start-list,.platform-film { display: block; } .platform-film > video { display: none; } }
 
 .platform-landing .hero .platform-preview { align-self: stretch; height: auto; }
 
@@ -355,12 +341,6 @@
   .platform-problem-sheet { padding: 20px; }
   .platform-problem-sheet h3 { font-size: 22px; margin-block: 16px; }
   .platform-problem-sheet dl > div { padding-block: 12px; }
-  .platform-roles { margin-block: 28px; gap: 28px; }
-  .platform-role { padding-top: 18px; }
-  .platform-role > img { height: 150px; object-fit: contain; background: #f4f4f2; margin-bottom: 12px; }
-  .platform-role h3 { font-size: 24px; margin-block: 8px; }
-  .platform-role p:not(.eyebrow) { margin-bottom: 12px; }
-  .platform-author-flow { margin-bottom: 12px; }
   .platform-details > summary { padding: 14px; font-size: 15px; }
   .platform-final .platform-primary { width: 100%; }
 }

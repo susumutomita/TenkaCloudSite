@@ -156,19 +156,6 @@
       "platform.filmTitle":
         '<span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span>',
       "platform.filmNote": "ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。",
-      "platform.learnerLabel": "参加する人",
-      "platform.learnerTitle":
-        '<span class="copy-phrase">環境を操作して、</span><span class="copy-phrase">構築・運用を練習。</span>',
-      "platform.learnerBody": "構築や設定変更を試し、回答と採点結果を見比べて学べます。",
-      "platform.learnerLink": "参加方法を見る →",
-      "platform.authorLabel": "問題を作り、開催する人",
-      "platform.authorTitle":
-        '<span class="copy-phrase">オリジナル問題で、</span><span class="copy-phrase">チームを育成。</span>',
-      "platform.authorBody": "自社のサービスや社内ルールを問題文・ヒント・正解に反映。",
-      "platform.authorStep1": "題材を決める",
-      "platform.authorStep2": "問題を書く",
-      "platform.authorStep3": "チームで試す",
-      "platform.authorLink": "独自の問題を作る →",
       "platform.pricingHref": "./pricing.html",
       "pricingPage.back": "LP に戻る",
       "pricingPage.backHref": "./index.ja.html",
@@ -263,11 +250,6 @@
         "ローカル開催は AWS アカウント不要。Docker 問題の条件やクラウド開催は起動ガイドで確認できます。",
       "platform.feeNote":
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
-      "platform.hostEyebrow": "参加者と主催者",
-      "platform.hostTitle":
-        '<span class="copy-phrase">構築・運用を学ぶ。</span><span class="copy-phrase">自社で演習を開く。</span>',
-      "platform.hostLead":
-        "参加者は問題に集中。主催者は、イベント・チーム・問題・得点・進捗をひとつの基盤で管理します。公開問題を選ぶことも、独自教材を組み込むこともできます。ローカルと AWS の対応範囲・検証状況は、問題ごとのガイドで確認できます。",
       "platform.featuresSummary": "運営機能・競技形式を詳しく見る",
       "platform.resourcesSummary": "教材を作る・AI で始める・本で読む",
       "platform.supportEyebrow": "始め方と費用",
@@ -299,8 +281,6 @@
       "hero.cta_demo": "起動ガイドへ →",
       "hero.cta_video": "▶ 1分で見る",
       "hero.host_prefix": "主催者の方へ:",
-      "hero.cta_host": "開催ガイド",
-      "hero.hostHref": "./docs/operate/run-an-event/index.ja.html",
       "hero.cta_quote": "Hosted Event の見積もり",
       "hero.trust": "合同会社 BULL 運営 · Apache 2.0",
       "app.lang": "◉ 日本語 ▼",
@@ -395,9 +375,7 @@
       "mailGame.roles":
         "競技への参加は主催者の招待から。ローカル／クラウドは主催者が選ぶ開催方式です。",
       "mailGame.join": "競技に参加する →",
-      "mailGame.joinHref": "./docs/manual/participant/index.ja.html",
       "mailGame.host": "競技を開催する →",
-      "mailGame.hostHref": "./docs/operate/run-an-event/index.ja.html",
       "mailGame.h": "ゲームで遊ぶ",
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
@@ -572,21 +550,6 @@
         '<span class="copy-phrase">TenkaCloud</span><span class="copy-phrase">in one minute</span>',
       "platform.filmNote":
         "Recorded in a local environment. The video has Japanese titles, music and sound effects.",
-      "platform.learnerLabel": "For participants",
-      "platform.learnerTitle":
-        '<span class="copy-phrase">Work in an environment.</span><span class="copy-phrase">Practice building and operating it.</span>',
-      "platform.learnerBody":
-        "Try building and changing configurations, then learn from your answers and grading results.",
-      "platform.learnerLink": "How to take part →",
-      "platform.authorLabel": "For authors and organizers",
-      "platform.authorTitle":
-        '<span class="copy-phrase">Train your team.</span><span class="copy-phrase">With problems you create.</span>',
-      "platform.authorBody":
-        "Build your service architecture and internal rules into the brief, hints and answers.",
-      "platform.authorStep1": "Choose a topic",
-      "platform.authorStep2": "Write the problem",
-      "platform.authorStep3": "Try it with your team",
-      "platform.authorLink": "Create your own problems →",
       "platform.pricingHref": "./pricing.en.html",
       "pricingPage.back": "Back to TenkaCloud",
       "pricingPage.backHref": "./?lang=en",
@@ -685,11 +648,6 @@
         "Local hosting needs no AWS account. See the startup guide for Docker problem requirements and cloud hosting.",
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
-      "platform.hostEyebrow": "PARTICIPANTS AND HOSTS",
-      "platform.hostTitle":
-        '<span class="copy-phrase">Practice cloud operations.</span><span class="copy-phrase">Run your own training.</span>',
-      "platform.hostLead":
-        "Participants focus on the problems. Organizers manage events, teams, problems, scores and progress in one platform, using public problems or adding their own materials. Check each problem’s guide for local and AWS support and verification status.",
       "platform.featuresSummary": "Explore hosting features and formats",
       "platform.resourcesSummary": "Create problems, start with AI, or read the book",
       "platform.supportEyebrow": "Getting started and costs",
@@ -722,8 +680,6 @@
       "hero.cta_demo": "Open the startup guide →",
       "hero.cta_video": "▶ Watch in one minute",
       "hero.host_prefix": "Hosting an event?",
-      "hero.cta_host": "Hosting guide",
-      "hero.hostHref": "./docs/operate/run-an-event/",
       "hero.cta_quote": "Get a Hosted Event quote",
       "hero.trust": "Operated by BULL LLC · Apache 2.0",
       "app.lang": "◉ English ▼",
@@ -818,9 +774,7 @@
       "mailGame.roles":
         "Join a competition through your organizer's invitation. Local and cloud are hosting choices made by the organizer.",
       "mailGame.join": "Join a competition →",
-      "mailGame.joinHref": "./docs/manual/participant/",
       "mailGame.host": "Host a competition →",
-      "mailGame.hostHref": "./docs/operate/run-an-event/",
       "mailGame.h": "Play a game",
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
