@@ -38,5 +38,6 @@
 # An address that an earlier talk was shared with.
 /landing/acp2026/*  /acp2026/  301
 
-# The demos route in the browser. A rule here would also answer for their scripts, so a reload
-# of a path inside a demo goes to 404.html, which leads back into the demo.
+# The old demo of the organizer's screens. That of the participants has a page, `portal-demo/`,
+# because what it leads to depends on the query, which a rule here cannot read.
+/admin-demo/*  /play/  302

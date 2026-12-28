@@ -1,4 +1,4 @@
-import { tr } from "./i18n.js?v=3638284e92";
+import { tr } from "./i18n.js?v=fc03be4418";
 
 // Same destination and automatic-measurement scope as the top LP. Keep analytics
 // independent of game startup; the existing locale supplies the standard title.

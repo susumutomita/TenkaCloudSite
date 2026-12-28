@@ -13,7 +13,7 @@ bun install
 bun run preview
 ```
 
-`http://127.0.0.1:4610/` を開きます。デモと Keep It Cold は含みません。
+`http://127.0.0.1:4610/` を開きます。Keep It Cold は含みません。
 
 ## 直す
 
@@ -21,8 +21,8 @@ bun run preview
 | --- | --- |
 | トップページと料金 | 構成は `public/index.ja.html` と `public/pricing.html`、日英の文は `public/app.js`、見た目は `public/styles/`。英語版の `index.html` と `pricing.en.html` は、そこから `bun run stamp` が作る |
 | 発表資料 | `public/presentations/` の一覧と、資料ごとのフォルダ |
-| ゲーム | `public/cloud-master/`、`mail-detective/`、`work-dm/` |
-| デモのオンボーディングクエスト | `quests/`。問題文とヒントの日本語と英語を並べて書いてあり、ビルドのときに参加者の画面へ入ります |
+| ゲーム | `public/cloud-master/`、`mail-detective/`、`work-dm/` と、一覧の `public/games/` |
+| ブラウザで動く TenkaCloud(`/play/`) | TenkaCloud の [`rust/crates/browser`](https://github.com/susumutomita/TenkaCloud/tree/main/rust/crates/browser)。TenkaCloud をリリースしたあとで、版と `…-page.tar.gz` の SHA-256 を `tenkacloud.json` の `page` に書く |
 | Keep It Cold | 演習は `examples/keep-it-cold/`、サイトへの組み込みは `scripts/landing/`、仮想マシンの配布は `scripts/release/`([手順](scripts/release/practice-release.md)) |
 | マニュアル | TenkaCloud の `docs/site/`。直したあとで `tenkacloud.json` の `manuals` のコミットを進める |
 
@@ -41,7 +41,7 @@ commit の前に `bun run check` を通します。日本語と英語の構成�
 | ビルドコマンド | `bun install --frozen-lockfile && bun run build` |
 | 出力フォルダ | `dist`(`wrangler.toml` に書いてあります) |
 
-`bun run build` はテストのあと、`tenkacloud.json` に書いた 2 つのコミットの TenkaCloud を取得します。マニュアルは `manuals`、開催者画面と参加者画面のデモは `demos` のコミットから作り、`public/` と合わせます。`demos` は動かしません。それより新しいコミットには、デモのもとになる画面がないからです。Keep It Cold はこのリポジトリのソースと、公開済みの仮想マシンから作ります。これには Go と Node.js を使います。行き先のないリンクが 1 つでもあれば、公開せずに止まります。
+`bun run build` はテストのあと、`tenkacloud.json` に書いたものを TenkaCloud から取得します。`manuals` のコミットのマニュアルと、`page` のリリースのページです。ページは、訪問者のブラウザの中で大会を開きます。これらを `public/` と合わせます。Keep It Cold はこのリポジトリのソースと、公開済みの仮想マシンから作ります。これには Go と Node.js を使います。行き先のないリンクが 1 つでもあれば、公開せずに止まります。
 
 ## 記録
 

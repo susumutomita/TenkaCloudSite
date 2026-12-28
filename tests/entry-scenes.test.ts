@@ -98,7 +98,7 @@ describe("entry screen selection and motion", () => {
       page.window.document.querySelector<HTMLElement>("#how-it-works")?.dataset.entryScene,
     ).toBe("0");
     expect(page.root.querySelector("[data-entry-current] a")?.getAttribute("href")).toContain(
-      "problems",
+      "games/",
     );
     page.window.close();
   });

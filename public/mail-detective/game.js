@@ -1,15 +1,15 @@
-import { inspectionRow } from "./cases.js?v=0778e4653b";
-import { COPY } from "./copy.js?v=0778e4653b";
+import { inspectionRow } from "./cases.js?v=71f8e08def";
+import { COPY } from "./copy.js?v=71f8e08def";
 import {
   advanceClock,
   createClock,
   inspectionOpen,
   progress,
   viewAfterAnswer,
-} from "./deadline.js?v=0778e4653b";
-import { button, element } from "./dom.js?v=0778e4653b";
-import { updateIdnFonts } from "./idn-explanation.js?v=0778e4653b";
-import { createEmail } from "./mail-view.js?v=0778e4653b";
+} from "./deadline.js?v=71f8e08def";
+import { button, element } from "./dom.js?v=71f8e08def";
+import { updateIdnFonts } from "./idn-explanation.js?v=71f8e08def";
+import { createEmail } from "./mail-view.js?v=71f8e08def";
 import {
   createRun,
   currentCase,
@@ -22,8 +22,8 @@ import {
   roundScore,
   tap,
   totals,
-} from "./model.js?v=0778e4653b";
-import { createResultsView } from "./result-view.js?v=0778e4653b";
+} from "./model.js?v=71f8e08def";
+import { createResultsView } from "./result-view.js?v=71f8e08def";
 
 const byId = (id) => document.getElementById(id);
 let lang = new URL(location.href).searchParams.get("lang") === "en" ? "en" : "ja";
@@ -284,8 +284,7 @@ function render(focusId) {
   byId("home").setAttribute("aria-label", t.home);
   byId("home").href = `../?lang=${lang}`;
   byId("games").textContent = t.games;
-  byId("games").href =
-    `../portal-demo/?demo=1&goto=${encodeURIComponent(`/problems?lang=${lang}`)}`;
+  byId("games").href = `../games/${lang === "ja" ? "index.ja.html" : ""}`;
   byId("exit").textContent = t.exit;
   byId("exit").hidden = ["ended", "results", "timed-out"].includes(run.phase);
   for (const locale of ["ja", "en"])

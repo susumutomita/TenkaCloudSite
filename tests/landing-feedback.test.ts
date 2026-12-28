@@ -240,14 +240,13 @@ it("keeps the sample heading words intact when its phrase wraps", () => {
   if (!title) throw new Error("Sample heading is missing");
   const words = [...title.querySelectorAll(".copy-word")];
   expect(words.map((word) => word.textContent)).toEqual([
-    "回答・",
-    "ヒント・",
-    "採点を",
-    "6ステップで",
-    "体験。",
+    "大会を",
+    "まるごと、",
+    "ブラウザの",
+    "中で。",
   ]);
   for (const word of words) expect(dom.window.getComputedStyle(word).whiteSpace).toBe("nowrap");
-  expect(title?.textContent).toBe("回答・ヒント・採点を6ステップで体験。");
+  expect(title?.textContent).toBe("大会をまるごと、ブラウザの中で。");
 });
 
 it("removes the unused workflow promotion in both locales", () => {
@@ -255,7 +254,7 @@ it("removes the unused workflow promotion in both locales", () => {
   for (const name of ["index.ja.html", "index.html"]) {
     const doc = new JSDOM(read(name)).window.document;
     expect(doc.querySelector(".platform-final .platform-primary")?.getAttribute("href")).toContain(
-      "goto=%2Fproblems",
+      "games/",
     );
     expect(doc.querySelector(".platform-final h2")?.textContent).toContain(
       name === "index.ja.html" ? "本番で試せないことを" : "Practice what you can’t",

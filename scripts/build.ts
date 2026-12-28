@@ -1,20 +1,20 @@
 /**
  * Builds the site into `dist`: the files in `public`, Keep It Cold from `examples`, and what
- * TenkaCloud contributes from the commits in `tenkacloud.json`: the manuals, and the demos of both
- * portals. The demos stay at the last commit with the portals that they are built from.
+ * TenkaCloud contributes as `tenkacloud.json` names it: the manuals of one commit, and the page of
+ * one release in which a visitor plays.
  *
  *     bun scripts/build.ts                    everything, as Cloudflare Pages publishes it
- *     bun scripts/build.ts --quick            without the demos and Keep It Cold
+ *     bun scripts/build.ts --quick            without Keep It Cold
  *     bun scripts/build.ts --from <checkout>  with the manuals of a checkout of TenkaCloud
+ *     bun scripts/build.ts --page <directory> with the page that `make page` wrote there
  */
 
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { problemViews } from "../quests";
 import source from "../tenkacloud.json";
-import { dropRemovedGames } from "./demo-games";
 import { renderDocs } from "./docs";
 import { brokenLinks } from "./links";
 
@@ -25,15 +25,14 @@ const run = (command: string, args: string[], cwd: string) =>
   execFileSync(command, args, { cwd, stdio: "inherit" });
 
 /** Fetches one commit alone. A checkout that is there already is brought to it. */
-function fetchTenkaCloud(part: "manuals" | "demos"): string {
-  const directory = join(ROOT, ".tenkacloud", part);
-  const commit = source[part];
+function fetchManuals(): string {
+  const directory = join(ROOT, ".tenkacloud/manuals");
   if (!existsSync(join(directory, ".git"))) {
     mkdirSync(directory, { recursive: true });
     run("git", ["init", "--quiet"], directory);
   }
-  run("git", ["fetch", "--quiet", "--depth", "1", source.repository, commit], directory);
-  run("git", ["checkout", "--quiet", "--force", "--detach", commit], directory);
+  run("git", ["fetch", "--quiet", "--depth", "1", source.repository, source.manuals], directory);
+  run("git", ["checkout", "--quiet", "--force", "--detach", source.manuals], directory);
   return directory;
 }
 
@@ -43,49 +42,34 @@ function add(path: string, name = basename(path)): void {
   cpSync(path, join(DIST, name), { recursive: true });
 }
 
-/** Puts the quests of this repository in the place of those that came with the participant's page. */
-function putQuests(checkout: string): void {
-  const directory = join(checkout, "apps/participant-portal/src/auth");
-  writeFileSync(join(directory, "quests.json"), JSON.stringify(problemViews()));
-  const file = join(directory, "dev-mock-fixtures.ts");
-  const fixtures = readFileSync(file, "utf8");
-  const [begin, end] = ["\n  problems: [\n", "\n  ],\n  eventGate:"].map((it) =>
-    fixtures.indexOf(it),
-  );
-  if (begin < 0 || end < begin) throw new Error(`${file} has no list of problems.`);
-  const problems = `
-  problems: (quests as unknown as ParticipantTeamView["problems"]).map((quest) => ({
-    ...quest,
-    expiresAt: DEPLOY_EXPIRES_AT,
-    createdAt: iso(-25 * MIN),
-  })),`;
-  const changed = fixtures.slice(0, begin) + problems + fixtures.slice(end + "\n  ],".length);
-  writeFileSync(file, `import quests from "./quests.json";\n${changed}`);
+/** The archive of a release of TenkaCloud. The download stays, for the next build here. */
+async function fetchPage(): Promise<string> {
+  const { release, sha256 } = source.page;
+  const name = `tenkacloud-${release}-page.tar.gz`;
+  const file = join(ROOT, ".tenkacloud", name);
+  if (!existsSync(file)) {
+    const address = `${source.repository}/releases/download/${release}/${name}`;
+    const answer = await fetch(address);
+    if (!answer.ok) throw new Error(`${address} answered ${answer.status}.`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, Buffer.from(await answer.arrayBuffer()));
+  }
+  const found = createHash("sha256").update(readFileSync(file)).digest("hex");
+  if (found !== sha256) {
+    rmSync(file);
+    throw new Error(`${name} has the SHA-256 ${found}, not the one in tenkacloud.json.`);
+  }
+  return file;
 }
 
-/** The two portals with made-up data, for a visitor to try without an installation. */
-function addDemos(checkout: string): void {
-  putQuests(checkout);
-  const catalog = process.env.CATALOG_SOURCES || "catalog-sources.json";
-  run("bun", ["run", "catalog", "download", catalog], checkout);
-  run("bun", ["run", "catalog", "prepare"], checkout);
-  for (const [app, name] of [
-    ["participant-portal", "portal-demo"],
-    ["application-admin-console", "admin-demo"],
-  ]) {
-    run("bun", ["run", "--filter", `@TenkaCloud/${app}`, "build:pages"], checkout);
-    add(join(checkout, "apps", app, "dist"), name);
-  }
-  const config = [
-    ["--cloud-mode", "mock"],
-    ["--event-title", "TenkaCloud Battle Demo"],
-    ["--out", join(DIST, "portal-demo/runtime-config.json")],
-  ];
-  run(
-    "bun",
-    ["run", "scripts/ops/participant-portal-runtime-config.ts", ...config.flat()],
-    checkout,
-  );
+/** TenkaCloud itself, which runs in the browser of the visitor. Nothing answers behind it. */
+async function addPlay(): Promise<void> {
+  if (options.page) return add(resolve(options.page), "play");
+  const directory = join(ROOT, ".tenkacloud/page");
+  rmSync(directory, { recursive: true, force: true });
+  mkdirSync(directory, { recursive: true });
+  run("tar", ["--extract", "--gzip", "--file", await fetchPage()], directory);
+  add(join(directory, "page"), "play");
 }
 
 /** The exercise with the machines that run it, from the archive that the script names. */
@@ -98,23 +82,21 @@ function addKeepItCold(): void {
 }
 
 const { values: options } = parseArgs({
-  options: { quick: { type: "boolean", default: false }, from: { type: "string" } },
+  options: {
+    quick: { type: "boolean", default: false },
+    from: { type: "string" },
+    page: { type: "string" },
+  },
 });
-const manuals = options.from ? resolve(options.from) : fetchTenkaCloud("manuals");
+const manuals = options.from ? resolve(options.from) : fetchManuals();
 
 rmSync(DIST, { recursive: true, force: true });
 cpSync(join(ROOT, "public"), DIST, { recursive: true });
 await renderDocs(manuals, join(DIST, "docs"));
+await addPlay();
+if (!options.quick) addKeepItCold();
 
-if (!options.quick) {
-  const demos = fetchTenkaCloud("demos");
-  dropRemovedGames(demos);
-  run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], demos);
-  addDemos(demos);
-  addKeepItCold();
-}
-
-const missing = options.quick ? ["/portal-demo/", "/admin-demo/", "/keep-it-cold/"] : [];
+const missing = options.quick ? ["/keep-it-cold/"] : [];
 const broken = brokenLinks(DIST, missing);
 if (broken.length > 0) throw new Error(`Links that lead nowhere:\n${broken.join("\n")}`);
 console.log(`The site is in ${DIST}.`);

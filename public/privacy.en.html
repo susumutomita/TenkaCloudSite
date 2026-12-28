@@ -41,7 +41,6 @@
     <li><strong>Operation audit logs</strong>: The dedicated operation audit feature no longer collects new records. Records saved by previous versions may contain the actor identifier (Cognito sub), username, action, target, outcome, source IP address, User-Agent, and timestamp. Ordinary diagnostic logs and competition scoring history continue to be recorded.</li>
     <li><strong>Event operation data</strong>: participant data (= team name / display name), submission logs, and scoring history for events you run on the Service. Stored on the Service's SaaS infrastructure (= AWS) and automatically deleted 7 days after the event ends. Note that we do not create individual participant accounts (name / email); teams authenticate with a short-lived per-team key, so no information directly identifying an individual participant is collected.</li>
     <li><strong>Access logs</strong>: IP address, User-Agent, referrer, etc. for visitors to the landing page and the portal. Retained per the standard logging policies of GitHub Pages / Amazon CloudFront.</li>
-    <li><strong>Browser demo interaction data</strong>: onboarding display variant, step shown, hint reveal, submission result, and elapsed time to completion. Answer text, flags, and team keys are not sent to Google Analytics.</li>
   </ul>
 
   <h2>2. Purpose of use</h2>
@@ -57,7 +56,7 @@
   <ul>
     <li>Amazon Web Services, Inc. (= SaaS infrastructure provider)</li>
     <li>GitHub, Inc. (= landing page delivery and OSS repository host)</li>
-    <li>Google LLC (= contact-form response storage and analytics for the landing page and browser demo)</li>
+    <li>Google LLC (= contact-form response storage and analytics for the landing page)</li>
   </ul>
 
   <h2>4. Retention</h2>
@@ -73,7 +72,7 @@
   <p>To request disclosure, correction, or deletion of your personal information, please contact us via the <a href="#contact">contact channel below</a>. After identity verification, we will respond promptly in accordance with applicable laws.</p>
 
   <h2>6. Cookies / tracking</h2>
-  <p>The landing page, Cloud Master and browser demo (<code>portal-demo</code>) use Google Analytics 4 (gtag.js) for traffic analysis and onboarding improvement and set Google Analytics cookies (e.g. _ga). In addition to pages viewed, approximate region, and device/browser, the demo sends the assigned display variant, step ID, hint reveal, submission result, and elapsed time to Google LLC, which processes the data on our behalf. Answer text, flags, and team keys are not sent; the data is used only for aggregate journey analysis. Cloud Master uses automatic measurements such as scrolling, outbound links and forms under the existing tag configuration. Automatic user-provided-data detection is also enabled in that configuration; Cloud Master does not ask for names or contact details and adds no custom answer or score events. The game does not perform real AWS operations. The production participant portal does not load this Google Analytics measurement. The demo uses localStorage for A/B assignment and session management. You can opt out via your browser settings or Google's opt-out add-on (= as of 2026-07).</p>
+  <p>The landing page and Cloud Master use Google Analytics 4 (gtag.js) for traffic analysis and set Google Analytics cookies (e.g. _ga). Pages viewed, approximate region, and device/browser are sent to Google LLC, which processes the data on our behalf; the data is used only for aggregate journey analysis. Cloud Master uses automatic measurements such as scrolling, outbound links and forms under the existing tag configuration. Automatic user-provided-data detection is also enabled in that configuration; Cloud Master does not ask for names or contact details and adds no custom answer or score events. The game does not perform real AWS operations. The production participant portal does not load this Google Analytics measurement. The competition that runs in the browser (<code>/play/</code>) does not load it either, and sends nothing that you enter. It keeps the language and the sign-in in localStorage and sessionStorage. You can opt out via your browser settings or Google's opt-out add-on (= as of 2026-07).</p>
 
   <h2>7. Revisions</h2>
   <p>This Policy may be revised in response to changes in law or in the Service. Material revisions will be notified by posting to this page.</p>

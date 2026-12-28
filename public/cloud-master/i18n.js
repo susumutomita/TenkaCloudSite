@@ -1,4 +1,4 @@
-import { EN_UI } from "./locales/en-ui.js?v=3638284e92";
+import { EN_UI } from "./locales/en-ui.js?v=fc03be4418";
 export const LOCALE_KEY = "tenkacloud.api-watch.locale.v1";
 export function chooseLocale({ saved, requested, languages = [], legacyRecord = false } = {}) {
   if (["ja", "en"].includes(requested)) return requested;
