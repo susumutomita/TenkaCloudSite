@@ -22,6 +22,7 @@ const ASSETS = [
   "styles/main.css",
   "styles/platform.css",
   "styles/pricing.css",
+  "presentations/library.css",
   "app.js",
   "entry-scenes.js",
   "install-app.js",
@@ -39,6 +40,9 @@ export const PAGES = [
   "index.ja.html",
   "pricing.html",
   "pricing.en.html",
+  "games/index.ja.html",
+  "games/index.html",
+  "presentations/index.html",
   "ss-bootcamp4-2026-11/index.html",
 ];
 

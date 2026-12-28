@@ -101,6 +101,28 @@ describe("the front page, the prices and the games, in both languages", () => {
     window.close();
   });
 
+  test("each game card shows and opens the game in the language of the page", () => {
+    const games = ["play", "mail-detective", "cloud-master", "keep-it-cold"];
+    for (const path of ["games/index.ja.html", "games/index.html"]) {
+      const document = page(path);
+      const { lang } = document.documentElement;
+      expect(document.querySelectorAll(".talk-card")).toHaveLength(games.length);
+      for (const game of games) {
+        const href = `../${game}/?lang=${lang}`;
+        const card = document.querySelector(`h3 a[href="${href}"]`)?.closest(".talk-card");
+        const preview = card?.querySelector("a.game-preview");
+        const image = preview?.querySelector("img");
+        expect(preview?.getAttribute("href"), href).toBe(href);
+        expect(card?.querySelector(".talk-open")?.getAttribute("href")).toBe(href);
+        expect(preview?.getAttribute("tabindex")).toBe("-1");
+        expect(preview?.getAttribute("aria-hidden")).toBe("true");
+        expect(image?.getAttribute("alt")).toBe("");
+        expect(image?.getAttribute("src")).toBe(`../assets/games/${game}-${lang}.webp`);
+        expect([image?.width, image?.height]).toEqual([1056, 600]);
+      }
+    }
+  });
+
   test("the front page says what the software is, for search engines as well", () => {
     for (const path of ["index.ja.html", "index.html"]) {
       const text = page(path).querySelector('script[type="application/ld+json"]')?.textContent;
