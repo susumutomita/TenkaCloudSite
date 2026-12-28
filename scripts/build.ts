@@ -9,9 +9,10 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { problemViews } from "../quests";
 import source from "../tenkacloud.json";
 import { renderDocs } from "./docs";
 import { brokenLinks } from "./links";
@@ -41,8 +42,29 @@ function add(path: string, name = basename(path)): void {
   cpSync(path, join(DIST, name), { recursive: true });
 }
 
+/** Puts the quests of this repository in the place of those that came with the participant's page. */
+function putQuests(checkout: string): void {
+  const directory = join(checkout, "apps/participant-portal/src/auth");
+  writeFileSync(join(directory, "quests.json"), JSON.stringify(problemViews()));
+  const file = join(directory, "dev-mock-fixtures.ts");
+  const fixtures = readFileSync(file, "utf8");
+  const [begin, end] = ["\n  problems: [\n", "\n  ],\n  eventGate:"].map((it) =>
+    fixtures.indexOf(it),
+  );
+  if (begin < 0 || end < begin) throw new Error(`${file} has no list of problems.`);
+  const problems = `
+  problems: (quests as unknown as ParticipantTeamView["problems"]).map((quest) => ({
+    ...quest,
+    expiresAt: DEPLOY_EXPIRES_AT,
+    createdAt: iso(-25 * MIN),
+  })),`;
+  const changed = fixtures.slice(0, begin) + problems + fixtures.slice(end + "\n  ],".length);
+  writeFileSync(file, `import quests from "./quests.json";\n${changed}`);
+}
+
 /** The two portals with made-up data, for a visitor to try without an installation. */
 function addDemos(checkout: string): void {
+  putQuests(checkout);
   const catalog = process.env.CATALOG_SOURCES || "catalog-sources.json";
   run("bun", ["run", "catalog", "download", catalog], checkout);
   run("bun", ["run", "catalog", "prepare"], checkout);

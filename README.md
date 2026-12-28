@@ -22,6 +22,7 @@ Open `http://127.0.0.1:4610/`. The demos and Keep It Cold are not part of this p
 | Landing page and pricing | Structure in `public/index.ja.html` and `public/pricing.html`, Japanese and English text in `public/app.js`, styles in `public/styles/`. `bun run stamp` writes the English pages from them, `index.html` and `pricing.en.html` |
 | Talks | The list in `public/presentations/`, and one folder for each talk |
 | Games | `public/cloud-master/`, `mail-detective/`, `stop-the-leak/`, `trace-lab/`, `work-dm/` |
+| Onboarding quests of the demo | `quests/`: what the visitor reads, Japanese and English side by side. The build puts them into the participant's page |
 | Keep It Cold | The exercise in `examples/keep-it-cold/`, its place on the site in `scripts/landing/`, the virtual machine's release in `scripts/release/` ([steps](scripts/release/practice-release.md)) |
 | Manuals | `docs/site/` in TenkaCloud. After changing them there, move the commit `manuals` in `tenkacloud.json` forward |
 
