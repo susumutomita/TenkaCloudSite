@@ -51,7 +51,7 @@ AWSアカウントは要らない。Homebrewを使わない場合やWindowsの�
 1. 参加者の画面のポート番号（URLの最後の4桁）を答える
 2. TenkaCloudを起動したコマンドを提出する
 
-ここへの提出は自己確認で、パソコンの中で本当に動いているかまでは調べない。手順に詰まったら各提出欄の **ヒント** を開こう（ペナルティなし）。ほかの端末からも参加するときは[接続ガイド](https://tenkacloud.com/docs/getting-started/index.ja.html#connect-from-another-device)を見る。クリアしたら、AIに任せる「AIエージェントでMac起動」か、作る側へ回る「独自問題を追加する」へ進もう。`,
+ここへの提出は自己確認で、パソコンの中で本当に動いているかまでは調べない。手順に詰まったら各提出欄の **ヒント** を開こう（ペナルティなし）。ほかの端末からも参加するときは[接続ガイド](https://tenkacloud.com/docs/getting-started/index.ja.html#connect-from-another-device)を見る。`,
     en: `This is no longer sample data. Run a real WordPress site on your own computer and inspect it without affecting a public site. You play both roles: the organizer who holds the event, and the participant who solves the problem and scores.
 
 #### Four terms first
@@ -94,7 +94,7 @@ When you are done, stop it with \`tenkacloud down\` in another terminal. The eve
 1. Submit the port of the participants' page (the last four digits of its address)
 2. Submit the command you used to start TenkaCloud
 
-What you submit here is a self-check. It does not test whether TenkaCloud really runs on your computer. Stuck? Open the **hint** on each submission box (no penalty). To let other devices join, see the [connection guide](https://tenkacloud.com/docs/getting-started/#connect-from-another-device). Then leave the setup to an AI in "Launch on Mac with an AI agent", or move to the author side with "Add your own challenge".`,
+What you submit here is a self-check. It does not test whether TenkaCloud really runs on your computer. Stuck? Open the **hint** on each submission box (no penalty). To let other devices join, see the [connection guide](https://tenkacloud.com/docs/getting-started/#connect-from-another-device).`,
   },
   instructions: {
     ja: "自分のパソコンで大会を開いて WordPress の問題を解き、2 つのチェックポイントを提出する。ヒントはペナルティなしで開ける。",

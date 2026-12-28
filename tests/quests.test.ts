@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { problemViews, QUESTS, type Text } from "../quests";
 
 const texts = (quest: (typeof QUESTS)[number]): Text[] => [
@@ -15,7 +16,7 @@ const structure = (text: string) => ({
   headings: text.match(/^#### /gm)?.length,
   steps: text.match(/^\d+\. /gm),
   bullets: text.match(/^- /gm)?.length,
-  commands: text.match(/tenkacloud pack [a-z-]+|brew install \S+[a-z]|tenkacloud down/g),
+  commands: text.match(/brew install \S+[a-z]|tenkacloud down/g),
   addresses: text.match(/http:\/\/127\.0\.0\.1:\d+/g),
 });
 
@@ -24,8 +25,6 @@ describe("the onboarding quests of the demo", () => {
     expect(QUESTS.map((quest) => [quest.jobId, quest.problemId])).toEqual([
       ["01HZX0M0UNDR5TND7ENKA0CL0D", "what-is-tenkacloud"],
       ["01HZX0M1L0CALPLAYTENKA0002", "play-local-mode"],
-      ["01HZX0M2A1AGENTMACTENKA0003", "ai-agent-local-mac"],
-      ["01HZX0M3CUSTOMCHALLENGE0006", "add-custom-challenge"],
     ]);
     expect(QUESTS.map((quest) => quest.steps.map((step) => step.id))).toEqual([
       [
@@ -37,9 +36,16 @@ describe("the onboarding quests of the demo", () => {
         "first-flag",
       ],
       ["portal-port", "first-score"],
-      ["briefing-file", "portal-port"],
-      ["problem-count", "custom-challenge-verified"],
     ]);
+  });
+
+  test("exist where the front page links to one", () => {
+    for (const page of ["index.html", "index.ja.html"]) {
+      const html = readFileSync(new URL(`../public/${page}`, import.meta.url), "utf8");
+      const linked = [...html.matchAll(/goto=\/problems\/(\w+)/g)].map(([, id]) => id);
+      expect(linked.length).toBeGreaterThan(0);
+      for (const id of linked) expect(QUESTS.map((quest) => quest.jobId)).toContain(id ?? "");
+    }
   });
 
   test("say the same in both languages", () => {
@@ -49,9 +55,8 @@ describe("the onboarding quests of the demo", () => {
   test("name the commands of the published program, not those of a checkout or of Bun", () => {
     for (const text of both)
       expect(text).not.toMatch(/\bmake (local|install|down|pack-)|\bbun\b|git clone|\bcargo\b/i);
-    for (const quest of [QUESTS[1], QUESTS[2]])
-      for (const text of [quest?.description.ja, quest?.description.en])
-        expect(text).toMatch(/brew install susumutomita\/tap\/tenkacloud[^#]*\btenkacloud\b/);
+    for (const text of [QUESTS[1]?.description.ja, QUESTS[1]?.description.en])
+      expect(text).toMatch(/brew install susumutomita\/tap\/tenkacloud[^#]*\btenkacloud\b/);
   });
 
   test("open the manual in the language of the quest", () => {
@@ -75,14 +80,5 @@ describe("the onboarding quests of the demo", () => {
           expect(hint.content + hint.i18n.en.content).not.toMatch(/HELLO-TENKACLOUD|CONNECTED/);
         }
       }
-  });
-
-  test("name one another as they are called", () => {
-    const names = QUESTS.map((quest) => quest.name);
-    const last = QUESTS[1]?.description;
-    for (const name of names.slice(2)) {
-      expect(last?.ja).toContain(`「${name.ja}」`);
-      expect(last?.en).toContain(`"${name.en}"`);
-    }
   });
 });

@@ -4,9 +4,7 @@
  * page can show them. Each text has both languages side by side: change them together.
  */
 
-import { aiAgent } from "./ai-agent";
 import { firstWalkthrough } from "./first-walkthrough";
-import { ownChallenge } from "./own-challenge";
 import { ownComputer } from "./own-computer";
 
 export interface Text {
@@ -25,7 +23,7 @@ export interface Step {
 }
 
 export interface Quest {
-  /** Its address in the demo. The front page links to the one of the AI quest. */
+  /** Its address in the demo. The front page links to one of them. */
   readonly jobId: string;
   readonly problemId: string;
   readonly name: Text;
@@ -36,7 +34,7 @@ export interface Quest {
 }
 
 /** In the order in which they are solved. */
-export const QUESTS: readonly Quest[] = [firstWalkthrough, ownComputer, aiAgent, ownChallenge];
+export const QUESTS: readonly Quest[] = [firstWalkthrough, ownComputer];
 
 /** What the participant API would answer for a team that has solved none of them yet. */
 export function problemViews() {
