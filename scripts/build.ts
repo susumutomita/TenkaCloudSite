@@ -13,6 +13,7 @@ import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import source from "../tenkacloud.json";
+import { buildScreens } from "./demos";
 import { renderDocs } from "./docs";
 import { brokenLinks } from "./links";
 
@@ -41,28 +42,11 @@ function add(path: string, name = basename(path)): void {
   cpSync(path, join(DIST, name), { recursive: true });
 }
 
-/** The two portals with made-up data, for a visitor to try without an installation. */
-function addDemos(checkout: string): void {
-  const catalog = process.env.CATALOG_SOURCES || "catalog-sources.json";
-  run("bun", ["run", "catalog", "download", catalog], checkout);
-  run("bun", ["run", "catalog", "prepare"], checkout);
-  for (const [app, name] of [
-    ["participant-portal", "portal-demo"],
-    ["application-admin-console", "admin-demo"],
-  ]) {
-    run("bun", ["run", "--filter", `@TenkaCloud/${app}`, "build:pages"], checkout);
-    add(join(checkout, "apps", app, "dist"), name);
-  }
-  const config = [
-    ["--cloud-mode", "mock"],
-    ["--event-title", "TenkaCloud Battle Demo"],
-    ["--out", join(DIST, "portal-demo/runtime-config.json")],
-  ];
-  run(
-    "bun",
-    ["run", "scripts/ops/participant-portal-runtime-config.ts", ...config.flat()],
-    checkout,
-  );
+/** Both screens with made-up data, for a visitor to try without an installation. */
+async function addDemos(checkout: string): Promise<void> {
+  const screens = await buildScreens(checkout, join(ROOT, ".tenkacloud/rust"));
+  add(join(screens, "participant-portal"), "portal-demo");
+  add(join(screens, "application-admin-console"), "admin-demo");
 }
 
 /** The exercise with the machines that run it, from the archive that the script names. */
@@ -85,8 +69,7 @@ await renderDocs(manuals, join(DIST, "docs"));
 
 if (!options.quick) {
   const demos = fetchTenkaCloud("demos");
-  run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], demos);
-  addDemos(demos);
+  await addDemos(demos);
   addKeepItCold();
 }
 
