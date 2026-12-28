@@ -22,19 +22,25 @@ again. This guide is a map to current sources, not a substitute for checking the
 
 ## On a computer
 
-macOS, Linux or Windows with WSL2, with Git, Make, a C compiler and Rust. [What to
-install](https://tenkacloud.com/docs/getting-started/#install) lists the commands. Only some problems need
-Docker with Compose. Then, in a checkout of <https://github.com/susumutomita/TenkaCloud>:
+On macOS or Linux, with [Homebrew](https://brew.sh), on x64 or arm64:
 
-- `make local` downloads the problems, builds the program and starts it. The terminal shows the organizer's
-  address, the participants' address and a new organizer key.
+- `brew install susumutomita/tap/tenkacloud` installs the latest release, with the problems inside.
+- `tenkacloud` starts it. The terminal shows the organizer's address, the participants' address and a new
+  organizer key.
 - The user signs in as the organizer, creates an event with a team and **Cryptography Battle**, copies the
   team's key, chooses **Deploy now**, and then **Start now** on the **Schedule** tab.
-- `make down` stops it and keeps events, scores and keys. `make local` continues.
-- `make local-reset` shows a new organizer key. `make local-clear`, after `make down`, deletes all events.
+- `tenkacloud down` stops it and keeps events, scores and keys. `tenkacloud` continues.
+- `tenkacloud reset` shows a new organizer key. `tenkacloud clear`, after `tenkacloud down`, deletes all events.
 
-Let the user run `make local` and `make local-reset` in their own terminal, because both show the organizer
+Let the user run `tenkacloud` and `tenkacloud reset` in their own terminal, because both show the organizer
 key. Do not ask for keys in the chat.
+
+Some problems also need Docker with Compose. Without it the others still work.
+
+To build it from the source instead, also on Windows with WSL2, [install the
+tools](https://tenkacloud.com/docs/getting-started/#install) and run `make local` in a checkout of
+<https://github.com/susumutomita/TenkaCloud>. There the commands are `make down`, `make local-reset` and
+`make local-clear`, and the events are kept apart from those of `tenkacloud`.
 
 AWS problems run on the built-in Simulator there and never reach AWS. The [browser
 demo](https://tenkacloud.com/portal-demo/?demo=1&goto=start) is a separate preview with made-up data.

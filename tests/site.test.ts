@@ -186,6 +186,7 @@ describe("what search engines and agents read", () => {
     for (const part of [
       "Instructions for the agent reading this",
       "https://tenkacloud.com/portal-demo/?demo=1&goto=start",
+      "brew install susumutomita/tap/tenkacloud",
       "make local",
       "tenkacloud cloud deploy",
       "tenkacloud cloud remove",
