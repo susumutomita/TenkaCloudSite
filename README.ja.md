@@ -22,6 +22,7 @@ bun run preview
 | トップページと料金 | 構成は `public/index.ja.html` と `public/pricing.html`、日英の文は `public/app.js`、見た目は `public/styles/`。英語版の `index.html` と `pricing.en.html` は、そこから `bun run stamp` が作る |
 | 発表資料 | `public/presentations/` の一覧と、資料ごとのフォルダ |
 | ゲーム | `public/cloud-master/`、`mail-detective/`、`work-dm/` |
+| デモのオンボーディングクエスト | `quests/`。問題文とヒントの日本語と英語を並べて書いてあり、ビルドのときに参加者の画面へ入ります |
 | Keep It Cold | 演習は `examples/keep-it-cold/`、サイトへの組み込みは `scripts/landing/`、仮想マシンの配布は `scripts/release/`([手順](scripts/release/practice-release.md)) |
 | マニュアル | TenkaCloud の `docs/site/`。直したあとで `tenkacloud.json` の `manuals` のコミットを進める |
 
