@@ -19,6 +19,10 @@ describe("platform message and retained detail", () => {
         /クラウドとセキュリティを実践で学ぶ。|Cloud and security, ?learned by doing\./,
       );
       expect(order.indexOf("platform")).toBe(0);
+      const copied = hero?.querySelector("[data-copy-target]")?.getAttribute("data-copy-target");
+      expect(document.getElementById(copied ?? "")?.textContent).toBe(
+        "brew install susumutomita/tap/tenkacloud\ntenkacloud",
+      );
       expect(order.indexOf("film")).toBeLessThan(order.indexOf("why"));
       expect(order.indexOf("why")).toBeLessThan(order.indexOf("try"));
       expect(order.indexOf("try")).toBeLessThan(order.indexOf("examples"));
