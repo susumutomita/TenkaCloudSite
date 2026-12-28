@@ -14,15 +14,6 @@ function setup(reduced = false, rejected = false) {
     /* The observer is assigned during module setup. */
   };
   let disconnected = false;
-  const timers = new Map<number, () => void>();
-  let next = 0;
-  window.setTimeout = ((callback: () => void) => {
-    timers.set(++next, callback);
-    return next;
-  }) as typeof window.setTimeout;
-  window.clearTimeout = (id: number) => {
-    timers.delete(id);
-  };
   Object.defineProperty(window, "matchMedia", {
     value: () => ({
       matches: reduced,
@@ -56,7 +47,6 @@ function setup(reduced = false, rejected = false) {
   // The gallery script marks the one entry whose ambient video may play.
   window.eval(read("entry-scenes.js"));
   window.eval(read("platform-motion.js"));
-  const hero = window.document.querySelector<HTMLElement>(".hero");
   const videos = [
     ...window.document.querySelectorAll<HTMLVideoElement>("video[data-ambient-video]"),
   ];
@@ -65,10 +55,8 @@ function setup(reduced = false, rejected = false) {
   return {
     dom,
     window,
-    hero,
     videos,
     playing,
-    timers,
     toggle,
     observe,
     disconnected: () => disconnected,
@@ -79,29 +67,25 @@ describe("LP motion controls", () => {
   it("plays visible footage, pauses every ambient video and resumes on request", () => {
     const page = setup();
     expect(page.playing.size).toBeGreaterThan(0);
-    expect(page.timers.size).toBe(1);
     page.toggle?.click();
     expect(page.playing.size).toBe(0);
-    expect(page.timers.size).toBe(0);
     expect(page.window.document.documentElement.dataset.motion).toBe("paused");
     page.toggle?.click();
     expect(page.playing.size).toBeGreaterThan(0);
     page.dom.window.close();
   });
-  it("starts reduced-motion with posters and no automatic scene timer", () => {
+  it("starts reduced-motion with posters", () => {
     const page = setup(true);
     expect(page.playing.size).toBe(0);
-    expect(page.timers.size).toBe(0);
     expect(page.videos.every((video) => video.hasAttribute("poster"))).toBe(true);
     page.toggle?.click();
     expect(page.playing.size).toBeGreaterThan(0);
     page.dom.window.close();
   });
-  it("stops offscreen work and cleans timers and observers on exit", () => {
+  it("stops offscreen work and cleans observers on exit", () => {
     const page = setup();
-    page.observe([...page.videos, page.hero].map((target) => ({ target, isIntersecting: false })));
+    page.observe(page.videos.map((target) => ({ target, isIntersecting: false })));
     expect(page.playing.size).toBe(0);
-    expect(page.timers.size).toBe(0);
     page.window.dispatchEvent(new page.window.PageTransitionEvent("pagehide"));
     expect(page.disconnected()).toBe(true);
     page.dom.window.close();

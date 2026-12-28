@@ -156,19 +156,6 @@
       "platform.filmTitle":
         '<span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span>',
       "platform.filmNote": "ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。",
-      "platform.learnerLabel": "参加する人",
-      "platform.learnerTitle":
-        '<span class="copy-phrase">環境を操作して、</span><span class="copy-phrase">構築・運用を練習。</span>',
-      "platform.learnerBody": "構築や設定変更を試し、回答と採点結果を見比べて学べます。",
-      "platform.learnerLink": "参加方法を見る →",
-      "platform.authorLabel": "問題を作り、開催する人",
-      "platform.authorTitle":
-        '<span class="copy-phrase">オリジナル問題で、</span><span class="copy-phrase">チームを育成。</span>',
-      "platform.authorBody": "自社のサービスや社内ルールを問題文・ヒント・正解に反映。",
-      "platform.authorStep1": "題材を決める",
-      "platform.authorStep2": "問題を書く",
-      "platform.authorStep3": "チームで試す",
-      "platform.authorLink": "独自の問題を作る →",
       "platform.pricingHref": "./pricing.html",
       "pricingPage.back": "LP に戻る",
       "pricingPage.backHref": "./index.ja.html",
@@ -208,9 +195,6 @@
       "platform.brewNote":
         "Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。",
       "platform.choose": "ゲームで基礎を学ぶ・演習を始める ↓",
-      "platform.sceneQuests": "問題に挑む",
-      "platform.sceneScores": "演習を開く",
-      "platform.preview": "ローカル環境で収録した操作画面",
       "platform.questionEyebrow": "たとえば、情報漏えい。",
       "platform.questionLead":
         "情報漏えいも、クラウドの構築・運用も。さまざまな課題を手を動かして学べます。",
@@ -247,10 +231,6 @@
       "flow.scoreBody":
         "回答を提出すると採点結果が返り、得点に反映。主催者も結果を確認し、研修や競技を進められます。",
       "flow.scoreMeta": "参加者・主催者 / 回答と結果",
-      "flow.scope":
-        "画面はローカル収録の操作例です。Simulatorの映像は単体環境での操作で、参加者の操作権限は問題により異なります。対応APIは一部に限られ、環境・採点方式・費用も問題ごとに異なります。",
-      "flow.scopeLink": "Simulatorの対応範囲と起動方法",
-      "flow.conditions": "対応範囲・利用条件",
       "entry.legend": "試したいことを選ぶ",
       "entry.demo": "回答と採点",
       "entry.game": "基礎を学ぶ",
@@ -270,20 +250,6 @@
         "ローカル開催は AWS アカウント不要。Docker 問題の条件やクラウド開催は起動ガイドで確認できます。",
       "platform.feeNote":
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
-      "platform.exampleEyebrow": "情報漏えいの一例",
-      "platform.exampleTitle":
-        '<span class="copy-phrase">他人のデータが見える。</span><span class="copy-phrase">認可バグを試す。</span>',
-      "platform.exampleHref": "./stop-the-leak/?lang=ja",
-      "platform.exampleLink": "ブラウザーで自分で直してみる →",
-      "platform.exampleLead":
-        "ユーザーIDを変えて別人の架空データを表示し、所有者チェックで遮断する仕組みを試します。",
-      "platform.caseSummary": "情報漏えいの仕組みを画面で見る",
-      "platform.backToTry": "デモ・ゲーム・開催方法を見る ↑",
-      "platform.hostEyebrow": "参加者と主催者",
-      "platform.hostTitle":
-        '<span class="copy-phrase">構築・運用を学ぶ。</span><span class="copy-phrase">自社で演習を開く。</span>',
-      "platform.hostLead":
-        "参加者は問題に集中。主催者は、イベント・チーム・問題・得点・進捗をひとつの基盤で管理します。公開問題を選ぶことも、独自教材を組み込むこともできます。ローカルと AWS の対応範囲・検証状況は、問題ごとのガイドで確認できます。",
       "platform.featuresSummary": "運営機能・競技形式を詳しく見る",
       "platform.resourcesSummary": "教材を作る・AI で始める・本で読む",
       "platform.supportEyebrow": "始め方と費用",
@@ -299,38 +265,7 @@
       "hero.h1a": "ニュースで聞く情報漏えい、",
       "hero.h1b": "どうやって起こるの？",
       "hero.tagline": "3分で体験する、セキュリティインシデント。",
-      "incident.skip": "本文へ移動",
-      "incident.enter": "漏えいの仕組みを見てみる ↓",
-      "incident.title": "たった1つの ID が、境界を越える。",
-      "incident.notice": "説明用のローカル演出 · 全データ架空 · 採点付き演習ではありません",
-      "incident.boundary": "サーバー側の境界",
-      "incident.signed": "ログイン中: ユーザー 1042",
-      "incident.fiction": "架空の顧客データ",
-      "incident.ownResult": "自分の情報が見える。これは正常。",
-      "incident.leakResult": "他人の情報まで見えた。認可の欠落。",
-      "incident.fixedResult": "他人の情報は返さない。境界ができた。",
-      "incident.own": "自分",
-      "incident.other": "他人",
-      "incident.fix": "所有者チェックを入れる →",
-      "incident.reset": "最初から",
-      "incident.step1Title": "ログインできた。<br>それだけで安全？",
-      "incident.step1":
-        "自分のページを開くと、サーバーは ID 1042 の情報を返します。ログインの確認は「誰なのか」。でも「誰の情報を読んでよいか」は、別の確認です。",
-      "incident.next": "ID を1つ変えてみる ↓",
-      "incident.step2Title": "ID を変えただけで、<br>他人の情報が見えた。",
-      "incident.step2":
-        "1042 → 1043。所有者を確認しないサーバーは、別人の架空の個人情報まで返してしまいます。URL を隠すだけでは、この漏えいは止まりません。",
-      "incident.impact": "漏えいしているのは、別の人の個人情報です。",
-      "incident.step3Title": "止めるのは漏えい。<br>サービスは止めない。",
-      "incident.step3":
-        "サーバー側で、ログインしたユーザーとデータの所有者を照合。自分の情報は 200、他人の情報は 403。全員を遮断するだけでは正解ではありません。左右の ID を切り替えて、両方を確かめてください。",
-      "incident.outroTitle": "「知っている」を<br>「止められる」へ。",
-      "incident.outro":
-        "セキュリティは必要。でも、何から始めればいい？ 経験者は少なく、頼むには費用もかかる。教科書だけでは埋まらない実践との距離を安全で低コストなシミュレーターや実環境での体験で縮めます。",
-      "incident.development":
-        "この画面は仕組みを説明するためのデモです。架空のデータを使い、採点は行いません。",
-      "incident.demo": "現在公開中の操作デモを見る ↗",
-      "incident.demoNote": "問題を開き、回答する流れを試せます。上の説明画面とは別のデモです。",
+      "nav.skip": "本文へ移動",
       "hero.preview": "開発中の体験 · 3分は目標時間",
       "hero.sub": "漏えいの仕組みを知り、手を動かして止めてみよう。",
       "hero.vibe":
@@ -346,8 +281,6 @@
       "hero.cta_demo": "起動ガイドへ →",
       "hero.cta_video": "▶ 1分で見る",
       "hero.host_prefix": "主催者の方へ:",
-      "hero.cta_host": "開催ガイド",
-      "hero.hostHref": "./docs/operate/run-an-event/index.ja.html",
       "hero.cta_quote": "Hosted Event の見積もり",
       "hero.trust": "合同会社 BULL 運営 · Apache 2.0",
       "app.lang": "◉ 日本語 ▼",
@@ -442,9 +375,7 @@
       "mailGame.roles":
         "競技への参加は主催者の招待から。ローカル／クラウドは主催者が選ぶ開催方式です。",
       "mailGame.join": "競技に参加する →",
-      "mailGame.joinHref": "./docs/manual/participant/index.ja.html",
       "mailGame.host": "競技を開催する →",
-      "mailGame.hostHref": "./docs/operate/run-an-event/index.ja.html",
       "mailGame.h": "ゲームで遊ぶ",
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
@@ -619,21 +550,6 @@
         '<span class="copy-phrase">TenkaCloud</span><span class="copy-phrase">in one minute</span>',
       "platform.filmNote":
         "Recorded in a local environment. The video has Japanese titles, music and sound effects.",
-      "platform.learnerLabel": "For participants",
-      "platform.learnerTitle":
-        '<span class="copy-phrase">Work in an environment.</span><span class="copy-phrase">Practice building and operating it.</span>',
-      "platform.learnerBody":
-        "Try building and changing configurations, then learn from your answers and grading results.",
-      "platform.learnerLink": "How to take part →",
-      "platform.authorLabel": "For authors and organizers",
-      "platform.authorTitle":
-        '<span class="copy-phrase">Train your team.</span><span class="copy-phrase">With problems you create.</span>',
-      "platform.authorBody":
-        "Build your service architecture and internal rules into the brief, hints and answers.",
-      "platform.authorStep1": "Choose a topic",
-      "platform.authorStep2": "Write the problem",
-      "platform.authorStep3": "Try it with your team",
-      "platform.authorLink": "Create your own problems →",
       "platform.pricingHref": "./pricing.en.html",
       "pricingPage.back": "Back to TenkaCloud",
       "pricingPage.backHref": "./?lang=en",
@@ -677,9 +593,6 @@
       "platform.brewNote":
         "Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.",
       "platform.choose": "Learn the basics or run an exercise ↓",
-      "platform.sceneQuests": "Explore problems",
-      "platform.sceneScores": "See results",
-      "platform.preview": "Actual screens recorded in a local environment",
       "platform.questionEyebrow": "For example: a data leak.",
       "platform.questionLead":
         "From data leaks to cloud infrastructure and operations: learn by working through real tasks.",
@@ -716,10 +629,6 @@
       "flow.scoreBody":
         "Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.",
       "flow.scoreMeta": "PARTICIPANT & HOST / ANSWERS AND RESULTS",
-      "flow.scope":
-        "These are locally recorded examples. The Simulator footage shows standalone operation; participant permissions depend on the problem. Only a documented subset of APIs is implemented. Environment requirements, grading and costs vary by problem.",
-      "flow.scopeLink": "Simulator scope and setup",
-      "flow.conditions": "Scope and requirements",
       "entry.legend": "Choose what to try",
       "entry.demo": "Answers & scores",
       "entry.game": "Learn basics",
@@ -739,20 +648,6 @@
         "Local hosting needs no AWS account. See the startup guide for Docker problem requirements and cloud hosting.",
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
-      "platform.exampleEyebrow": "A data-leak example",
-      "platform.exampleTitle":
-        '<span class="copy-phrase">Someone else’s data appears.</span><span class="copy-phrase">Explore an authorization bug.</span>',
-      "platform.exampleHref": "./stop-the-leak/en/",
-      "platform.exampleLink": "Fix it yourself in the browser →",
-      "platform.exampleLead":
-        "Change a user ID to reveal another fictional user’s data, then see how an ownership check blocks the response.",
-      "platform.caseSummary": "Explore how a data leak happens",
-      "platform.backToTry": "Choose something available now ↑",
-      "platform.hostEyebrow": "PARTICIPANTS AND HOSTS",
-      "platform.hostTitle":
-        '<span class="copy-phrase">Practice cloud operations.</span><span class="copy-phrase">Run your own training.</span>',
-      "platform.hostLead":
-        "Participants focus on the problems. Organizers manage events, teams, problems, scores and progress in one platform, using public problems or adding their own materials. Check each problem’s guide for local and AWS support and verification status.",
       "platform.featuresSummary": "Explore hosting features and formats",
       "platform.resourcesSummary": "Create problems, start with AI, or read the book",
       "platform.supportEyebrow": "Getting started and costs",
@@ -769,39 +664,7 @@
       "hero.h1a": "Data breaches make the news. ",
       "hero.h1b": "How do they happen?",
       "hero.tagline": "Experience a security incident in three minutes.",
-      "incident.skip": "Skip to content",
-      "incident.enter": "See how a leak happens ↓",
-      "incident.title": "One changed ID. One broken boundary.",
-      "incident.notice": "Local illustration · All data is fictional · Not a scored challenge",
-      "incident.boundary": "Server-side boundary",
-      "incident.signed": "Signed in: user 1042",
-      "incident.fiction": "Fictional customer data",
-      "incident.ownResult": "Your information is visible. Expected behavior.",
-      "incident.leakResult": "Someone else’s information is visible. Authorization is missing.",
-      "incident.fixedResult": "No one else’s data is returned. The boundary holds.",
-      "incident.own": "You",
-      "incident.other": "Someone else",
-      "incident.fix": "Add an ownership check →",
-      "incident.reset": "Start over",
-      "incident.step1Title": "You’re signed in.<br>Are you safe?",
-      "incident.step1":
-        "Your page requests data for ID 1042. Authentication checks who you are. Authorization checks whose data you may read. Those are different questions.",
-      "incident.next": "Change just one ID ↓",
-      "incident.step2Title": "Change the ID.<br>See someone else’s data.",
-      "incident.step2":
-        "1042 → 1043. Without an ownership check, the server returns another person’s fictional information. Hiding the URL will not stop this leak.",
-      "incident.impact": "The exposed personal data belongs to someone else.",
-      "incident.step3Title": "Stop the leak.<br>Keep the service running.",
-      "incident.step3":
-        "On the server, compare the signed-in user with the data owner. Your data: 200. Someone else’s: 403. Blocking everyone is not a correct fix. Switch between the two IDs to verify both.",
-      "incident.outroTitle": "From knowing about it<br>to stopping it.",
-      "incident.outro":
-        "Security matters. But where do you start? Experienced people are scarce and expensive. Bridge the gap between textbooks and practice with hands-on experiences in safe, low-cost simulators or real environments.",
-      "incident.development":
-        "This is an explanatory demo using fictional data. It has no scoring.",
-      "incident.demo": "Open the current walkthrough ↗",
-      "incident.demoNote":
-        "Try opening a problem and submitting an answer. This is separate from the explanation above.",
+      "nav.skip": "Skip to content",
       "hero.preview": "Experience in development · Three minutes is a target",
       "hero.sub": "Understand how data leaks, then practice stopping it.",
       "hero.vibe":
@@ -817,8 +680,6 @@
       "hero.cta_demo": "Open the startup guide →",
       "hero.cta_video": "▶ Watch in one minute",
       "hero.host_prefix": "Hosting an event?",
-      "hero.cta_host": "Hosting guide",
-      "hero.hostHref": "./docs/operate/run-an-event/",
       "hero.cta_quote": "Get a Hosted Event quote",
       "hero.trust": "Operated by BULL LLC · Apache 2.0",
       "app.lang": "◉ English ▼",
@@ -913,9 +774,7 @@
       "mailGame.roles":
         "Join a competition through your organizer's invitation. Local and cloud are hosting choices made by the organizer.",
       "mailGame.join": "Join a competition →",
-      "mailGame.joinHref": "./docs/manual/participant/",
       "mailGame.host": "Host a competition →",
-      "mailGame.hostHref": "./docs/operate/run-an-event/",
       "mailGame.h": "Play a game",
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",

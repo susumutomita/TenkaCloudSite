@@ -67,12 +67,7 @@ describe("clickable exercise scenes and clear first impressions", () => {
       expect(
         doc.querySelector('.platform-price-link a[target="_blank"]')?.getAttribute("href"),
       ).toContain("pricing");
-      for (const selector of [
-        "#workflow-title",
-        "#try-title",
-        "#hosting > .wrap > h2",
-        ".platform-final h2",
-      ]) {
+      for (const selector of ["#workflow-title", "#try-title", ".platform-final h2"]) {
         expect(doc.querySelector(selector)?.textContent).not.toMatch(
           /問題を選ぶ。操作する|操作デモ・ゲーム|一人でも、チームでも|まずは、TenkaCloud の流れ/,
         );
@@ -90,7 +85,6 @@ it("keeps every primary English heading translated after copy changes", () => {
     "#workflow-title",
     "#why h2",
     "#try-title",
-    "#hosting > .wrap > h2",
     ".platform-final h2",
   ]) {
     const heading = doc.querySelector(selector)?.textContent;

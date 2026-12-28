@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
@@ -15,14 +14,8 @@ import {
   stampGameFile,
   stampPage,
 } from "../scripts/stamp";
-import {
-  EXERCISE_LOCALES,
-  exercisePagePath,
-  generateExercisePage,
-} from "../scripts/stop-the-leak-pages.mjs";
 
 const SITE = join(import.meta.dir, "../public");
-const sha256 = (content: Buffer) => createHash("sha256").update(content).digest("hex");
 const read = (path: string) => readFileSync(join(SITE, path), "utf8");
 const page = (path: string) => new JSDOM(read(path)).window.document;
 /** What the build adds from TenkaCloud. The build checks the links again with these in place. */
@@ -149,8 +142,6 @@ describe("caches", () => {
     expect(read("index.html")).toBe(generateEnglishLanding());
     expect(read("pricing.html")).toBe(generatePricingPage("ja"));
     expect(read("pricing.en.html")).toBe(generatePricingPage("en"));
-    for (const locale of EXERCISE_LOCALES)
-      expect(readFileSync(exercisePagePath(locale), "utf8")).toBe(generateExercisePage(locale));
   });
 });
 
@@ -204,21 +195,13 @@ describe("what search engines and agents read", () => {
   });
 });
 
-describe("talks and films", () => {
+describe("talks", () => {
   test("every talk in the list opens, and none carries the notes of its speaker", () => {
     const list = page("presentations/index.html");
     expect(list.querySelectorAll(".talk-card").length).toBeGreaterThan(0);
     for (const path of htmlFiles(SITE).filter((name) => /jaws|bootcamp|tenkacloud-ug/.test(name)))
       expect(read(path), path).not.toMatch(
         /speaker-notes|presenter-tools|発表原稿|読み上げない|目安 \d+秒|Nで原稿/,
-      );
-  });
-
-  test("the recordings are the ones that their record describes", () => {
-    const record = readFileSync(join(SITE, "../records/stop-the-leak.md"), "utf8");
-    for (const locale of ["ja", "en", "es"])
-      expect(record).toContain(
-        sha256(readFileSync(join(SITE, `videos/lp/stop-the-leak.${locale}.mp4`))),
       );
   });
 });
