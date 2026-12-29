@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { type DOMWindow, JSDOM } from "jsdom";
-import { assetVersion } from "../scripts/stamp";
+import { assetVersion, currentVersions } from "../scripts/stamp";
 
 const read = (name: string) => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
 
@@ -59,9 +59,14 @@ describe("clickable exercise scenes and clear first impressions", () => {
         expect(doc.getElementById(id), id).toBeNull();
       expect(doc.querySelector(".nav-links")?.textContent).not.toMatch(/活用例|Use cases/);
       expect(doc.querySelectorAll("#film video[controls]")).toHaveLength(1);
-      expect(doc.querySelector("#film video source")?.getAttribute("src")).toContain(
-        "tenkacloud-60s.mp4?v=",
-      );
+      const suffix = name === "index.html" ? ".en" : "";
+      const film = `videos/lp/tenkacloud-60s${suffix}.mp4`;
+      const poster = `assets/lp-motion/film${suffix}.jpg`;
+      const versions = currentVersions();
+      const player = doc.querySelector("#film video[controls][playsinline][preload=none]");
+      expect(player?.getAttribute("src")).toBe(`/${film}?v=${versions[film]}`);
+      expect(player?.getAttribute("poster")).toBe(`./${poster}?v=${versions[poster]}`);
+      expect(doc.querySelector("#film figcaption")?.textContent).not.toContain("Japanese titles");
       expect(doc.querySelector("#support")).toBeNull();
       expect(doc.querySelectorAll(".pricing-card")).toHaveLength(0);
       expect(
@@ -74,6 +79,11 @@ describe("clickable exercise scenes and clear first impressions", () => {
       }
     });
   }
+});
+
+it("keeps the English introduction under 10 MB", () => {
+  const film = new URL("../public/videos/lp/tenkacloud-60s.en.mp4", import.meta.url);
+  expect(statSync(film).size).toBeLessThan(10_000_000);
 });
 
 it("keeps every primary English heading translated after copy changes", () => {

@@ -124,9 +124,9 @@ describe("visual entries and separate pricing", () => {
           doc.getElementById(media.getAttribute("aria-labelledby") ?? "")?.textContent,
         ).toBeTruthy();
       }
-      expect(
-        doc.querySelector(".platform-film video[controls] source")?.getAttribute("src"),
-      ).toContain("tenkacloud-60s.mp4?v=");
+      expect(doc.querySelector(".platform-film video[controls]")?.getAttribute("src")).toContain(
+        `tenkacloud-60s${suffix}.mp4?v=`,
+      );
       const pricing = new JSDOM(generatePricingPage(locale)).window.document;
       expect(pricing.querySelectorAll(".pricing-card")).toHaveLength(3);
       expect(pricing.querySelectorAll("#offerings,#pricing,#contact")).toHaveLength(3);
@@ -164,16 +164,17 @@ describe("team-specific practice is visible before individual incident examples"
         `./docs/manual/problem-author/${locale === "en" ? "" : "index.ja.html"}`,
       );
       expect(section?.querySelectorAll("button,form")).toHaveLength(0);
+      const film = doc.querySelector(".platform-film video")?.getAttribute("src");
+      const youtube = "https://youtu.be/k3087kMJmgI";
       expect(doc.querySelector(".hero-secondary a")?.getAttribute("href")).toBe(
-        "https://youtu.be/k3087kMJmgI",
+        locale === "ja" ? youtube : film,
       );
       expect(doc.querySelector('[data-cta="sales-deck"]')?.getAttribute("href")).toBe("./sales/");
-      expect(doc.querySelector(".platform-film a")?.textContent).toMatch(
-        locale === "ja" ? /YouTube で見る/ : /Watch on YouTube/,
+      expect(doc.querySelector(".platform-film a")?.getAttribute("href")).toBe(youtube);
+      expect(doc.querySelector(".platform-film a")?.textContent).toContain(
+        locale === "ja" ? "YouTube で見る" : "Watch on YouTube (Japanese)",
       );
-      expect(doc.querySelector(".platform-film video source")?.getAttribute("src")).toContain(
-        "tenkacloud-60s.mp4",
-      );
+      expect(film).toContain(locale === "ja" ? "tenkacloud-60s.mp4" : "tenkacloud-60s.en.mp4");
     });
   }
 });

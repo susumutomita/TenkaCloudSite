@@ -89,15 +89,31 @@ describe("the front page, the prices and the games, in both languages", () => {
     ["index.html", "", "en-US", "en"],
     ["index.html", "", "fr-FR", "en"],
     ["index.html", "?lang=en", "ja-JP", "en"],
+    ["index.html", "?lang=ja", "en-US", "ja"],
     ["index.ja.html", "", "en-US", "ja"],
+    ["index.ja.html", "?lang=en", "ja-JP", "en"],
   ])("%s%s opened by a %s browser is in %s", (path, query, browser, language) => {
     const { window } = new JSDOM(read(path), {
       url: `https://tenkacloud.com/${path}${query}`,
       runScripts: "outside-only",
     });
     Object.defineProperty(window.navigator, "language", { value: browser });
+    if (query) window.localStorage.setItem("tenkacloud.lang", language === "en" ? "ja" : "en");
     window.eval(read("app.js"));
     expect(window.document.documentElement.lang).toBe(language);
+    const localized = page(language === "ja" ? "index.ja.html" : "index.html");
+    for (const [selector, attribute] of [
+      ["#film video", "src"],
+      ["#film video", "poster"],
+      ['[data-cta="watch-60s"]', "href"],
+    ] as const) {
+      expect(window.document.querySelector(selector)?.getAttribute(attribute)).toBe(
+        localized.querySelector(selector)?.getAttribute(attribute),
+      );
+    }
+    expect(window.document.querySelector("#film figcaption")?.textContent).toBe(
+      localized.querySelector("#film figcaption")?.textContent,
+    );
     window.close();
   });
 
@@ -129,7 +145,8 @@ describe("the front page, the prices and the games, in both languages", () => {
 describe("caches", () => {
   test("pages name the current content of what they load", () => {
     const versions = currentVersions();
-    for (const path of PAGES) expect(stampPage(read(path), versions), path).toBe(read(path));
+    for (const path of ["app.js", ...PAGES])
+      expect(stampPage(read(path), versions), path).toBe(read(path));
     expect(read("index.ja.html")).toContain(`styles/main.css?v=${versions["styles/main.css"]}`);
     expect(assetVersion("a")).toMatch(/^[0-9a-f]{10}$/);
   });

@@ -54,11 +54,13 @@ function replaceElementContent(html: string, key: string, value: string): string
   return html;
 }
 
+const translatedAttributes = ["href", "poster", "src", "title"] as const;
+
 function replaceI18nAttribute(
   html: string,
   key: string,
   value: string,
-  attribute: "href" | "src" | "title",
+  attribute: (typeof translatedAttributes)[number],
 ): string {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(
@@ -164,9 +166,8 @@ export function generateEnglishLanding(): string {
   for (const [key, value] of Object.entries(translations)) {
     if (typeof value === "string") {
       html = replaceElementContent(html, key, value);
-      html = replaceI18nAttribute(html, key, value, "href");
-      html = replaceI18nAttribute(html, key, value, "src");
-      html = replaceI18nAttribute(html, key, value, "title");
+      for (const attribute of translatedAttributes)
+        html = replaceI18nAttribute(html, key, value, attribute);
     }
   }
 
@@ -248,7 +249,7 @@ function translatePage(html: string, locale: "ja" | "en"): string {
   for (const [key, value] of Object.entries(i18n[locale])) {
     if (typeof value !== "string") continue;
     html = replaceElementContent(html, key, value);
-    for (const attribute of ["href", "src", "title"] as const)
+    for (const attribute of translatedAttributes)
       html = replaceI18nAttribute(html, key, value, attribute);
   }
   return html;

@@ -152,6 +152,9 @@
       "platform.localShort": "問題を選んで、チームを招待。",
       "platform.entryNotes": "動く条件とデータの扱い",
       "platform.youtube": "YouTube で見る ↗",
+      "platform.filmSrc": "/videos/lp/tenkacloud-60s.mp4?v=54d2534496",
+      "platform.filmPoster": "./assets/lp-motion/film.jpg?v=3a5790880c",
+      "hero.videoHref": "https://youtu.be/k3087kMJmgI",
       "platform.filmEyebrow": "1分で見る",
       "platform.filmTitle":
         '<span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span>',
@@ -541,12 +544,14 @@
       "platform.gameBody": "Security basics, in your browser.",
       "platform.localShort": "Choose problems. Invite your team.",
       "platform.entryNotes": "Requirements and your data",
-      "platform.youtube": "Watch on YouTube ↗",
+      "platform.youtube": "Watch on YouTube (Japanese) ↗",
+      "platform.filmSrc": "/videos/lp/tenkacloud-60s.en.mp4?v=41abfde766",
+      "platform.filmPoster": "./assets/lp-motion/film.en.jpg?v=ce220ee814",
+      "hero.videoHref": "/videos/lp/tenkacloud-60s.en.mp4?v=41abfde766",
       "platform.filmEyebrow": "Watch in one minute",
       "platform.filmTitle":
         '<span class="copy-phrase">TenkaCloud</span><span class="copy-phrase">in one minute</span>',
-      "platform.filmNote":
-        "Recorded in a local environment. The video has Japanese titles, music and sound effects.",
+      "platform.filmNote": "Recorded locally with music and sound effects.",
       "platform.pricingHref": "./pricing.en.html",
       "pricingPage.back": "Back to TenkaCloud",
       "pricingPage.backHref": "./?lang=en",
@@ -950,21 +955,13 @@
       // 全 i18n key で innerHTML 経由で render する (= textContent と違って HTML が escape されない)。
       el.innerHTML = dict[key];
     });
-    document.querySelectorAll("[data-i18n-href]").forEach((el) => {
-      var key = el.getAttribute("data-i18n-href");
-      if (dict[key] == null) return;
-      el.setAttribute("href", dict[key]);
-    });
-    document.querySelectorAll("[data-i18n-src]").forEach((el) => {
-      var key = el.getAttribute("data-i18n-src");
-      if (dict[key] == null) return;
-      el.setAttribute("src", dict[key]);
-    });
-    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-      var key = el.getAttribute("data-i18n-title");
-      if (dict[key] == null) return;
-      el.setAttribute("title", dict[key]);
-    });
+    for (const attribute of ["href", "poster", "src", "title"]) {
+      document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((el) => {
+        const value = dict[el.getAttribute(`data-i18n-${attribute}`)];
+        if (value != null && value !== el.getAttribute(attribute))
+          el.setAttribute(attribute, value);
+      });
+    }
     document.querySelectorAll(".nav-right .lang").forEach((btn) => {
       var isActive = btn.getAttribute("data-lang") === lang;
       btn.classList.toggle("on", isActive);

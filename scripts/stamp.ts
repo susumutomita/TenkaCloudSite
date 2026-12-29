@@ -29,6 +29,9 @@ const ASSETS = [
   "platform-page.js",
   "pricing-page.js",
   "videos/lp/tenkacloud-60s.mp4",
+  "videos/lp/tenkacloud-60s.en.mp4",
+  "assets/lp-motion/film.jpg",
+  "assets/lp-motion/film.en.jpg",
   "assets/lp-motion/participant.mp4",
   "assets/lp-motion/organizer.mp4",
   "assets/lp-motion/game.mp4",
@@ -107,8 +110,11 @@ function stampGame(directory: string) {
 if (import.meta.main) {
   for (const game of GAMES) stampGame(join(site, game));
   const versions = currentVersions();
-  for (const page of PAGES) {
+  // The language dictionary also serves film URLs. Stamp it before pages name the script.
+  for (const page of ["app.js", ...PAGES]) {
     const path = join(site, page);
-    writeFileSync(path, stampPage(readFileSync(path, "utf8"), versions));
+    const stamped = stampPage(readFileSync(path, "utf8"), versions);
+    writeFileSync(path, stamped);
+    if (page === "app.js") versions[page] = assetVersion(stamped);
   }
 }
