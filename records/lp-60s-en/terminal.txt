@@ -1,0 +1,4 @@
+Starting the host server...
+AWS Simulator: http://127.0.0.1:35787 (ap-northeast-1), which never reaches AWS. Register the account 000000000000 with the role TenkaCloud-SimulatorDeploy-Role.
+Host console: http://127.0.0.1:5174
+Participant portal: http://127.0.0.1:5175
