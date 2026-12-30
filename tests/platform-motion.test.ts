@@ -97,8 +97,10 @@ describe("LP motion controls", () => {
     expect(page.playing.size).toBe(0);
     expect(page.videos[0]?.dataset.playback).toBe("poster");
     expect(
-      page.window.document.querySelector("#try .platform-entry-media")?.getAttribute("href"),
-    ).toContain("/play/");
+      page.window.document
+        .querySelector("#how-it-works .platform-entry-media")
+        ?.getAttribute("href"),
+    ).toContain("TenkaCloudSimulator");
     page.dom.window.close();
   });
 });
@@ -117,8 +119,10 @@ describe("visual entries and separate pricing", () => {
       const name = locale === "ja" ? "index.ja.html" : "index.html";
       const doc = new JSDOM(read(name)).window.document;
       expect(
-        doc.querySelectorAll("#try .platform-entry-media video[muted][playsinline][poster]"),
-      ).toHaveLength(3);
+        doc.querySelectorAll(
+          "#how-it-works .platform-entry-media video[muted][playsinline][poster]",
+        ),
+      ).toHaveLength(2);
       for (const media of doc.querySelectorAll(".platform-entry-media")) {
         expect(
           doc.getElementById(media.getAttribute("aria-labelledby") ?? "")?.textContent,
@@ -164,10 +168,11 @@ describe("team-specific practice is visible before individual incident examples"
         `./docs/manual/problem-author/${locale === "en" ? "" : "index.ja.html"}`,
       );
       expect(section?.querySelectorAll("button,form")).toHaveLength(0);
-      expect(doc.querySelector(".hero-secondary a")?.getAttribute("href")).toBe(
-        "https://youtu.be/k3087kMJmgI",
-      );
-      expect(doc.querySelector('[data-cta="sales-deck"]')?.getAttribute("href")).toBe("./sales/");
+      expect([...doc.querySelectorAll('a[href="https://youtu.be/k3087kMJmgI"]')]).toEqual([
+        doc.querySelector(".platform-film a"),
+      ]);
+      expect(doc.querySelector(".hero-secondary #install-app")?.hasAttribute("hidden")).toBe(true);
+      expect(doc.querySelector('a[href*="/sales/"]')).toBeNull();
       expect(doc.querySelector(".platform-film a")?.textContent).toMatch(
         locale === "ja" ? /YouTube で見る/ : /Watch on YouTube/,
       );

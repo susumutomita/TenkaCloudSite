@@ -1,4 +1,4 @@
-/* Platform first; operational details stay available on demand. */
+/* Platform first. */
 .landing-skip { position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-180%); padding: 12px 18px; background: var(--blue); color: var(--paper); border-radius: 6px; }
 .landing-skip:focus { transform: none; outline: 3px solid var(--ink); outline-offset: 3px; }
 .hero-copy { max-width: none; }
@@ -22,22 +22,8 @@
 .platform-loop li { padding-top: 20px; border-top: 2px solid var(--line); color: var(--blue); font: 13px var(--font-mono); }
 .platform-loop h3 { display: inline; font: 700 19px var(--font-sans); letter-spacing: -.02em; }
 .platform-loop p { margin-top: 14px; color: var(--ink-2); font: 14px/1.85 var(--font-sans); }
-.platform-start-list { border-top: 1px solid var(--line); }
-.platform-start-option { display: grid; grid-template-columns: minmax(180px,.8fr) minmax(0,1.5fr) auto; gap: 8px 32px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--line); }
 .platform-option-meta { grid-column: 1 / -1; color: var(--ink-3); font-size: 11px; line-height: 1.7; }
-.platform-start-option h3 { font-size: 19px; line-height: 1.5; }
-.platform-start-option > p:not(.platform-option-meta) { font-size: 13px; color: var(--ink-2); line-height: 1.8; }
-.platform-start-option > a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; }
 .platform-fee-note { margin-top: 20px; max-width: 800px; color: var(--ink-3); font-size: 12px; line-height: 1.85; }
-.platform-details { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-.platform-details > summary { padding: 20px 24px; color: var(--ink); cursor: pointer; font-size: 15px; font-weight: 700; line-height: 1.7; min-height: 44px; }
-.platform-details > summary::marker { color: var(--blue); }
-.platform-details[open] > summary { border-bottom: 1px solid var(--line); }
-.platform-detail-content { padding: 8px 0; }
-.platform-detail-content > section { padding: 40px 0; }
-.platform-detail-content .wrap { padding-inline: 24px; }
-.platform-detail-content .alt { margin: 0; border-radius: 0; }
-.platform-detail-content .wrap > h2, .platform-detail-content .audience-intro h2 { font-size: 28px; }
 .platform-final { text-align: center; }
 .platform-final .platform-lead { margin-inline: auto; }
 .platform-landing :is(a,button,summary):focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
@@ -49,16 +35,12 @@
   .platform-landing .hero-trust { margin-top: 20px; }
   .platform-preview { margin-top: 28px; }
   .platform-loop { grid-template-columns: 1fr; gap: 20px; }
-  .platform-start-option { grid-template-columns: 1fr; gap: 10px; }
   .platform-section { padding: 44px 0; }
-  .platform-details > summary { padding: 16px; }
-  .platform-detail-content .wrap { padding-inline: 16px; }
 }
 @media print {
   .platform-preview { display: none; }
   .platform-landing .hero-copy { display: block; }
   .platform-primary { color: var(--ink); background: transparent; border: 1px solid var(--ink); }
-  .platform-details::details-content { content-visibility: visible; display: block; }
 }
 
 .platform-phrase { display: inline-block; }
@@ -74,12 +56,14 @@
 .platform-landing .hero .platform-primary { background: #fff; color: #0753b3; padding: 16px 28px; font-size: 15px; }
 .platform-landing .hero .platform-primary:hover { background: #e9f1ff; }
 .platform-hero-actions { position: relative; z-index: 2; display: flex; margin-bottom: 38px; }
-.platform-landing .hero .platform-muted, .platform-hero-actions > a:not(.platform-primary), .platform-landing .hero-secondary a, .platform-landing .hero-trust { color: #fff; }
+.platform-landing .hero .platform-muted, .platform-hero-actions > a:not(.platform-primary), .platform-landing .hero-trust { color: #fff; }
 /* The row is always as tall as the install button, so nothing moves when the button appears. */
 .platform-landing .hero-secondary { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 44px; margin-top: 7px; font-size: 12px; }
 .platform-install { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
 .platform-install:hover { background: rgba(255,255,255,.14); }
 .platform-install[aria-disabled="true"] { cursor: wait; }
+/* No empty line where the browser does not offer to install. */
+.platform-landing .hero-secondary:has(> #install-app[hidden]):has(> #install-app-status:empty) { min-height: 0; margin-top: 0; }
 #install-app-status { color: #fff; }
 /* Keep the empty live region out of the row without hiding it from assistive technology. */
 #install-app-status:empty { position: absolute; }
@@ -99,14 +83,6 @@
 #why .platform-loop { margin-top: 70px; gap: 48px; }
 #why .platform-loop h3 { font-size: 24px; }
 #why .platform-loop p { font-size: 15px; line-height: 1.9; }
-#try .platform-start-list { margin-top: 64px; }
-.platform-start-option { padding-block: 36px; }
-.platform-start-option h3 { font-size: 26px; }
-.platform-start-option > p:not(.platform-option-meta) { font-size: 15px; }
-.platform-section.platform-more { padding-top: 0; background: #fff; }
-.platform-details { border-radius: 0; border-inline: 0; background: transparent; }
-.platform-details > summary { padding: 28px 4px; font-size: 18px; }
-.platform-details[open] { background: #fff; }
 #support { background: #f5f7fb; }
 .platform-final { background: #0969da; color: #fff; padding-block: 128px; }
 .platform-final h2 { max-width: 1000px; margin-inline: auto; color: #fff; }
@@ -133,9 +109,6 @@
   #practice-question, .platform-final { padding-block: 80px; }
   #practice-question .platform-lead { margin-top: 32px; }
   #why .platform-loop { margin-top: 42px; gap: 30px; }
-  .platform-start-option { padding-block: 28px; }
-  .platform-start-option h3 { font-size: 24px; }
-  .platform-details > summary { font-size: 16px; }
 }
 @media print {
   .platform-landing .hero, #why, .platform-final { background: #fff; color: #07111f; }
@@ -161,17 +134,7 @@
 .platform-landing .hero .platform-preview::after { display: block; inset: 0; background: linear-gradient(90deg,rgba(6,36,83,.96),rgba(7,45,101,.82) 48%,rgba(7,25,49,.25) 88%); }
 .motion-line { display: block; transform-origin: left center; }
 .platform-landing .hero h1 > em { transform-origin: left center; }
-.platform-start-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; border: 0; }
-.platform-start-option { display: flex; flex-direction: column; padding: 0 0 24px; gap: 12px; border-bottom: 1px solid var(--line); }
-.platform-start-option .platform-entry-media { display: block; width: 100%; padding: 0; min-height: 0; overflow: hidden; aspect-ratio: 16 / 10; background: #eef2f8; }
 .platform-entry-media :is(img,video) { width: 100%; height: 100%; object-fit: cover; display: block; }
-.platform-start-option h3 { font-size: 26px; margin: 0; }
-.platform-start-option .platform-option-meta { font-size: 11px; margin: 0; }
-.platform-start-option > p:not(.platform-option-meta) { font-size: 14px; margin: 0; }
-.platform-start-option > a:last-child { margin-top: auto; }
-.platform-entry-notes { margin: 20px 0; font-size: 13px; color: var(--ink-2); }
-.platform-entry-notes summary { cursor: pointer; padding: 14px 0; }
-.platform-entry-notes p { max-width: 760px; margin: 8px 0 16px; line-height: 1.85; }
 .platform-film { display: grid; grid-template-columns: .65fr 1.35fr; gap: 24px 40px; align-items: center; margin-top: 90px; }
 .platform-film h3 { font-size: 30px; line-height: 1.5; }
 .platform-film > video { width: 100%; aspect-ratio: 16 / 9; background: #07111f; }
@@ -182,9 +145,8 @@
   html[data-motion="running"] .hero .motion-line, html[data-motion="running"] .hero h1 > em { animation: hero-type-arrive 1.3s cubic-bezier(.22,.7,.2,1) both; }
   html[data-motion="running"] .hero .motion-line:nth-child(2) { animation-delay: .12s; }
   html[data-motion="running"] .hero h1 > em { animation-delay: .24s; }
-  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > :is(h2,.platform-lead,.platform-start-list) { animation: chapter-type-arrive 1.1s cubic-bezier(.22,.7,.2,1) both; }
+  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > :is(h2,.platform-lead) { animation: chapter-type-arrive 1.1s cubic-bezier(.22,.7,.2,1) both; }
   html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > .platform-lead { animation-delay: .12s; }
-  html[data-motion="running"] main > .platform-section[data-motion-seen="true"] > .wrap > .platform-start-list { animation-delay: .2s; }
   @keyframes hero-type-arrive { from { transform: translateY(45px) skewX(7deg) scaleX(1.08); opacity: .7; } to { transform: none; opacity: 1; } }
   @keyframes chapter-type-arrive { from { transform: translateY(16px) skewY(.5deg); opacity: .85; } to { transform: none; opacity: 1; } }
 }
@@ -195,12 +157,11 @@
   .platform-landing .hero-copy { padding-bottom: 100px; }
   .platform-background-video { object-position: 54% center; }
   .platform-landing .hero .platform-preview::after { background: linear-gradient(90deg,rgba(6,36,83,.94),rgba(7,45,101,.76) 62%,rgba(7,25,49,.55)); }
-  .platform-start-list, .platform-film { grid-template-columns: 1fr; gap: 40px; }
-  .platform-start-option .platform-entry-media { aspect-ratio: 16 / 9; }
+  .platform-film { grid-template-columns: 1fr; gap: 40px; }
   .platform-film { margin-top: 64px; gap: 20px; }
   .platform-film > p { grid-column: auto; margin: 0; }
 }
-@media print { .platform-landing .hero .platform-preview, .platform-entry-media { display: none; } .platform-start-list,.platform-film { display: block; } .platform-film > video { display: none; } }
+@media print { .platform-landing .hero .platform-preview, .platform-entry-media { display: none; } .platform-film { display: block; } .platform-film > video { display: none; } }
 
 .platform-landing .hero .platform-preview { align-self: stretch; height: auto; }
 
@@ -256,7 +217,6 @@
 [data-entry-stage] > [data-entry-panel] { grid-area: 1 / 1; display: block; padding: 0; margin: 0; border: 0; background: none; }
 [data-entry-stage] > [data-entry-panel][hidden] { display: revert; }
 .platform-entry-scene { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: stretch; background: #fafafa; }
-.platform-start-option .platform-entry-media { position: relative; min-width: 0; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; background: #ededeb; }
 .platform-entry-media video { object-fit: contain; }
 .platform-entry-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px; gap: 20px; min-width: 0; }
 .platform-entry-copy .platform-option-meta { font-size: 12px; margin: 0; }
@@ -268,8 +228,7 @@
 .platform-transition-layer[data-snapshot="poster"] { display: block; }
 .platform-transition-layer > video { width: 100%; height: 100%; object-fit: contain; transform-origin: left center; }
 [data-entry-gallery]:not([data-entry-ready]):has(input[value="0"]:checked) [data-entry-panel]:not([data-entry-panel="0"]),
-[data-entry-gallery]:not([data-entry-ready]):has(input[value="1"]:checked) [data-entry-panel]:not([data-entry-panel="1"]),
-[data-entry-gallery]:not([data-entry-ready]):has(input[value="2"]:checked) [data-entry-panel]:not([data-entry-panel="2"]) { display: none; }
+[data-entry-gallery]:not([data-entry-ready]):has(input[value="1"]:checked) [data-entry-panel]:not([data-entry-panel="1"]) { display: none; }
 @media(max-width:980px) {
   .platform-entry-toolbar { grid-template-columns: 1fr; gap: 16px; }
   .platform-entry-pause { justify-self: start; }
@@ -328,12 +287,10 @@
   .platform-entry-pause { position: absolute; right: 0; top: 0; padding: 8px 12px; font-size: 11px; }
   .platform-entry-options { gap: 8px; }
   .platform-entry-options label { padding-inline: 3px; gap: 6px; }
-  #try .platform-start-list { margin-top: 0; }
   .platform-entry-copy, .platform-workflow .platform-entry-copy { padding: 22px 20px; gap: 10px; }
   .platform-entry-copy h3, .platform-workflow .platform-entry-copy h3 { font-size: 27px; line-height: 1.35; }
   .platform-entry-copy > p:not(.platform-option-meta) { font-size: 15px; line-height: 1.8; }
   .platform-entry-copy > a { margin-top: 2px; }
-  .platform-entry-notes { font-size: 14px; margin-block: 8px 0; }
   .platform-film { margin-top: 40px; gap: 16px; }
   .platform-film h3 { font-size: 25px; line-height: 1.45; margin-block: 10px; }
   .platform-film > p { font-size: 13px; line-height: 1.8; }
@@ -341,7 +298,6 @@
   .platform-problem-sheet { padding: 20px; }
   .platform-problem-sheet h3 { font-size: 22px; margin-block: 16px; }
   .platform-problem-sheet dl > div { padding-block: 12px; }
-  .platform-details > summary { padding: 14px; font-size: 15px; }
   .platform-final .platform-primary { width: 100%; }
 }
 .platform-custom-operations { max-width: 560px; color: var(--ink-2); font-size: 15px; line-height: 1.85; margin: 0 0 18px; }
@@ -379,9 +335,6 @@
 
 .platform-section :is(h2,h3):has(> .copy-phrase) { display:flex; flex-wrap:wrap; column-gap:.25em; max-width:100%; }
 .copy-phrase + .copy-phrase { margin-inline-start:0; }
-
-/* A phrase may wrap in a narrow split-screen column, but Japanese words stay intact. */
-.copy-word { display: inline-block; white-space: nowrap; }
 
 /* The two commands that install and start TenkaCloud, in the first view. */
 .platform-brew { width: 100%; max-width: 560px; margin-block: 8px; }

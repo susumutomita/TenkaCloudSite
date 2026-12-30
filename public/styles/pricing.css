@@ -1,7 +1,5 @@
 /* Same paper, ink, large typography and movement as the product page. */
 .pricing-page { --ink:#1b1c20; --ink-2:#41434a; --blue:#30333a; --paper-2:#f4f4f2; background:#fff; color:var(--ink); }
-.pricing-page .nav .wrap { gap:24px; }
-.pricing-page .nav-right { gap:20px; }
 .pricing-page :is(a,button):focus-visible { outline:3px solid currentColor; outline-offset:5px; }
 .pricing-page main { overflow:clip; }
 .pricing-hero { position:relative; isolation:isolate; padding:80px 0 60px; background:#191a1d; color:#fff; }
@@ -45,8 +43,6 @@
 .pricing-page #contact a { background:#fff; color:#1b1c20; }
 @media (prefers-reduced-motion:no-preference) { .pricing-page { scroll-behavior:smooth; } .pricing-page .pricing-card { transition:box-shadow .3s ease,transform .3s ease; } .pricing-page .pricing-card:focus-within { transform:translateY(-4px); box-shadow:0 18px 35px rgba(0,0,0,.06); } }
 @media(max-width:700px) {
- .pricing-page .nav .wrap { flex-wrap:wrap; gap:12px; padding-block:14px; }
- .pricing-page .nav-right { gap:16px; font-size:12px; }
  .pricing-hero { padding:44px 0 38px; }
  .pricing-hero h1 { font-size:40px; margin:20px 0; }
  .pricing-hero p:not(.eyebrow) { font-size:16px; }
@@ -68,8 +64,6 @@
 .pricing-page .pricing-card .pricing-cta { background:#24262a; color:#fff; }
 .pricing-page .pricing-card .pricing-cta.secondary { background:#fff; color:#1b1c20; }
 
-.pricing-page .nav a { color:var(--ink); text-decoration:none; }
-.pricing-page .nav a:hover { text-decoration:underline; text-underline-offset:4px; }
 .pricing-page :is(.pricing-head,.audience-intro) h2 { max-width:100%; word-break:keep-all; overflow-wrap:anywhere; }
 .pricing-page .aud h3 { word-break:keep-all; overflow-wrap:anywhere; }
 @media (prefers-reduced-motion:no-preference) { html:has(.pricing-page) { scroll-behavior:smooth; } }

@@ -129,15 +129,12 @@
 
   var I18N = {
     ja: {
-      "platform.gameDayHref": "./gameday/ja/",
-      "platform.gameDayLink": "クラウド障害対応訓練（ゲームデイ）の始め方",
       "nav.product": "プロダクト",
       "nav.games": "ゲームで学ぶ",
       "nav.problems": "問題",
       "nav.extend": "問題を作る",
       "nav.docs": "ドキュメント",
       "nav.presentations": "発表資料",
-      "platform.salesDeck": "法人向け導入資料（スライド・PDF） →",
       "install.button": "アプリとしてインストール",
       "nav.offerings": "商用プラン",
       "nav.pricing": "料金",
@@ -146,24 +143,15 @@
 
       "motion.pause": "動きを止める",
       "motion.play": "動きを再生",
-      "platform.demoBody":
-        "サーバーも、画面も、模擬の AWS も、ページの中で動きます。参加者として問題を解くことも、主催者として大会を開くこともできます。",
-      "platform.gameBody": "セキュリティの基礎をブラウザーで。",
-      "platform.localShort": "問題を選んで、チームを招待。",
-      "platform.entryNotes": "動く条件とデータの扱い",
       "platform.youtube": "YouTube で見る ↗",
       "platform.filmEyebrow": "1分で見る",
       "platform.filmTitle":
         '<span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span>',
       "platform.filmNote": "ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。",
       "platform.pricingHref": "./pricing.html",
-      "pricingPage.back": "LP に戻る",
-      "pricingPage.backHref": "./index.ja.html",
       "pricingPage.title": "料金と提供範囲",
       "flow.lead":
         "主催者が問題とチームを用意し、参加者は環境を操作して回答。採点結果を確認しながら演習を進められます。",
-      "entry.gameTitle":
-        '<span class="copy-phrase">セキュリティの基礎を</span><span class="copy-phrase">ゲームで学ぶ。</span>',
       "platform.filmLead":
         '<span class="copy-phrase">参加者・主催者の画面と、</span><span class="copy-phrase">Simulatorの使い方を紹介します。</span>',
       "pricingPage.lead": "OSS本体は無料。演習の構築や当日運営を任せたい方へ。",
@@ -195,7 +183,6 @@
       "platform.brewCopy": "コピー",
       "platform.brewNote":
         "Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。",
-      "platform.choose": "ゲームで基礎を学ぶ・演習を始める ↓",
       "platform.questionEyebrow": "たとえば、情報漏えい。",
       "platform.questionLead":
         "情報漏えいも、クラウドの構築・運用も。さまざまな課題を手を動かして学べます。",
@@ -216,13 +203,8 @@
       "flow.title":
         '<span class="copy-phrase">演習を開催し、</span><span class="copy-phrase">回答・得点を管理。</span>',
       "flow.legend": "演習の流れを見る",
-      "flow.prepare": "01 問題を用意",
-      "flow.practice": "02 環境で挑戦",
-      "flow.score": "03 回答・採点",
-      "flow.prepareTitle": "オリジナル問題で、<br>演習を開く。",
-      "flow.prepareBody":
-        "既存の問題を選ぶ。チームの課題に合わせて作る。問題とチームを選び、演習を開きます。",
-      "flow.prepareMeta": "主催者 / 演習を作成",
+      "flow.practice": "01 環境で挑戦",
+      "flow.score": "02 回答・採点",
       "flow.practiceTitle": "クラウドの操作を<br>自分のPCで。",
       "flow.practiceBody":
         "TenkaCloud Simulatorなら、対応するAPIやコンソールを実AWSへ接続せずに操作できます。作る、試す、結果を確かめる。失敗しても、もう一度。",
@@ -232,27 +214,10 @@
       "flow.scoreBody":
         "回答を提出すると採点結果が返り、得点に反映。主催者も結果を確認し、研修や競技を進められます。",
       "flow.scoreMeta": "参加者・主催者 / 回答と結果",
-      "entry.legend": "試したいことを選ぶ",
-      "entry.demo": "大会を遊ぶ",
-      "entry.game": "基礎を学ぶ",
-      "entry.host": "演習を開く",
       "platform.tryEyebrow": "最初の一歩",
-      "platform.tryTitle":
-        '<span class="copy-phrase">ゲームで基礎を学ぶ。</span><span class="copy-phrase">チームで演習する。</span>',
-      "platform.demoStatus": "登録不要 / 実物の画面",
-      "platform.demoTitle":
-        '<span class="copy-phrase"><span class="copy-word">大会を</span><span class="copy-word">まるごと、</span></span><span class="copy-phrase"><span class="copy-word">ブラウザの</span><span class="copy-word">中で。</span></span>',
       "platform.demoLink": "大会を始める →",
-      "platform.gameStatus": "ブラウザー / AWS・登録不要",
-      "platform.localStatus": "自分のPC / AWS不要",
-      "platform.localTitle":
-        '<span class="copy-phrase">チームの演習を</span><span class="copy-phrase">自分のPCで開く。</span>',
-      "platform.localBody":
-        "ローカル開催は AWS アカウント不要。Docker 問題の条件やクラウド開催は起動ガイドで確認できます。",
       "platform.feeNote":
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
-      "platform.featuresSummary": "運営機能・競技形式を詳しく見る",
-      "platform.resourcesSummary": "教材を作る・AI で始める・本で読む",
       "platform.supportEyebrow": "始め方と費用",
       "platform.supportTitle": "費用とサポート。",
       "platform.supportLead": "OSS 本体は無料。利用するクラウドの料金と、運営代行の料金は別です。",
@@ -266,16 +231,14 @@
       "hero.h1a": "ニュースで聞く情報漏えい、",
       "hero.h1b": "どうやって起こるの？",
       "hero.tagline": "3分で体験する、セキュリティインシデント。",
+      "nav.homeHref": "./index.ja.html",
       "nav.skip": "本文へ移動",
       "hero.preview": "開発中の体験 · 3分は目標時間",
       "hero.sub": "漏えいの仕組みを知り、手を動かして止めてみよう。",
       "hero.vibe":
         "<strong>最初の1問を準備中です。</strong> 他人の架空の顧客情報が見えてしまう。設定を直し、他人は読めず本人は使えることを確かめる演習です。所要時間は未検証で、まだプレーできません。",
-      "platform.playBody":
-        "ブラウザの大会は、実際の AWS にはつながりません。入力した内容はブラウザの外へ出ず、ページを閉じると消えます。1 人で試すためのものです。ほかの人と競うときは、大会を開きます。",
       "hero.startHref": "/docs/getting-started/index.ja.html",
       "hero.cta_demo": "起動ガイドへ →",
-      "hero.cta_video": "▶ 1分で見る",
       "hero.host_prefix": "主催者の方へ:",
       "hero.cta_quote": "Hosted Event の見積もり",
       "app.lang": "◉ 日本語 ▼",
@@ -312,60 +275,8 @@
       "product.sidebar.2": "イベント",
       "product.sidebar.3": "ドキュメント",
 
-      "modes.eyebrow": "2 つの競技形式",
-      "modes.h2": "対戦か、演習か。両方か。",
-      "modes.lead":
-        "共有状態で競う Battle と、問題を解く Challenge。下は画面サンプルです。現行の対応問題は運営ガイドで確認してください。",
-      "modes.battle.kicker": "Battle",
-      "modes.battle.p":
-        "Cryptography Battle はチーム共通の試合状態を使い、行動に応じて得点します。AWS 問題の採点方式と接続条件は運営ガイドで確認してください。",
       "modes.battle.live": "ROUND 03 · LIVE",
-      "modes.challenge.kicker": "Challenge",
-      "modes.challenge.p":
-        "問題を解き、指定された回答やチェックポイントを提出します。ローカルの Compose 問題もチーム競技に使えます。",
       "modes.challenge.input": "Hello from tc-iam-…",
-      "preview.score_events.title": "Score events",
-      "preview.score_events.desc":
-        "自チームのスコア変動履歴 (30 秒ごと自動更新、新しい順 100 件まで)",
-      "preview.score_events.chart": "累計 score 推移",
-      "preview.score_events.history": "履歴 (100)",
-      "preview.score_events.col_time": "発生時刻",
-      "preview.score_events.col_problem": "問題",
-      "preview.score_events.col_type": "種類",
-      "preview.score_events.col_points": "変動",
-      "preview.score_events.time_now": "数秒前",
-      "preview.score_events.time_minute": "1 分前",
-      "preview.quests.title": "問題一覧 (Quests)",
-      "preview.quests.desc":
-        "自チームに deploy された問題のカタログ。各カードからアクセス先 URL に直接遷移できます。",
-      "preview.quests.all": "すべて (3)",
-      "preview.quests.unsolved": "未解決 (3)",
-      "preview.quests.diff_mid": "難易度: 中級",
-      "preview.quests.diff_intro": "難易度: 入門",
-      "preview.quests.in_progress": "挑戦中",
-      "preview.quests.unsolved_status": "未解答",
-      "preview.quests.cleared": "⌄ 解決済み (0)",
-      "aud.eyebrow": "誰のための",
-      "aud.h2": "クラウド実戦力を組織で育てる。",
-      "aud.lead":
-        "クラウド人材育成 (= CCoE) / Platform / SRE / Security 部門が、 イベント基盤を自前で作らずに ハンズオン AWS 演習 を開催 / 運営できます。 環境払い出し / ログイン / 採点 / 進捗管理 まで、 ひとつの画面で完結。",
-      "aud.a.role": "CCoE / クラウド人材育成",
-      "aud.a.h": "研修イベントを 年に複数回。",
-      "aud.a.p":
-        "新卒オンボーディング / 内製化推進 / 部門横断の AWS 演習を 同じプラットフォームで 年に複数回 開催できる。 単発ハンズオンから 計画的な 年間プログラム へ。",
-      "aud.a.more": "お問い合わせフォーム",
-      "aud.b.role": "Platform / SRE",
-      "aud.b.h": "演習設計を 1 画面で。",
-      "aud.b.p":
-        "イベント、チーム、問題、得点を共通の画面で管理します。ローカルと AWS 開催では実行環境が異なります。問題ごとの接続条件と検証状況は運営ガイドで確認できます。",
-      "aud.b.more": "運営ガイド",
-      "aud.b.moreHref": "./docs/operate/run-an-event/index.ja.html",
-      "aud.c.role": "エンジニア / 個人参加",
-      "aud.c.h": "実戦で、腕を上げる。",
-      "aud.c.p":
-        "問題を解いて学ぶ OSS の競技基盤です。勉強会・学校・コミュニティでローカル開催でき、AWS 問題はクラウド開催で扱います。OSS ライセンスは無料ですが、クラウド資源の利用料は別です。",
-      "aud.c.more": "問題を作る",
-      "aud.c.moreHref": "./docs/manual/problem-author/index.ja.html",
 
       "mailGame.roles":
         "競技への参加は主催者の招待から。ローカル／クラウドは主催者が選ぶ開催方式です。",
@@ -374,62 +285,12 @@
       "mailGame.h": "ゲームで遊ぶ",
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
-      "mailGame.cta": "ゲーム一覧へ →",
       "mailGame.href": "./games/index.ja.html",
       "play.href": "/play/?lang=ja",
       "play.helloWorldHref": "/play/?play=hello-world&lang=ja",
       "play.cryptoBattleHref": "/play/?play=crypto-battle&lang=ja",
 
-      stats: [
-        {
-          n: "0",
-          u: "円",
-          l: "OSS ライセンス料。クラウド利用料は別です。",
-        },
-        {
-          n: "100",
-          u: "%",
-          l: "OSS / Apache 2.0。すべて読める。",
-        },
-        {
-          n: "2",
-          u: "files",
-          l: "AWS 問題の基本定義: metadata.json + template.yaml。",
-        },
-        {
-          n: "2",
-          u: "ways",
-          l: "ローカル開催 / クラウド開催。",
-        },
-      ],
-
-      "extend.eyebrow": "問題は、増やせる",
-      "extend.h2": "足りない問題は、自分で作ればいい。",
-      "extend.idea":
-        "<strong>教材のアイデア例：</strong>怪しいメールや急かされた依頼を見て、確認方法や安全な対応を選ぶ。",
-      "extend.lead":
-        '問題は <a href="https://github.com/susumutomita/TenkaCloudChallenge" target="_blank" rel="noopener noreferrer">TenkaCloudChallenge</a> などの URL と ref を選んで取得し、大会は不変 snapshot を使います。独自問題の定義・実行環境・採点方法は作問ガイドで検証してください。Problem Pack の対応範囲も同ガイドで確認できます。',
-      "extend.cta1": "問題カタログを見る",
-      "extend.cta2": "new-problem skill",
-      "extend.cta3": "問題作成ガイド",
       "extend.cta3Href": "./docs/manual/problem-author/index.ja.html",
-      "extend.agent_title": "AI エージェントで始める",
-      "extend.agent_lead":
-        'Claude Code や Codex に下のプロンプトを貼り付けると、エージェントが TenkaCloud の説明から「遊ぶ / 立てる」の案内までやってくれます。中身は LLM 向けブリーフィング <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a> です。',
-      "extend.agent_copy": "プロンプトをコピー",
-      "extend.agent_video": "▶ YouTube で見る",
-      "extend.agent_video_href": "https://www.youtube.com/watch?v=nLsSJ3npdfw",
-      "extend.agent_video_embed_src": "https://www.youtube.com/embed/nLsSJ3npdfw",
-      "extend.agent_video_title": "ローカル起動の紹介動画（現行手順は体験版・ガイド参照）",
-      "extend.agent_tutorial": "先にブラウザで遊んでみる →",
-
-      "book.eyebrow": "本で読む",
-      "book.h2": "作り方を一冊にまとめてあります。",
-      "book.lead":
-        "ローカル Challenge、AWS Challenge、AWS Battle を簡単な順に一から作り、 複数チームで遊べる競技として動かすまでを扱う本です。 TenkaCloud を題材にしていますが、 読むのに AWS アカウントも TenkaCloud の導入も要りません。 日本語版と英語版があります。",
-      "book.jaTitle": "自分で作るクラウド競技",
-      "book.jaLang": "日本語版",
-      "book.enLang": "英語版",
 
       "offerings.eyebrow": "商用プラン",
       "offerings.h2": "プロダクト化された 3 つの提供形態。",
@@ -520,15 +381,12 @@
       "footer.tokushoho": "特定商取引法に基づく表記",
     },
     en: {
-      "platform.gameDayHref": "./gameday/",
-      "platform.gameDayLink": "How to run a cloud resilience game day",
       "nav.product": "Product",
       "nav.games": "Learn through games",
       "nav.problems": "Problems",
       "nav.extend": "Author problems",
       "nav.docs": "Docs",
       "nav.presentations": "Presentations",
-      "platform.salesDeck": "Business presentation (Japanese slides and PDF) →",
       "install.button": "Install as an app",
       "nav.offerings": "Commercial",
       "nav.pricing": "Pricing",
@@ -537,11 +395,6 @@
 
       "motion.pause": "Pause motion",
       "motion.play": "Play motion",
-      "platform.demoBody":
-        "The server, the screens and a simulated AWS all run inside the page. Solve problems as a team, or run the event as its organizer.",
-      "platform.gameBody": "Security basics, in your browser.",
-      "platform.localShort": "Choose problems. Invite your team.",
-      "platform.entryNotes": "Requirements and your data",
       "platform.youtube": "Watch on YouTube ↗",
       "platform.filmEyebrow": "Watch in one minute",
       "platform.filmTitle":
@@ -549,13 +402,9 @@
       "platform.filmNote":
         "Recorded in a local environment. The video has Japanese titles, music and sound effects.",
       "platform.pricingHref": "./pricing.en.html",
-      "pricingPage.back": "Back to TenkaCloud",
-      "pricingPage.backHref": "./?lang=en",
       "pricingPage.title": "Pricing and service scope",
       "flow.lead":
         "Hosts prepare problems and teams. Participants work in an exercise environment and submit answers, then check the grading results.",
-      "entry.gameTitle":
-        '<span class="copy-phrase">Learn security basics.</span><span class="copy-phrase">Through games.</span>',
       "platform.filmLead":
         "See how participants join, how hosts run exercises, and where Simulator fits.",
       "pricingPage.lead":
@@ -591,7 +440,6 @@
       "platform.brewCopy": "Copy",
       "platform.brewNote":
         "Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.",
-      "platform.choose": "Learn the basics or run an exercise ↓",
       "platform.questionEyebrow": "For example: a data leak.",
       "platform.questionLead":
         "From data leaks to cloud infrastructure and operations: learn by working through real tasks.",
@@ -612,13 +460,8 @@
       "flow.title":
         '<span class="copy-phrase">Run an exercise.</span><span class="copy-phrase">Track answers and scores.</span>',
       "flow.legend": "Explore the exercise workflow",
-      "flow.prepare": "01 Prepare",
-      "flow.practice": "02 Practice",
-      "flow.score": "03 Submit & score",
-      "flow.prepareTitle": "Run an exercise<br>with your own problems.",
-      "flow.prepareBody":
-        "Choose existing problems or create your own around your team’s needs. Select problems and teams, then start an exercise.",
-      "flow.prepareMeta": "HOST / CREATE AN EXERCISE",
+      "flow.practice": "01 Practice",
+      "flow.score": "02 Submit & score",
       "flow.practiceTitle": "Practice cloud operations.<br>On your own computer.",
       "flow.practiceBody":
         "TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.",
@@ -628,27 +471,10 @@
       "flow.scoreBody":
         "Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.",
       "flow.scoreMeta": "PARTICIPANT & HOST / ANSWERS AND RESULTS",
-      "entry.legend": "Choose what to try",
-      "entry.demo": "Play a competition",
-      "entry.game": "Learn basics",
-      "entry.host": "Host an exercise",
       "platform.tryEyebrow": "Start here",
-      "platform.tryTitle":
-        '<span class="copy-phrase">Learn through games.</span><span class="copy-phrase">Run exercises with your team.</span>',
-      "platform.demoStatus": "NO SIGNUP / THE REAL SCREENS",
-      "platform.demoTitle":
-        '<span class="copy-phrase">Play a whole competition.</span><span class="copy-phrase">In your browser.</span>',
       "platform.demoLink": "Start a competition →",
-      "platform.gameStatus": "Browser / no AWS or signup",
-      "platform.localStatus": "Your PC / no AWS account",
-      "platform.localTitle":
-        '<span class="copy-phrase">Host a team exercise.</span><span class="copy-phrase">On your own computer.</span>',
-      "platform.localBody":
-        "Local hosting needs no AWS account. See the startup guide for Docker problem requirements and cloud hosting.",
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
-      "platform.featuresSummary": "Explore hosting features and formats",
-      "platform.resourcesSummary": "Create problems, start with AI, or read the book",
       "platform.supportEyebrow": "Getting started and costs",
       "platform.supportTitle": "Costs and support.",
       "platform.supportLead":
@@ -663,16 +489,14 @@
       "hero.h1a": "Data breaches make the news. ",
       "hero.h1b": "How do they happen?",
       "hero.tagline": "Experience a security incident in three minutes.",
+      "nav.homeHref": "./?lang=en",
       "nav.skip": "Skip to content",
       "hero.preview": "Experience in development · Three minutes is a target",
       "hero.sub": "Understand how data leaks, then practice stopping it.",
       "hero.vibe":
         "<strong>The first challenge is in development.</strong> Someone else’s fictional customer data is exposed. Fix the settings, then check that others cannot read it while its owner still can. Completion time is unverified; this challenge is not playable yet.",
-      "platform.playBody":
-        "The competition in the browser never reaches the real AWS. What you enter stays in your browser and is gone when you close the page. It is for trying alone. To compete with others, host an event.",
       "hero.startHref": "/docs/getting-started/",
       "hero.cta_demo": "Open the startup guide →",
-      "hero.cta_video": "▶ Watch in one minute",
       "hero.host_prefix": "Hosting an event?",
       "hero.cta_quote": "Get a Hosted Event quote",
       "app.lang": "◉ English ▼",
@@ -709,60 +533,8 @@
       "product.sidebar.2": "Events",
       "product.sidebar.3": "Docs",
 
-      "modes.eyebrow": "Two competition formats",
-      "modes.h2": "Live battles. Solo challenges. Or both.",
-      "modes.lead":
-        "Battles share a live match; Challenges score problem-solving. The screens below are illustrative samples. Check the organizer guide for currently supported problems.",
-      "modes.battle.kicker": "Battle",
-      "modes.battle.p":
-        "Cryptography Battle keeps shared match state and scores player actions. Check the organizer guide for AWS problem scoring and access conditions.",
       "modes.battle.live": "ROUND 03 · LIVE",
-      "modes.challenge.kicker": "Challenge",
-      "modes.challenge.p":
-        "Solve a problem and submit its specified answer or checkpoints. Local Compose exercises can also be used in team competitions.",
       "modes.challenge.input": "Hello from tc-iam-…",
-      "preview.score_events.title": "Score events",
-      "preview.score_events.desc":
-        "Your team's score-change history, auto-refreshed every 30 seconds. Up to 100 newest events.",
-      "preview.score_events.chart": "Cumulative score trend",
-      "preview.score_events.history": "History (100)",
-      "preview.score_events.col_time": "Occurred",
-      "preview.score_events.col_problem": "Problem",
-      "preview.score_events.col_type": "Type",
-      "preview.score_events.col_points": "Delta",
-      "preview.score_events.time_now": "Seconds ago",
-      "preview.score_events.time_minute": "1 min ago",
-      "preview.quests.title": "Problem list (Quests)",
-      "preview.quests.desc":
-        "A catalog of problems deployed to your team. Jump directly to each access URL from its card.",
-      "preview.quests.all": "All (3)",
-      "preview.quests.unsolved": "Unsolved (3)",
-      "preview.quests.diff_mid": "Difficulty: intermediate",
-      "preview.quests.diff_intro": "Difficulty: intro",
-      "preview.quests.in_progress": "In progress",
-      "preview.quests.unsolved_status": "Unanswered",
-      "preview.quests.cleared": "⌄ Cleared (0)",
-      "aud.eyebrow": "Who it's for",
-      "aud.h2": "Build cloud capability across the org.",
-      "aud.lead":
-        "For Cloud Enablement (CCoE), Platform / SRE, and Security teams that need hands-on AWS training — without rebuilding the event platform. Environment provisioning, login, scoring, and progress tracking — all in one screen.",
-      "aud.a.role": "Cloud Enablement / CCoE",
-      "aud.a.h": "Run training events multiple times a year.",
-      "aud.a.p":
-        "New-grad onboarding, internalization programs, cross-team AWS drills — run them multiple times a year on the same platform. Move from one-off workshops to a planned annual program.",
-      "aud.a.more": "Contact form",
-      "aud.b.role": "Platform / SRE",
-      "aud.b.h": "Design drills from one screen.",
-      "aud.b.p":
-        "Manage events, teams, problems and scores in shared consoles. Local and AWS hosting use different runtimes. Check the organizer guide for each problem’s access conditions and verification status.",
-      "aud.b.more": "Operator guide",
-      "aud.b.moreHref": "./docs/operate/run-an-event/",
-      "aud.c.role": "Engineers / individual learners",
-      "aud.c.h": "Sharpen on the real thing.",
-      "aud.c.p":
-        "An open-source platform for learning through competitions. Communities and schools can host locally; AWS exercises use cloud hosting. The OSS license is free; cloud resources are billed separately.",
-      "aud.c.more": "Author a problem",
-      "aud.c.moreHref": "./docs/manual/problem-author/",
 
       "mailGame.roles":
         "Join a competition through your organizer's invitation. Local and cloud are hosting choices made by the organizer.",
@@ -771,63 +543,12 @@
       "mailGame.h": "Play a game",
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
-      "mailGame.cta": "Browse games →",
       "mailGame.href": "./games/",
       "play.href": "/play/?lang=en",
       "play.helloWorldHref": "/play/?play=hello-world&lang=en",
       "play.cryptoBattleHref": "/play/?play=crypto-battle&lang=en",
 
-      stats: [
-        {
-          n: "0",
-          u: "$",
-          l: "OSS license fee. Cloud usage is billed separately.",
-        },
-        {
-          n: "100",
-          u: "%",
-          l: "Open source. Apache 2.0. End to end.",
-        },
-        {
-          n: "2",
-          u: "files",
-          l: "Basic AWS problem definition: metadata.json + template.yaml.",
-        },
-        {
-          n: "2",
-          u: "ways",
-          l: "Local hosting / cloud hosting.",
-        },
-      ],
-
-      "extend.eyebrow": "Catalog grows with you",
-      "extend.h2": "Missing a problem? Author your own.",
-      "extend.idea":
-        "<strong>Exercise idea:</strong> Review a suspicious email or an urgent request, then choose how to verify it and respond safely.",
-      "extend.lead":
-        'Select a repository URL and ref, such as <a href="https://github.com/susumutomita/TenkaCloudChallenge" target="_blank" rel="noopener noreferrer">TenkaCloudChallenge</a>, to download problems; events retain immutable snapshots. Use the authoring guide to verify custom definitions, runtimes and scoring, and check its Problem Pack support boundaries.',
-      "extend.cta1": "Browse the catalog",
-      "extend.cta2": "new-problem skill",
-      "extend.cta3": "Problem author guide",
       "extend.cta3Href": "./docs/manual/problem-author/",
-      "extend.agent_title": "Start with an AI agent",
-      "extend.agent_lead":
-        'Paste the prompt below into Claude Code or Codex and the agent will explain TenkaCloud and guide you through playing or hosting. It reads the LLM briefing <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a>.',
-      "extend.agent_copy": "Copy prompt",
-      "extend.agent_video": "▶ Watch on YouTube",
-      "extend.agent_video_href": "https://www.youtube.com/watch?v=GDu9FhWrQns",
-      "extend.agent_video_embed_src": "https://www.youtube.com/embed/GDu9FhWrQns",
-      "extend.agent_video_title":
-        "Local startup introduction; use the walkthrough and guide for current steps",
-      "extend.agent_tutorial": "Play in your browser first →",
-
-      "book.eyebrow": "Read the book",
-      "book.h2": "The whole method, in one book.",
-      "book.lead":
-        "Build a local Challenge, an AWS Challenge, and an AWS Battle in increasing order of difficulty, then run them as a competition several teams can play. It is written around TenkaCloud, but reading it needs neither an AWS account nor a TenkaCloud install. Available in English and Japanese.",
-      "book.jaTitle": "自分で作るクラウド競技",
-      "book.jaLang": "Japanese",
-      "book.enLang": "English",
 
       "offerings.eyebrow": "Commercial offerings",
       "offerings.h2": "Three productized offerings — formally documented.",
@@ -919,27 +640,6 @@
       "footer.tokushoho": "Business identification (Japan TokushoHo)",
     },
   };
-
-  function renderStats(lang) {
-    var stats = I18N[lang].stats;
-    var html = stats
-      .map(
-        (s) =>
-          '<div class="stat">' +
-          '<div class="n">' +
-          s.n +
-          '<span class="u">' +
-          s.u +
-          "</span></div>" +
-          '<div class="l">' +
-          s.l +
-          "</div>" +
-          "</div>",
-      )
-      .join("");
-    document.getElementById("stats-grid").innerHTML = html;
-  }
-
   function applyLang(lang) {
     document.documentElement.lang = lang;
     applySeoMetadata(lang);
@@ -976,7 +676,6 @@
         btn.removeAttribute("aria-current");
       }
     });
-    renderStats(lang);
     // Legal page link 群を locale に合わせて swap (= en visitor が ./privacy.html (ja)
     // に飛ばないように、 en の場合は ./privacy.en.html / terms.en.html / legal.en.html
     // に href を切り替える)。 ja 戻しは逆方向。

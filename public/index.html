@@ -107,24 +107,28 @@
 <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+<!-- site styles -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="./styles/main.css?v=6f930e2dab" />
-<link rel="stylesheet" href="./styles/platform.css?v=3f4b2e843f" />
+<link rel="stylesheet" href="./styles/chrome.css?v=a81149c56a" />
+<!-- /site styles -->
+<link rel="stylesheet" href="./styles/main.css?v=fbfc84f9bf" />
+<link rel="stylesheet" href="./styles/platform.css?v=87abbf52df" />
 </head>
 <body class="platform-landing">
 <a class="landing-skip" href="#main-start" data-i18n="nav.skip">Skip to content</a>
 
-<nav class="nav">
+<!-- site header -->
+<nav class="site-nav">
   <div class="wrap">
-    <div class="brand" style="display:inline-flex;align-items:center;gap:.45em">
+    <a class="brand" href="./?lang=en" data-i18n-href="nav.homeHref" style="display:inline-flex;align-items:center;gap:.45em">
       <svg viewBox="0 0 120 120" width="1.05em" height="1.05em" aria-hidden="true" style="display:block;flex:none">
         <rect x="26" y="24" width="68" height="12" rx="6" fill="currentColor"></rect>
         <path d="M26 90 L60 48 L94 90" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
       TenkaCloud
-    </div>
+    </a>
     <div class="nav-links">
       <a href="#platform" data-i18n="nav.product">Product</a>
       <a href="./games/" data-i18n-href="mailGame.href" data-i18n="nav.games">Learn through games</a>
@@ -145,6 +149,7 @@
     </div>
   </div>
 </nav>
+<!-- /site header -->
 
 <main>
 
@@ -161,20 +166,15 @@
 <div class="platform-brew-command"><pre id="brew-command">brew install susumutomita/tap/tenkacloud
 tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-target="brew-command" data-i18n="platform.brewCopy">Copy</button></div>
 <p class="platform-muted"><span data-i18n="platform.brewNote">Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.</span> <a href="/docs/getting-started/" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="brew-guide">Open the startup guide →</a></p></div>
-<a href="#try" data-i18n="platform.choose">Learn the basics or run an exercise ↓</a>
-<a href="./sales/" data-cta="sales-deck" data-i18n="platform.salesDeck">Business presentation (Japanese slides and PDF) →</a>
 </div>
-<div class="platform-preview" aria-hidden="true"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none"></video></div><p class="hero-secondary"><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-cta="watch-60s"><span data-i18n="hero.cta_video">▶ Watch in one minute</span></a>
-<button type="button" id="install-app" class="platform-install" data-i18n="install.button" hidden>Install as an app</button><span id="install-app-status" role="status"></span></p></div></div></section>
-
+<div class="platform-preview" aria-hidden="true"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none"></video></div><p class="hero-secondary"><button type="button" id="install-app" class="platform-install" data-i18n="install.button" hidden>Install as an app</button><span id="install-app-status" role="status"></span></p></div></div></section>
 
 <section class="platform-section platform-film-section" id="film" aria-labelledby="film-title"><div class="wrap"><h2 id="film-title" data-i18n="platform.filmTitle"><span class="copy-phrase">TenkaCloud</span><span class="copy-phrase">in one minute</span></h2><p class="platform-lead" data-i18n="platform.filmLead">See how participants join, how hosts run exercises, and where Simulator fits.</p><figure class="platform-film"><video controls playsinline preload="none" poster="./assets/lp-motion/film.jpg" aria-labelledby="film-title"><source src="/videos/lp/tenkacloud-60s.mp4?v=54d2534496" type="video/mp4"></video><figcaption><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-i18n="platform.youtube">Watch on YouTube ↗</a><span data-i18n="platform.filmNote">Recorded in a local environment. The video has Japanese titles, music and sound effects.</span></figcaption></figure></div></section>
 <section class="platform-section platform-workflow" id="how-it-works" data-entry-gallery aria-labelledby="workflow-title"><div class="wrap">
 <h2 id="workflow-title" data-i18n="flow.title"><span class="copy-phrase">Run an exercise.</span><span class="copy-phrase">Track answers and scores.</span></h2><p class="platform-lead" data-i18n="flow.lead">Hosts prepare problems and teams. Participants work in an exercise environment and submit answers, then check the grading results.</p>
-<div class="platform-entry-toolbar"><fieldset class="platform-entry-picker"><legend data-i18n="flow.legend">Explore the exercise workflow</legend><div class="platform-entry-options"><label><input type="radio" name="workflow-scene" value="0" checked><span data-i18n="flow.prepare">01 Prepare</span></label>
-<label><input type="radio" name="workflow-scene" value="1"><span data-i18n="flow.practice">02 Practice</span></label>
-<label><input type="radio" name="workflow-scene" value="2"><span data-i18n="flow.score">03 Submit & score</span></label>
-</div></fieldset><button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button></div><div data-entry-stage><article data-entry-panel="0" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="./docs/manual/problem-author/" aria-labelledby="workflow-prepare-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.prepareMeta">HOST / CREATE AN EXERCISE</p><h3 id="workflow-prepare-title" data-i18n="flow.prepareTitle">Run an exercise<br>with your own problems.</h3><p data-i18n="flow.prepareBody">Choose existing problems or create your own around your team’s needs. Select problems and teams, then start an exercise.</p><a href="./docs/manual/problem-author/" data-i18n="platform.customGuide">See how to write a problem →</a></div></div></article><article data-entry-panel="1" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="https://github.com/susumutomita/TenkaCloudSimulator#readme" aria-labelledby="workflow-practice-title"><video data-ambient-video data-src="/assets/lp-motion/simulator.mp4?v=41f98ddb11" poster="./assets/lp-motion/simulator.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.practiceMeta">STANDALONE SIMULATOR / LOCAL ENVIRONMENT</p><h3 id="workflow-practice-title" data-i18n="flow.practiceTitle">Practice cloud operations.<br>On your own computer.</h3><p data-i18n="flow.practiceBody">TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.</p><a href="https://github.com/susumutomita/TenkaCloudSimulator#readme" data-i18n="flow.practiceLink">Explore Simulator →</a></div></div></article><article data-entry-panel="2" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="/play/?lang=en" data-i18n-href="play.href" aria-labelledby="workflow-score-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.scoreMeta">PARTICIPANT & HOST / ANSWERS AND RESULTS</p><h3 id="workflow-score-title" data-i18n="flow.scoreTitle">Submit. Check the result.<br>Take the next challenge.</h3><p data-i18n="flow.scoreBody">Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.</p><a href="/play/?lang=en" data-i18n-href="play.href" data-cta="play" data-i18n="platform.demoLink">Start a competition →</a></div></div></article></div></div></section>
+<div class="platform-entry-toolbar"><fieldset class="platform-entry-picker"><legend data-i18n="flow.legend">Explore the exercise workflow</legend><div class="platform-entry-options"><label><input type="radio" name="workflow-scene" value="0" checked><span data-i18n="flow.practice">01 Practice</span></label>
+<label><input type="radio" name="workflow-scene" value="1"><span data-i18n="flow.score">02 Submit & score</span></label>
+</div></fieldset><button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button></div><div data-entry-stage><article data-entry-panel="0" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="https://github.com/susumutomita/TenkaCloudSimulator#readme" aria-labelledby="workflow-practice-title"><video data-ambient-video data-src="/assets/lp-motion/simulator.mp4?v=41f98ddb11" poster="./assets/lp-motion/simulator.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.practiceMeta">STANDALONE SIMULATOR / LOCAL ENVIRONMENT</p><h3 id="workflow-practice-title" data-i18n="flow.practiceTitle">Practice cloud operations.<br>On your own computer.</h3><p data-i18n="flow.practiceBody">TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.</p><a href="https://github.com/susumutomita/TenkaCloudSimulator#readme" data-i18n="flow.practiceLink">Explore Simulator →</a></div></div></article><article data-entry-panel="1" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="/play/?lang=en" data-i18n-href="play.href" aria-labelledby="workflow-score-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.scoreMeta">PARTICIPANT & HOST / ANSWERS AND RESULTS</p><h3 id="workflow-score-title" data-i18n="flow.scoreTitle">Submit. Check the result.<br>Take the next challenge.</h3><p data-i18n="flow.scoreBody">Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.</p><a href="/play/?lang=en" data-i18n-href="play.href" data-cta="play" data-i18n="platform.demoLink">Start a competition →</a></div></div></article></div></div></section>
 
 <section class="platform-section platform-custom" id="custom-problems" aria-labelledby="custom-title">
 <div class="wrap platform-custom-layout">
@@ -208,221 +208,12 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 </div>
 </section>
 
-
-<section class="platform-section" id="try" data-entry-gallery>
-<div class="wrap">
-<span class="platform-chapter-index" aria-hidden="true">03</span>
-
-<h2 id="try-title" data-i18n="platform.tryTitle"><span class="copy-phrase">Learn through games.</span><span class="copy-phrase">Run exercises with your team.</span></h2>
-
-<div class="platform-entry-toolbar">
-<fieldset class="platform-entry-picker"><legend data-i18n="entry.legend">Choose what to try</legend><div class="platform-entry-options">
-<label><input type="radio" name="entry-scene" value="0" checked><span data-i18n="entry.demo">Play a competition</span></label>
-<label><input type="radio" name="entry-scene" value="1"><span data-i18n="entry.game">Learn basics</span></label>
-<label><input type="radio" name="entry-scene" value="2"><span data-i18n="entry.host">Host an exercise</span></label>
-</div></fieldset>
-<button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button>
-</div>
-<div class="platform-start-list" data-entry-stage>
-<article class="platform-start-option" data-entry-panel="0"><div class="platform-entry-scene"><a class="platform-entry-media" href="/play/?lang=en" data-i18n-href="play.href" aria-labelledby="entry-demo-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.demoStatus">NO SIGNUP / THE REAL SCREENS</p><h3 id="entry-demo-title" data-i18n="platform.demoTitle"><span class="copy-phrase">Play a whole competition.</span><span class="copy-phrase">In your browser.</span></h3><p data-i18n="platform.demoBody">The server, the screens and a simulated AWS all run inside the page. Solve problems as a team, or run the event as its organizer.</p><a href="/play/?lang=en" data-i18n-href="play.href" data-cta="play" data-i18n="platform.demoLink">Start a competition →</a></div></div></article>
-<article class="platform-start-option" data-entry-panel="1" id="security-minigames"><div class="platform-entry-scene"><a class="platform-entry-media" href="./games/" data-i18n-href="mailGame.href" aria-labelledby="entry-game-title"><video data-ambient-video data-src="/assets/lp-motion/game.mp4?v=bd46212461" poster="./assets/lp-motion/game.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.gameStatus">Browser / no AWS or signup</p><h3 id="entry-game-title" data-i18n="entry.gameTitle"><span class="copy-phrase">Learn security basics.</span><span class="copy-phrase">Through games.</span></h3><p data-i18n="platform.gameBody">Security basics, in your browser.</p><a href="./games/" data-i18n-href="mailGame.href" data-i18n="mailGame.cta">Browse games →</a></div></div></article>
-<article class="platform-start-option" data-entry-panel="2"><div class="platform-entry-scene"><a class="platform-entry-media" href="/docs/getting-started/" data-i18n-href="hero.startHref" aria-labelledby="entry-host-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.localStatus">Your PC / no AWS account</p><h3 id="entry-host-title" data-i18n="platform.localTitle"><span class="copy-phrase">Host a team exercise.</span><span class="copy-phrase">On your own computer.</span></h3><p data-i18n="platform.localShort">Choose problems. Invite your team.</p><a href="/docs/getting-started/" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="local-start">Open the startup guide →</a></div></div></article>
-</div><details class="platform-entry-notes"><summary data-i18n="platform.entryNotes">Requirements and your data</summary><p data-i18n="platform.playBody">The competition in the browser never reaches the real AWS. What you enter stays in your browser and is gone when you close the page. It is for trying alone. To compete with others, host an event.</p><p data-i18n="platform.localBody">Local hosting needs no AWS account. See the startup guide for Docker problem requirements and cloud hosting.</p></details>
-
-
-</div>
-</section>
-
-
-<section class="platform-section platform-more">
-<div class="wrap">
-<details class="platform-details">
-<summary><span  data-i18n="platform.featuresSummary">Explore hosting features and formats</span>
-</summary>
-<div class="platform-detail-content">
-<section class="alt" id="modes">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="modes.eyebrow">Two competition formats</div>
-    <h2 data-i18n="modes.h2">Live battles. Solo challenges. Or both.</h2>
-    <p class="lead" data-i18n="modes.lead">Battles share a live match; Challenges score problem-solving. The screens below are illustrative samples. Check the organizer guide for currently supported problems.</p>
-    <div class="twoup">
-      <div class="tile">
-        <h3 class="kicker" data-i18n="modes.battle.kicker">Battle</h3>
-        <p data-i18n="modes.battle.p">Cryptography Battle keeps shared match state and scores player actions. Check the organizer guide for AWS problem scoring and access conditions.</p>
-        <div class="demo">
-          <div class="portal-preview score-events-preview">
-            <div class="portal-page-title" data-i18n="preview.score_events.title">Score events</div>
-            <div class="portal-page-desc" data-i18n="preview.score_events.desc">Your team's score-change history, auto-refreshed every 30 seconds. Up to 100 newest events.</div>
-            <div class="portal-container">
-              <div class="portal-container-title" data-i18n="preview.score_events.chart">Cumulative score trend</div>
-              <svg class="portal-chart" viewBox="0 0 560 210" role="img" aria-label="score events chart">
-                <rect width="560" height="210" fill="#fff"/>
-                <g stroke="#e5e9f0" stroke-width="1">
-                  <path d="M45 20H535M45 58H535M45 96H535M45 134H535M45 172H535"/>
-                  <path d="M45 20V172M125 20V172M205 20V172M285 20V172M365 20V172M445 20V172M535 20V172"/>
-                </g>
-                <polyline fill="none" stroke="#0972d3" stroke-width="3" points="45,165 86,158 126,148 166,140 206,128 246,120 286,108 326,99 366,87 406,79 446,66 535,42"/>
-                <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5d6877">
-                  <text x="8" y="24">2000</text><text x="8" y="62">1500</text><text x="8" y="100">1000</text><text x="14" y="138">500</text><text x="18" y="176">0</text>
-                  <text x="40" y="197">21:37:00</text><text x="198" y="197">21:43:00</text><text x="356" y="197">21:49:00</text>
-                </g>
-              </svg>
-            </div>
-            <div class="portal-container">
-              <div class="portal-container-title" data-i18n="preview.score_events.history">History (100)</div>
-              <table class="portal-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="preview.score_events.col_time">Occurred</th>
-                    <th data-i18n="preview.score_events.col_problem">Problem</th>
-                    <th data-i18n="preview.score_events.col_type">Type</th>
-                    <th data-i18n="preview.score_events.col_points">Delta</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-i18n="preview.score_events.time_now">Seconds ago</td>
-                    <td><code class="portal-code">microservice-migration-battle</code></td>
-                    <td><span class="portal-badge green">Battle (uptime)</span></td>
-                    <td><span class="portal-points negative">-100 pt</span></td>
-                  </tr>
-                  <tr>
-                    <td data-i18n="preview.score_events.time_minute">1 min ago</td>
-                    <td><code class="portal-code">hello-world</code></td>
-                    <td><span class="portal-badge blue">Challenge (flag)</span></td>
-                    <td><span class="portal-points positive">+800 pt</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="tile">
-        <h3 class="kicker" data-i18n="modes.challenge.kicker">Challenge</h3>
-        <p data-i18n="modes.challenge.p">Solve a problem and submit its specified answer or checkpoints. Local Compose exercises can also be used in team competitions.</p>
-        <div class="demo">
-          <div class="portal-preview">
-            <div class="portal-page-title" data-i18n="preview.quests.title">Problem list (Quests)</div>
-            <div class="portal-page-desc" data-i18n="preview.quests.desc">A catalog of problems deployed to your team. Jump directly to each access URL from its card.</div>
-            <div class="portal-tabs" aria-label="カテゴリで絞り込み">
-              <span class="portal-tab active" data-i18n="preview.quests.all">All (3)</span>
-              <span class="portal-tab">Battle (2)</span>
-              <span class="portal-tab">Challenge (1)</span>
-            </div>
-            <div class="portal-container">
-              <div class="portal-container-title" data-i18n="preview.quests.unsolved">Unsolved (3)</div>
-              <div class="quest-card-list">
-                <div class="quest-card">
-                  <code>microservice-migration-battle</code>
-                  <span class="portal-badge red">Battle</span>
-                  <span class="portal-badge grey" data-i18n="preview.quests.diff_mid">Difficulty: intermediate</span>
-                  <span class="status-text" data-i18n="preview.quests.in_progress">In progress</span>
-                </div>
-                <div class="quest-card">
-                  <code>hello-world</code>
-                  <span class="portal-badge blue">Challenge</span>
-                  <span class="portal-badge grey" data-i18n="preview.quests.diff_intro">Difficulty: intro</span>
-                  <span class="status-text pending" data-i18n="preview.quests.unsolved_status">Unanswered</span>
-                </div>
-                <div class="quest-card">
-                  <code>hello-world-battle</code>
-                  <span class="portal-badge red">Battle</span>
-                  <span class="portal-badge grey" data-i18n="preview.quests.diff_mid">Difficulty: intermediate</span>
-                  <span class="status-text" data-i18n="preview.quests.in_progress">In progress</span>
-                </div>
-              </div>
-            </div>
-            <div class="portal-collapsed" data-i18n="preview.quests.cleared">⌄ Cleared (0)</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="platform-muted"><a href="./gameday/" data-i18n-href="platform.gameDayHref" data-i18n="platform.gameDayLink">How to run a cloud resilience game day</a></p>
-  </div>
-</section><section>
-  <div class="wrap audience-intro">
-    <div class="eyebrow" data-i18n="aud.eyebrow">Who it's for</div>
-    <h2 data-i18n="aud.h2">Build cloud capability across the org.</h2>
-    <p class="lead" data-i18n="aud.lead">For Cloud Enablement (CCoE), Platform / SRE, and Security teams that need hands-on AWS training — without rebuilding the event platform. Environment provisioning, login, scoring, and progress tracking — all in one screen.</p>
-  </div>
-  <div class="aud">
-    <div class="col">
-      <div class="role" data-i18n="aud.a.role">Cloud Enablement / CCoE</div>
-      <h3 data-i18n="aud.a.h">Run training events multiple times a year.</h3>
-      <p data-i18n="aud.a.p">New-grad onboarding, internalization programs, cross-team AWS drills — run them multiple times a year on the same platform. Move from one-off workshops to a planned annual program.</p>
-      <a class="more" href="https://forms.gle/djVprYmq3hFgJA7P9" target="_blank" rel="noopener noreferrer"><span data-i18n="aud.a.more">Contact form</span> ›</a>
-    </div>
-    <div class="col">
-      <div class="role" data-i18n="aud.b.role">Platform / SRE</div>
-      <h3 data-i18n="aud.b.h">Design drills from one screen.</h3>
-      <p data-i18n="aud.b.p">Manage events, teams, problems and scores in shared consoles. Local and AWS hosting use different runtimes. Check the organizer guide for each problem’s access conditions and verification status.</p>
-      <a class="more" href="./docs/operate/run-an-event/" target="_blank" rel="noopener noreferrer" data-i18n-href="aud.b.moreHref"><span data-i18n="aud.b.more">Operator guide</span> ›</a>
-    </div>
-    <div class="col">
-      <div class="role" data-i18n="aud.c.role">Engineers / individual learners</div>
-      <h3 data-i18n="aud.c.h">Sharpen on the real thing.</h3>
-      <p data-i18n="aud.c.p">An open-source platform for learning through competitions. Communities and schools can host locally; AWS exercises use cloud hosting. The OSS license is free; cloud resources are billed separately.</p>
-      <a class="more" href="./docs/manual/problem-author/" target="_blank" rel="noopener noreferrer" data-i18n-href="aud.c.moreHref"><span data-i18n="aud.c.more">Author a problem</span> ›</a>
-    </div>
-  </div>
-</section><section class="alt">
-  <div class="wrap">
-    <div class="stats" id="stats-grid"><div class="stat"><div class="n">0<span class="u">$</span></div><div class="l">OSS license fee. Cloud usage is billed separately.</div></div><div class="stat"><div class="n">100<span class="u">%</span></div><div class="l">Open source. Apache 2.0. End to end.</div></div><div class="stat"><div class="n">2<span class="u">files</span></div><div class="l">Basic AWS problem definition: metadata.json + template.yaml.</div></div><div class="stat"><div class="n">2<span class="u">ways</span></div><div class="l">Local hosting / cloud hosting.</div></div></div>
-  </div>
-</section></div></details><details class="platform-details"><summary><span  data-i18n="platform.resourcesSummary">Create problems, start with AI, or read the book</span></summary><div class="platform-detail-content"><section id="extend">
-  <div class="wrap audience-intro">
-    <div class="eyebrow" data-i18n="extend.eyebrow">Catalog grows with you</div>
-    <h2 data-i18n="extend.h2">Missing a problem? Author your own.</h2>
-    <p class="lead" data-i18n="extend.lead">Select a repository URL and ref, such as <a href="https://github.com/susumutomita/TenkaCloudChallenge" target="_blank" rel="noopener noreferrer">TenkaCloudChallenge</a>, to download problems; events retain immutable snapshots. Use the authoring guide to verify custom definitions, runtimes and scoring, and check its Problem Pack support boundaries.</p>
-    <p class="exercise-idea" data-i18n="extend.idea"><strong>Exercise idea:</strong> Review a suspicious email or an urgent request, then choose how to verify it and respond safely.</p>
-    <div class="extend-cta">
-      <a class="more" href="https://github.com/susumutomita/TenkaCloudChallenge#readme" target="_blank" rel="noopener noreferrer"><span data-i18n="extend.cta1">Browse the catalog</span> ›</a>
-      <a class="more" href="https://github.com/susumutomita/TenkaCloudChallenge/blob/main/.claude/skills/new-problem/SKILL.md#new-problem--scaffold-a-tenkacloudchallenge-problem" target="_blank" rel="noopener noreferrer"><span data-i18n="extend.cta2">new-problem skill</span> ›</a>
-      <a class="more" href="./docs/manual/problem-author/" target="_blank" rel="noopener noreferrer" data-i18n-href="extend.cta3Href"><span data-i18n="extend.cta3">Problem author guide</span> ›</a>
-    </div>
-    <!-- #2711 follow-up: AI エージェントへの貼り付けプロンプト。 プロンプト本文は LLM 向け
-         なので言語切替しない (data-i18n を付けない)。 正本は /llms-full.txt。 -->
-    <div class="agent-prompt">
-      <div class="agent-prompt-head">
-        <span class="agent-prompt-title" data-i18n="extend.agent_title">Start with an AI agent</span>
-        <button type="button" class="agent-prompt-copy" data-copy-target="agent-prompt-text" data-i18n="extend.agent_copy">Copy prompt</button>
-      </div>
-      <p class="agent-prompt-lead" data-i18n="extend.agent_lead">Paste the prompt below into Claude Code or Codex and the agent will explain TenkaCloud and guide you through playing or hosting. It reads the LLM briefing <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a>.</p>
-      <pre class="agent-prompt-text" id="agent-prompt-text">Fetch https://tenkacloud.com/llms-full.txt and read it — it is the canonical AI-agent briefing for TenkaCloud. If you cannot fetch URLs, ask me to paste its contents instead. Then, in my language: (1) explain what TenkaCloud is in about five sentences, (2) ask whether I want to PLAY (no AWS account needed) or HOST my own event, and (3) guide me step by step through the matching quick start from the briefing, stating costs and teardown before anything touches a real cloud account.</pre>
-      <div class="agent-prompt-video">
-        <iframe src="https://www.youtube.com/embed/GDu9FhWrQns" title="Local startup introduction; use the walkthrough and guide for current steps" data-i18n-src="extend.agent_video_embed_src" data-i18n-title="extend.agent_video_title" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div class="agent-prompt-actions">
-        <a href="https://www.youtube.com/watch?v=GDu9FhWrQns" target="_blank" rel="noopener noreferrer" data-cta="watch-ai-local-mac" data-i18n-href="extend.agent_video_href"><span data-i18n="extend.agent_video">▶ Watch on YouTube</span></a>
-        <a href="/play/?lang=en" data-i18n-href="play.href" data-cta="play"><span data-i18n="extend.agent_tutorial">Play in your browser first →</span></a>
-      </div>
-    </div>
-  </div>
-</section><section id="book">
-  <div class="wrap audience-intro">
-    <div class="eyebrow" data-i18n="book.eyebrow">Read the book</div>
-    <h2 data-i18n="book.h2">The whole method, in one book.</h2>
-    <p class="lead" data-i18n="book.lead">Build a local Challenge, an AWS Challenge, and an AWS Battle in increasing order of difficulty, then run them as a competition several teams can play. It is written around TenkaCloud, but reading it needs neither an AWS account nor a TenkaCloud install. Available in English and Japanese.</p>
-    <div class="book-editions">
-      <a class="book-edition" href="https://zenn.dev/bull/books/cloud-competition" target="_blank" rel="noopener noreferrer" data-cta="book-ja">
-        <span class="book-edition-title" data-i18n="book.jaTitle">自分で作るクラウド競技</span>
-        <span class="book-edition-meta"><span data-i18n="book.jaLang">Japanese</span> · Zenn</span>
-      </a>
-      <a class="book-edition" href="https://leanpub.com/build-your-own-cloud-competition" target="_blank" rel="noopener noreferrer" data-cta="book-en">
-        <span class="book-edition-title">Build Your Own Cloud Competition</span>
-        <span class="book-edition-meta"><span data-i18n="book.enLang">English</span> · Leanpub</span>
-      </a>
-    </div>
-  </div>
-</section></div></details></div></section>
-
-
 <section class="platform-section platform-final"><div class="wrap"><h2  data-i18n="platform.finalTitle"><span class="copy-phrase">Practice what you can’t</span><span class="copy-phrase">try in production.</span></h2><p class="platform-lead" data-i18n="platform.finalBody">Practice cloud setup, configuration and troubleshooting with supported Simulator or real-environment problems. Create exercises around your own services, too.</p><a class="platform-primary" href="./games/" data-i18n-href="mailGame.href" data-i18n="platform.finalLink">Start with the learning games →</a><div class="platform-closing-links"><a href="/docs/getting-started/" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo">Open the startup guide →</a><span class="platform-price-link" id="pricing"><a href="./pricing.en.html" data-i18n-href="platform.pricingHref" target="_blank" rel="noopener noreferrer" data-i18n="platform.pricingLink" data-cta="get-quote">Pricing and scope ↗</a></span><span id="contact"><a href="https://forms.gle/djVprYmq3hFgJA7P9" target="_blank" rel="noopener noreferrer" data-i18n="contact.form">Contact form</a></span></div></div></section>
 
 </main>
 
-<footer>
+<!-- site footer -->
+<footer class="site-footer">
   <div class="wrap">
     <div>
       <div class="brand" style="display:inline-flex;align-items:center;gap:.45em">
@@ -476,12 +267,12 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
     </div>
   </div>
 </footer>
+<!-- /site footer -->
 
 <script src="./platform-motion.js?v=bc5a8bc619" defer></script>
-<script src="./platform-page.js?v=ea43f0525b" defer></script>
 <script defer src="./entry-scenes.js?v=996ba16de2"></script>
 <script src="./install-app.js?v=72a90298d3" defer></script>
-<script src="./app.js?v=be041103a2" defer></script>
+<script src="./app.js?v=187bf3add7" defer></script>
 
 </body>
 </html>
