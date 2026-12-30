@@ -3,7 +3,13 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { brokenLinks, htmlFiles } from "../scripts/links";
-import { generateEnglishLanding, generatePricingPage, translatePage } from "../scripts/locales";
+import {
+  CHROME_PAGES,
+  generateEnglishLanding,
+  generatePricingPage,
+  siteChrome,
+  translatePage,
+} from "../scripts/locales";
 import {
   assetVersion,
   currentVersions,
@@ -39,6 +45,27 @@ test("no footer names the company", () => {
     for (const footer of document.querySelectorAll("footer")) {
       expect(footer.textContent, path).not.toContain("BULL");
     }
+  }
+});
+
+test("every page has the header and the footer of the front page, in its language", () => {
+  const dress = siteChrome();
+  const pages = ["games/index.ja.html", "games/index.html", "pricing.html", "pricing.en.html"];
+  for (const path of [...pages, ...CHROME_PAGES]) {
+    const html = read(path);
+    expect(html, path).toBe(dress(html));
+    const { document } = new JSDOM(html).window;
+    const { lang } = document.documentElement;
+    const front = page(lang === "ja" ? "index.ja.html" : "index.html");
+    for (const part of [".nav-links", ".site-footer"])
+      expect(document.querySelector(part)?.textContent, path).toBe(
+        front.querySelector(part)?.textContent ?? "",
+      );
+    const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    const current = document.querySelector(".lang.on");
+    if (document.querySelector('link[hreflang="en"]'))
+      expect(`https://tenkacloud.com${current?.getAttribute("href")}`, path).toBe(canonical ?? "");
+    else expect(current, path).toBeNull();
   }
 });
 

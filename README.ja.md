@@ -20,6 +20,7 @@ bun run preview
 | 直したいもの | 場所 |
 | --- | --- |
 | トップページと料金 | 構成は `public/index.ja.html` と `public/pricing.html`、日英の文は `public/app.js`、見た目は `public/styles/`。英語版の `index.html` と `pricing.en.html` は、そこから `bun run stamp` が作る |
+| 全ページのヘッダとフッタ | `public/index.ja.html` だけを直す。見た目は `public/styles/chrome.css`。ほかのページへは `bun run stamp` が（`scripts/chrome.ts`）、マニュアルへはビルドが写す。ゲーム、個々の発表、`/sales/`、`/play/` は自分のものを使う |
 | 発表資料 | `public/presentations/` の一覧と、資料ごとのフォルダ |
 | ゲーム | `public/cloud-master/`、`mail-detective/`、`work-dm/` と、一覧の `public/games/` |
 | ブラウザで動く TenkaCloud(`/play/`) | TenkaCloud の [`rust/crates/browser`](https://github.com/susumutomita/TenkaCloud/tree/main/rust/crates/browser)。TenkaCloud をリリースしたあとで、版と `…-page.tar.gz` の SHA-256 を `tenkacloud.json` の `page` に書く |

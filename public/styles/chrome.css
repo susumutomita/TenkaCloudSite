@@ -1,0 +1,92 @@
+/*
+ * The header and the footer of every page; scripts/chrome.ts copies their markup from the front
+ * page. Each page has a style sheet of its own beside this one, so nothing here relies on it.
+ */
+html { scroll-padding-top: 72px; }
+
+.site-nav, .site-footer {
+  --ink: #1b1c20;
+  --ink-2: #263241;
+  --ink-3: #5d6877;
+  --ink-4: #8a94a3;
+  --line: #d9dee8;
+  font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.site-nav *, .site-footer * { box-sizing: border-box; }
+.site-nav .wrap, .site-footer .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+
+/* ============== HEADER ============== */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  box-sizing: border-box;
+  height: 56px;
+}
+.site-nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.site-nav a, .site-nav a:hover { text-decoration: none; }
+.site-nav .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.03em; color: var(--ink); }
+.site-nav .nav-links { display: flex; gap: clamp(12px, 1.8vw, 28px); font-size: 12px; font-weight: 700; }
+.site-nav .nav-links a { color: var(--ink-2); }
+.site-nav .nav-links a:hover { color: var(--ink); }
+.site-nav .nav-right { display: flex; align-items: center; gap: 18px; font-size: 12px; font-weight: 700; }
+.site-nav .lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  border: 1px solid transparent; border-radius: 999px; padding: 2px;
+}
+.site-nav .lang { color: var(--ink-3); border-radius: 999px; padding: 4px 9px; font: inherit; font-weight: 800; }
+.site-nav .lang.on { color: var(--ink); background: #eef3fb; }
+.site-nav .github-mark {
+  width: 18px; height: 18px; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ============== FOOTER ============== */
+.site-footer { padding: 28px 0 24px; background: #f4f4f2; color: var(--ink-3); }
+.site-footer .wrap { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr; gap: 44px; }
+.site-footer h5 { font-size: 11px; font-weight: 800; letter-spacing: normal; line-height: 1.5; color: var(--ink); margin: 0 0 10px; }
+.site-footer a { display: block; color: var(--ink-3); text-decoration: none; font-size: 11px; padding: 3px 0; }
+.site-footer a:hover { color: var(--ink); text-decoration: underline; }
+.site-footer a.social-link { display: inline-flex; align-items: center; gap: 6px; }
+.site-footer a.social-link svg { flex: none; }
+.site-footer .brand { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 12px; }
+.site-footer .tag { font-size: 10px; color: var(--ink-3); line-height: 1.6; max-width: 280px; }
+.site-footer .disclaimer {
+  grid-column: 1 / -1;
+  margin: 16px 0 0; padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 10px; color: var(--ink-4); line-height: 1.6;
+}
+.site-footer .legal {
+  grid-column: 1 / -1;
+  margin-top: 8px; padding-top: 8px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
+  font-size: 10px; color: var(--ink-4);
+}
+.site-footer .legal a:hover { color: var(--ink-3); }
+.site-footer .footer-legal-links { display: inline-flex; flex-wrap: wrap; gap: 0 6px; }
+
+@media (max-width: 980px) {
+  html { scroll-padding-top: 116px; }
+  .site-nav { height: auto; }
+  .site-nav .wrap { flex-wrap: wrap; }
+  .site-nav .brand, .site-nav .nav-right { min-height: 56px; }
+  .site-nav .nav-links { order: 3; width: 100%; overflow-x: auto; gap: 24px; }
+  .site-nav .nav-links a { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; }
+  .site-footer .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .site-nav .wrap, .site-footer .wrap { padding-left: 18px; padding-right: 18px; }
+  .site-footer .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .site-footer .legal { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+@media (max-width: 420px) {
+  .site-nav .wrap, .site-footer .wrap { padding-left: 14px; padding-right: 14px; }
+  .site-nav .lang { padding: 0 8px; font-size: 11px; }
+}

@@ -18,11 +18,15 @@ function assertClickTargets(window: DOMWindow, gallery: Element) {
 }
 
 describe("clickable exercise scenes and clear first impressions", () => {
-  it("keeps the video id in every YouTube watch link", () => {
-    for (const name of ["index.ja.html", "index.html", "app.js"]) {
-      const links = read(name).match(/https:\/\/www\.youtube\.com\/watch[^"'&<\s]*/g) ?? [];
+  it("keeps the video id in every YouTube link", () => {
+    for (const name of ["index.ja.html", "index.html"]) {
+      const doc = new JSDOM(read(name)).window.document;
+      const links = [...doc.querySelectorAll<HTMLAnchorElement>("a[href]")]
+        .map((anchor) => new URL(anchor.href, "https://tenkacloud.com/"))
+        .filter((url) => /(^|\.)(youtube\.com|youtu\.be)$/.test(url.hostname));
       expect(links.length).toBeGreaterThan(0);
-      for (const link of links) expect(new URL(link).searchParams.get("v")).toMatch(/^[\w-]{11}$/);
+      for (const url of links)
+        expect(url.searchParams.get("v") ?? url.pathname.slice(1)).toMatch(/^[\w-]{11}$/);
     }
   });
 

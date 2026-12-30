@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
+import { withChrome } from "./chrome";
 
 interface SeoMetadata {
   title: string;
@@ -14,13 +15,26 @@ interface SeoMetadata {
   softwareDescription: string;
 }
 
-type TranslationValue = string | [string, string][] | { n: string; u: string; l: string }[];
+type TranslationValue = string | [string, string][];
 
 const root = join(import.meta.dir, "..");
 /** The Japanese page is written by hand. The English one, which the site opens with, is made from it. */
 const japanesePath = join(root, "public/index.ja.html");
 const englishPath = join(root, "public/index.html");
 const appPath = join(root, "public/app.js");
+
+/** Pages written by hand, apart from the header and the footer. */
+export const CHROME_PAGES = [
+  "presentations/index.html",
+  "legal.html",
+  "legal.en.html",
+  "privacy.html",
+  "privacy.en.html",
+  "terms.html",
+  "terms.en.html",
+  "gameday/index.html",
+  "gameday/ja/index.html",
+];
 
 /** The texts are plain object literals in `app.js`, which the page shows them from. */
 function extractObject<T>(source: string, variable: string): T {
@@ -171,17 +185,6 @@ export function generateEnglishLanding(): string {
     }
   }
 
-  const stats = translations.stats as { n: string; u: string; l: string }[];
-  html = html.replace(
-    '<div class="stats" id="stats-grid"></div>',
-    `<div class="stats" id="stats-grid">${stats
-      .map(
-        ({ n, u, l }) =>
-          `<div class="stat"><div class="n">${n}<span class="u">${u}</span></div><div class="l">${l}</div></div>`,
-      )
-      .join("")}</div>`,
-  );
-
   html = replaceTagContent(html, "title", metadata.title);
   html = replaceAttributeContent(html, '<meta name="description" content="', metadata.description);
   html = replaceAttributeContent(html, '<link rel="canonical" href="', metadata.canonical);
@@ -255,6 +258,12 @@ export function translatePage(html: string, locale: "ja" | "en"): string {
   return html;
 }
 
+/** Gives a page the header and the footer of the front page in its language. */
+export function siteChrome(): (page: string) => string {
+  const landings = { ja: readFileSync(japanesePath, "utf8"), en: generateEnglishLanding() };
+  return (page) => withChrome(page, landings);
+}
+
 export function generatePricingPage(locale: "ja" | "en"): string {
   let html = translatePage(readFileSync(join(root, "public/pricing.html"), "utf8"), locale);
   const title =
@@ -272,7 +281,7 @@ export function generatePricingPage(locale: "ja" | "en"): string {
     `https://tenkacloud.com/pricing${locale === "en" ? ".en" : ""}.html`,
     '">',
   );
-  return html;
+  return siteChrome()(html);
 }
 
 if (import.meta.main) {
@@ -286,9 +295,14 @@ if (import.meta.main) {
     { path: join(root, "public/pricing.html"), generated: generatePricingPage("ja") },
     { path: join(root, "public/pricing.en.html"), generated: generatePricingPage("en") },
   ];
+  const dress = siteChrome();
   for (const locale of ["ja", "en"] as const) {
     const path = join(root, "public/games", locale === "ja" ? "index.ja.html" : "index.html");
-    pages.push({ path, generated: translatePage(readFileSync(path, "utf8"), locale) });
+    pages.push({ path, generated: dress(translatePage(readFileSync(path, "utf8"), locale)) });
+  }
+  for (const page of CHROME_PAGES) {
+    const path = join(root, "public", page);
+    pages.push({ path, generated: dress(readFileSync(path, "utf8")) });
   }
   for (const { path, generated } of pages) {
     if (checking) {

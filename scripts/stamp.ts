@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
+import { CHROME_PAGES } from "./locales";
 
 /**
  * Cloudflare can keep a changed file for a while in each region. So a page names the content of
@@ -19,6 +20,8 @@ export const GAMES = ["cloud-master", "mail-detective", "work-dm"];
 
 /** Other files that pages load, from the root of the site. */
 const ASSETS = [
+  "legal-pages.css",
+  "styles/chrome.css",
   "styles/main.css",
   "styles/platform.css",
   "styles/pricing.css",
@@ -27,7 +30,6 @@ const ASSETS = [
   "entry-scenes.js",
   "install-app.js",
   "platform-motion.js",
-  "platform-page.js",
   "pricing-page.js",
   "videos/lp/tenkacloud-60s.mp4",
   "assets/lp-motion/participant.mp4",
@@ -42,7 +44,7 @@ export const PAGES = [
   "pricing.en.html",
   "games/index.ja.html",
   "games/index.html",
-  "presentations/index.html",
+  ...CHROME_PAGES,
   "ss-bootcamp4-2026-11/index.html",
 ];
 

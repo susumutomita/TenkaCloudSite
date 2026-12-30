@@ -20,6 +20,7 @@ Open `http://127.0.0.1:4610/`. Keep It Cold is not part of this preview.
 | To change | Go to |
 | --- | --- |
 | Landing page and pricing | Structure in `public/index.ja.html` and `public/pricing.html`, Japanese and English text in `public/app.js`, styles in `public/styles/`. `bun run stamp` writes the English pages from them, `index.html` and `pricing.en.html` |
+| Header and footer of every page | In `public/index.ja.html` only, styles in `public/styles/chrome.css`. `bun run stamp` copies them into the other pages (`scripts/chrome.ts`), and the build into the manuals. The games, the talks themselves, `/sales/` and `/play/` keep their own |
 | Talks | The list in `public/presentations/`, and one folder for each talk |
 | Games | `public/cloud-master/`, `mail-detective/`, `work-dm/`, and the list in `public/games/` |
 | TenkaCloud in the browser, `/play/` | [`rust/crates/browser`](https://github.com/susumutomita/TenkaCloud/tree/main/rust/crates/browser) in TenkaCloud. After a release there, put its version and the SHA-256 of its `…-page.tar.gz` into `page` in `tenkacloud.json` |

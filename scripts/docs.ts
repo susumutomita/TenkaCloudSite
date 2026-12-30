@@ -10,6 +10,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { marked } from "marked";
+import { siteChrome } from "./locales";
 
 const GITHUB_REPO = "https://github.com/susumutomita/TenkaCloud";
 const SITE_ORIGIN = "https://tenkacloud.com";
@@ -124,19 +125,12 @@ export function readPage(
   return { slug, title, markdown };
 }
 
-const GITHUB_MARK = `<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4 0-.2-.01-.86-.01-1.56-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.15-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.09-1.78-.21-3.64-.91-3.64-4.04 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.34 7.34 0 0 1 8 3.98c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.14-1.87 3.83-3.65 4.04.29.26.54.75.54 1.51 0 1.09-.01 1.96-.01 2.23 0 .22.15.48.55.4A8.16 8.16 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>`;
-
-const BRAND_MARK = `<svg viewBox="0 0 120 120" width="1.05em" height="1.05em" aria-hidden="true" style="display:block;flex:none"><rect x="26" y="24" width="68" height="12" rx="6" fill="currentColor"></rect><path d="M26 90 L60 48 L94 90" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
-
 function docsUrl(slug: string | null, locale: Locale): string {
   const base = slug ? `/docs/${slug}/` : "/docs/";
   return locale === "ja" ? `${base}index.ja.html` : base;
 }
 
-const CHROME = {
-  ja: { home: "ホーム", homeHref: "/index.ja.html", docsHome: "Docs ホーム" },
-  en: { home: "Home", homeHref: "/?lang=en", docsHome: "Docs home" },
-} as const;
+const HOME_LINK = { ja: "Docs ホーム", en: "Docs home" } as const;
 
 /** The sections of the menu, with the pages in one language. */
 type Menu = readonly { readonly title: string; readonly pages: readonly Page[] }[];
@@ -157,7 +151,7 @@ function sidebar(menu: Menu, current: string | null, locale: Locale): string {
         `<section><h5>${escapeHtml(title)}</h5><ul>\n${links(pages, locale, current)}\n</ul></section>`,
     )
     .join("\n");
-  return `<aside class="docs-nav"><a class="docs-home-link" href="${docsUrl(null, locale)}">${CHROME[locale].docsHome}</a>\n${sections}\n</aside>`;
+  return `<aside class="docs-nav"><a class="docs-home-link" href="${docsUrl(null, locale)}">${HOME_LINK[locale]}</a>\n${sections}\n</aside>`;
 }
 
 function shell(args: {
@@ -167,7 +161,6 @@ function shell(args: {
   article: string;
   locale: Locale;
 }): string {
-  const chrome = CHROME[args.locale];
   const jaUrl = docsUrl(args.slug, "ja");
   const enUrl = docsUrl(args.slug, "en");
   return `<!doctype html>
@@ -182,34 +175,18 @@ function shell(args: {
 <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${enUrl}" />
 <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${enUrl}" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<!-- site styles --><!-- /site styles -->
 <link rel="stylesheet" href="/styles/docs.css" />
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="${chrome.homeHref}">${BRAND_MARK}TenkaCloud <span class="brand-docs">Docs</span></a>
-    <div class="top-right">
-      <span class="top-links"><a href="${chrome.homeHref}">← ${chrome.home}</a></span>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <a class="lang${args.locale === "ja" ? " on" : ""}" href="${jaUrl}" hreflang="ja"${args.locale === "ja" ? ' aria-current="page"' : ""}>日本語</a>
-        <a class="lang${args.locale === "en" ? " on" : ""}" href="${enUrl}" hreflang="en"${args.locale === "en" ? ' aria-current="page"' : ""}>English</a>
-      </div>
-      <a class="github-mark" href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${GITHUB_MARK}</a>
-    </div>
-  </div>
-</header>
+<!-- site header --><!-- /site header -->
 <div class="wrap docs-grid">
 ${sidebar(args.menu, args.slug, args.locale)}
 <main class="doc">
 ${args.article}
 </main>
 </div>
-<footer class="docs-footer">
-  <div class="wrap">© 2026 TenkaCloud · Apache License 2.0 · <a href="${docsUrl(null, args.locale)}">${chrome.docsHome}</a> · <a href="${chrome.homeHref}">${chrome.home}</a></div>
-</footer>
+<!-- site footer --><!-- /site footer -->
 </body>
 </html>
 `;
@@ -247,9 +224,10 @@ export async function renderDocs(checkout: string, output: string): Promise<void
   const write = (slug: string, locale: Locale, html: string) => {
     const path = join(output, slug, locale === "ja" ? "index.ja.html" : "index.html");
     mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, html);
+    writeFileSync(path, dress(html));
   };
   cpSync(join(source, "assets"), join(output, "assets"), { recursive: true });
+  const dress = siteChrome();
   for (const locale of LOCALES) {
     const menu = sections.map(({ title, pages }) => ({
       title: title[locale],
