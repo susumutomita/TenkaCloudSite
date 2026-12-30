@@ -159,8 +159,6 @@ p { margin: 0; }
   font-weight: 700;
   color: var(--ink-2);
 }
-.hero .hero-secondary a { color: #0066cc; text-decoration: none; }
-.hero .hero-secondary a:hover { text-decoration: underline; }
 .hero .hero-trust {
   margin: 10px 0 0;
   font-size: 12.5px;

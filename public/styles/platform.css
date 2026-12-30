@@ -56,12 +56,14 @@
 .platform-landing .hero .platform-primary { background: #fff; color: #0753b3; padding: 16px 28px; font-size: 15px; }
 .platform-landing .hero .platform-primary:hover { background: #e9f1ff; }
 .platform-hero-actions { position: relative; z-index: 2; display: flex; margin-bottom: 38px; }
-.platform-landing .hero .platform-muted, .platform-hero-actions > a:not(.platform-primary), .platform-landing .hero-secondary a, .platform-landing .hero-trust { color: #fff; }
+.platform-landing .hero .platform-muted, .platform-hero-actions > a:not(.platform-primary), .platform-landing .hero-trust { color: #fff; }
 /* The row is always as tall as the install button, so nothing moves when the button appears. */
 .platform-landing .hero-secondary { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 44px; margin-top: 7px; font-size: 12px; }
 .platform-install { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
 .platform-install:hover { background: rgba(255,255,255,.14); }
 .platform-install[aria-disabled="true"] { cursor: wait; }
+/* No empty line where the browser does not offer to install. */
+.platform-landing .hero-secondary:has(> #install-app[hidden]):has(> #install-app-status:empty) { min-height: 0; margin-top: 0; }
 #install-app-status { color: #fff; }
 /* Keep the empty live region out of the row without hiding it from assistive technology. */
 #install-app-status:empty { position: absolute; }

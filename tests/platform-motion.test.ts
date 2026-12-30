@@ -168,9 +168,10 @@ describe("team-specific practice is visible before individual incident examples"
         `./docs/manual/problem-author/${locale === "en" ? "" : "index.ja.html"}`,
       );
       expect(section?.querySelectorAll("button,form")).toHaveLength(0);
-      expect(doc.querySelector(".hero-secondary a")?.getAttribute("href")).toBe(
-        "https://youtu.be/k3087kMJmgI",
-      );
+      expect([...doc.querySelectorAll('a[href="https://youtu.be/k3087kMJmgI"]')]).toEqual([
+        doc.querySelector(".platform-film a"),
+      ]);
+      expect(doc.querySelector(".hero-secondary #install-app")?.hasAttribute("hidden")).toBe(true);
       expect(doc.querySelector('a[href*="/sales/"]')).toBeNull();
       expect(doc.querySelector(".platform-film a")?.textContent).toMatch(
         locale === "ja" ? /YouTube で見る/ : /Watch on YouTube/,
