@@ -4,14 +4,16 @@ import { JSDOM } from "jsdom";
 import { generateEnglishLanding, generatePricingPage } from "../scripts/locales";
 
 const read = (file: string) => readFileSync(new URL(`../public/${file}`, import.meta.url), "utf8");
-
-function setup(reduced = false) {
-  const dom = new JSDOM(read("index.ja.html"), { runScripts: "outside-only" });
+function setup(reduced = false, rejected = false) {
+  const dom = new JSDOM(read("index.ja.html"), {
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+  });
   const { window } = dom;
   let observe: (entries: { target: Element; isIntersecting: boolean }[]) => void = () => {
     /* The observer is assigned during module setup. */
   };
-  const watched = new Set<Element>();
+  let disconnected = false;
   Object.defineProperty(window, "matchMedia", {
     value: () => ({
       matches: reduced,
@@ -25,53 +27,107 @@ function setup(reduced = false) {
       constructor(callback: typeof observe) {
         observe = callback;
       }
-      observe(section: Element) {
-        watched.add(section);
+      observe() {
+        /* Visibility is explicitly driven by the test. */
       }
-      unobserve(section: Element) {
-        watched.delete(section);
+      disconnect() {
+        disconnected = true;
       }
     },
   });
+  const playing = new Set<Element>();
+  window.HTMLMediaElement.prototype.play = function () {
+    if (rejected) return Promise.reject(new Error("autoplay unavailable"));
+    playing.add(this);
+    return Promise.resolve();
+  };
+  window.HTMLMediaElement.prototype.pause = function () {
+    playing.delete(this);
+  };
+  // The gallery script marks the one entry whose ambient video may play.
+  window.eval(read("entry-scenes.js"));
   window.eval(read("platform-motion.js"));
-  return { window, watched, observe };
+  const videos = [
+    ...window.document.querySelectorAll<HTMLVideoElement>("video[data-ambient-video]"),
+  ];
+  observe(videos.map((target) => ({ target, isIntersecting: true })));
+  const toggle = window.document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+  return {
+    dom,
+    window,
+    videos,
+    playing,
+    toggle,
+    observe,
+    disconnected: () => disconnected,
+  };
 }
 
-describe("LP motion", () => {
-  it("lets each section arrive once, when it is first seen", () => {
-    const { window, watched, observe } = setup();
-    expect(window.document.documentElement.dataset.motion).toBe("running");
-    const [first, second] = [...watched] as HTMLElement[];
-    if (!first || !second) throw new Error("The page has no sections");
-    observe([
-      { target: first, isIntersecting: true },
-      { target: second, isIntersecting: false },
-    ]);
-    expect([first.dataset.motionSeen, second.dataset.motionSeen]).toEqual(["true", undefined]);
-    expect([watched.has(first), watched.has(second)]).toEqual([false, true]);
-    window.close();
+describe("LP motion controls", () => {
+  it("plays visible footage, pauses every ambient video and resumes on request", () => {
+    const page = setup();
+    expect(page.playing.size).toBeGreaterThan(0);
+    page.toggle?.click();
+    expect(page.playing.size).toBe(0);
+    expect(page.window.document.documentElement.dataset.motion).toBe("paused");
+    page.toggle?.click();
+    expect(page.playing.size).toBeGreaterThan(0);
+    page.dom.window.close();
   });
-  it("stays still for a reader who prefers reduced motion", () => {
-    const { window } = setup(true);
-    expect(window.document.documentElement.dataset.motion).toBe("reduced");
-    window.close();
+  it("starts reduced-motion with posters", () => {
+    const page = setup(true);
+    expect(page.playing.size).toBe(0);
+    expect(page.videos.every((video) => video.hasAttribute("poster"))).toBe(true);
+    page.toggle?.click();
+    expect(page.playing.size).toBeGreaterThan(0);
+    page.dom.window.close();
+  });
+  it("stops offscreen work and cleans observers on exit", () => {
+    const page = setup();
+    page.observe(page.videos.map((target) => ({ target, isIntersecting: false })));
+    expect(page.playing.size).toBe(0);
+    page.window.dispatchEvent(new page.window.PageTransitionEvent("pagehide"));
+    expect(page.disconnected()).toBe(true);
+    page.dom.window.close();
+  });
+  it("retains posters and usable links when autoplay is rejected", async () => {
+    const page = setup(false, true);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(page.playing.size).toBe(0);
+    expect(page.videos[0]?.dataset.playback).toBe("poster");
+    expect(
+      page.window.document
+        .querySelector("#how-it-works .platform-entry-media")
+        ?.getAttribute("href"),
+    ).toContain("TenkaCloudSimulator");
+    page.dom.window.close();
   });
 });
 
-describe("the film and separate pricing", () => {
+describe("visual entries and separate pricing", () => {
   it("preserves the local-language copy through repeated nested-span generation", () => {
     expect(generateEnglishLanding()).toBe(read("index.html"));
     expect(generateEnglishLanding()).toBe(generateEnglishLanding());
     const doc = new JSDOM(read("index.ja.html")).window.document;
     expect(doc.querySelectorAll("h1 .motion-line")).toHaveLength(2);
-    expect(doc.querySelector("h1")?.textContent?.match(/トラブル/g)).toHaveLength(1);
+    expect(doc.querySelector("h1")?.textContent?.match(/セキュリティ/g)).toHaveLength(1);
   });
   for (const locale of ["ja", "en"] as const) {
     const suffix = locale === "en" ? ".en" : "";
-    it(`${locale} shows no recording but the film, and keeps the service terms on the separate page`, () => {
+    it(`${locale} keeps real screens, accessible names and full original service terms on the separate page`, () => {
       const name = locale === "ja" ? "index.ja.html" : "index.html";
       const doc = new JSDOM(read(name)).window.document;
-      expect(doc.querySelectorAll("video")).toHaveLength(1);
+      expect(
+        doc.querySelectorAll(
+          "#how-it-works .platform-entry-media video[muted][playsinline][poster]",
+        ),
+      ).toHaveLength(2);
+      for (const media of doc.querySelectorAll(".platform-entry-media")) {
+        expect(
+          doc.getElementById(media.getAttribute("aria-labelledby") ?? "")?.textContent,
+        ).toBeTruthy();
+      }
       expect(
         doc.querySelector(".platform-film video[controls] source")?.getAttribute("src"),
       ).toContain("tenkacloud-60s.mp4?v=");
@@ -92,14 +148,14 @@ describe("the film and separate pricing", () => {
   }
 });
 
-describe("what a company gains", () => {
+describe("team-specific practice is visible before individual incident examples", () => {
   for (const locale of ["ja", "en"] as const) {
     it(`${locale} labels the authoring example and links to the real author guide`, () => {
       const doc = new JSDOM(read(locale === "ja" ? "index.ja.html" : "index.html")).window.document;
+      const sections = [...doc.querySelectorAll("main > section")].map((section) => section.id);
+      expect(sections.indexOf("custom-problems")).toBeLessThan(sections.indexOf("why"));
       const section = doc.getElementById("custom-problems");
-      expect(section?.querySelector("h2")?.textContent).toMatch(
-        /自社で起きた障害|your own incidents/,
-      );
+      expect(section?.querySelector("h2")?.textContent).toMatch(/オリジナル問題|Create your own/);
       expect(section?.querySelector("figcaption")?.textContent).toMatch(
         /オリジナル問題の活用例|Ways to use your own problems/,
       );
@@ -107,15 +163,11 @@ describe("what a company gains", () => {
       expect(section?.textContent).toMatch(/インシデント訓練|Incident response training/);
       expect(section?.textContent).toMatch(/オンボーディング|Onboarding new members/);
       expect(section?.textContent).toMatch(/企業ポリシー|company policy/);
+      expect(section?.textContent).toMatch(/デプロイと撤収|deploy and tear down/);
       expect(section?.querySelector("a")?.getAttribute("href")).toBe(
         `./docs/manual/problem-author/${locale === "en" ? "" : "index.ja.html"}`,
       );
       expect(section?.querySelectorAll("button,form")).toHaveLength(0);
-      const event = doc.getElementById("how-it-works");
-      expect(event?.querySelectorAll("dt")).toHaveLength(3);
-      expect(event?.querySelector("a")?.getAttribute("href")).toBe(
-        `/docs/operate/run-an-event/${locale === "en" ? "" : "index.ja.html"}`,
-      );
       expect(doc.querySelector(".hero-secondary a")?.getAttribute("href")).toBe(
         "https://youtu.be/k3087kMJmgI",
       );

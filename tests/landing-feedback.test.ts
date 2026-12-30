@@ -1,12 +1,23 @@
 import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { JSDOM } from "jsdom";
+import { type DOMWindow, JSDOM } from "jsdom";
 import { assetVersion } from "../scripts/stamp";
 
 const read = (name: string) => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
 
-describe("clear first impressions", () => {
+function assertClickTargets(window: DOMWindow, gallery: Element) {
+  for (const panel of gallery.querySelectorAll<HTMLElement>("[data-entry-panel]")) {
+    const current = panel.hasAttribute("data-entry-current");
+    expect(window.getComputedStyle(panel).pointerEvents).toBe(current ? "auto" : "none");
+    if (!current) continue;
+    const anchor = panel.querySelector("a");
+    if (!anchor) throw new Error("Current exercise screen must have a usable link");
+    expect(window.getComputedStyle(anchor).pointerEvents).toBe("auto");
+  }
+}
+
+describe("clickable exercise scenes and clear first impressions", () => {
   it("keeps the video id in every YouTube link", () => {
     for (const name of ["index.ja.html", "index.html"]) {
       const doc = new JSDOM(read(name)).window.document;
@@ -19,11 +30,35 @@ describe("clear first impressions", () => {
     }
   });
 
+  it("never lets hidden-until-found panels intercept a selected link", () => {
+    const dom = new JSDOM(read("index.ja.html"), { runScripts: "outside-only" });
+    const { window } = dom;
+    const style = window.document.createElement("style");
+    style.textContent = read("styles/platform.css");
+    window.document.head.append(style);
+    Object.defineProperty(window, "matchMedia", {
+      value: () => ({
+        matches: true,
+        addEventListener() {
+          /* Fixed reduced-motion fixture. */
+        },
+      }),
+    });
+    window.eval(read("entry-scenes.js"));
+    for (const gallery of window.document.querySelectorAll("[data-entry-gallery]")) {
+      for (const input of gallery.querySelectorAll<HTMLInputElement>("input")) {
+        input.checked = true;
+        input.dispatchEvent(new window.Event("change"));
+        assertClickTargets(window, gallery);
+      }
+    }
+    window.close();
+  });
   for (const name of ["index.ja.html", "index.html"]) {
     it(`${name} leads with the real film, and leaves only a pricing link`, () => {
       const doc = new JSDOM(read(name)).window.document;
       const sections = [...doc.querySelectorAll("main > section")].map((e) => e.id);
-      expect(sections).toEqual(["platform", "film", "how-it-works", "custom-problems", ""]);
+      expect(sections.slice(0, 3)).toEqual(["platform", "film", "how-it-works"]);
       for (const id of ["first-exercise", "environments", "use-cases"])
         expect(doc.getElementById(id), id).toBeNull();
       expect(doc.querySelector(".nav-links")?.textContent).not.toMatch(/活用例|Use cases/);
@@ -49,9 +84,10 @@ it("keeps every primary English heading translated after copy changes", () => {
   const doc = new JSDOM(read("index.html")).window.document;
   for (const selector of [
     ".hero h1",
+    "#practice-question-title",
     "#film-title",
     "#workflow-title",
-    "#custom-title",
+    "#why h2",
     ".platform-final h2",
   ]) {
     const heading = doc.querySelector(selector)?.textContent;
@@ -205,7 +241,7 @@ it("removes the unused workflow promotion in both locales", () => {
       "games/",
     );
     expect(doc.querySelector(".platform-final h2")?.textContent).toContain(
-      name === "index.ja.html" ? "3 分のゲームから" : "three-minute game",
+      name === "index.ja.html" ? "本番で試せないことを" : "Practice what you can’t",
     );
   }
 });

@@ -179,13 +179,15 @@ describe("the front page, the prices and the games, in both languages", () => {
     }
   });
 
-  test("the primary button opens Hello World and the menu opens the games", () => {
+  test("the primary button opens Hello World and the competition link keeps the chooser", () => {
     for (const path of ["index.ja.html", "index.html"]) {
       const document = page(path);
       const { lang } = document.documentElement;
       expect(document.querySelector('[data-i18n="platform.primary"]')?.getAttribute("href")).toBe(
         `/play/?play=hello-world&lang=${lang}`,
       );
+      const demos = document.querySelectorAll('[data-i18n="platform.demoLink"]');
+      expect([...demos].map((demo) => demo.getAttribute("href"))).toEqual([`/play/?lang=${lang}`]);
       expect(document.querySelector('[data-i18n="nav.games"]')?.getAttribute("href")).toBe(
         lang === "ja" ? "./games/index.ja.html" : "./games/",
       );

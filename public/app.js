@@ -141,6 +141,8 @@
       "nav.contact": "お問い合わせ",
       "nav.github": "GitHub",
 
+      "motion.pause": "動きを止める",
+      "motion.play": "動きを再生",
       "platform.youtube": "YouTube で見る ↗",
       "platform.filmEyebrow": "1分で見る",
       "platform.filmTitle":
@@ -148,22 +150,17 @@
       "platform.filmNote": "ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。",
       "platform.pricingHref": "./pricing.html",
       "pricingPage.title": "料金と提供範囲",
-      "flow.guide": "大会の開き方を見る →",
-      "flow.guideHref": "/docs/operate/run-an-event/index.ja.html",
-      "flow.sheet": "TenkaCloud がすること",
-      "flow.setupLabel": "環境の用意",
-      "flow.setup": "チームごとに、問題の環境を作ります。",
-      "flow.scoreLabel": "採点と順位",
-      "flow.cleanLabel": "片づけ",
-      "flow.clean": "終わったら、作った環境をまとめて消せます。",
-      "flow.lead": "問題とチームを選んで始めます。手間のかかる作業は TenkaCloud が受け持ちます。",
+      "flow.lead":
+        "主催者が問題とチームを用意し、参加者は環境を操作して回答。採点結果を確認しながら演習を進められます。",
+      "platform.filmLead":
+        '<span class="copy-phrase">参加者・主催者の画面と、</span><span class="copy-phrase">Simulatorの使い方を紹介します。</span>',
       "pricingPage.lead": "OSS本体は無料。演習の構築や当日運営を任せたい方へ。",
       "pricingPage.compare": "プランを比較する ↓",
       "pricingPage.scope": "支援内容を確認する ↓",
-      "platform.customTitle":
-        '<span class="copy-phrase">自社で起きた</span><span class="copy-phrase">障害を</span><span class="copy-phrase">練習問題に</span><span class="copy-phrase">できる。</span>',
+      "platform.customTitle": "オリジナル問題を<br>作れます。",
       "platform.customBody":
-        "自社のサービスに合わせて、問題文、ヒント、正解を書けます。チームは、いつもの構成で練習できます。",
+        "問題文・ヒント・正解を用意し、チームで挑戦。回答・採点・ランキングを使って、競技形式で実践的に学べます。",
+      "platform.customOps": "対応する問題環境のデプロイと撤収も、主催者画面から実行できます。",
       "platform.customExample": "オリジナル問題の活用例",
       "platform.customTopic": "自社のサービスを題材に",
       "platform.customSituationLabel": "インシデント訓練",
@@ -175,16 +172,25 @@
       "platform.customGuide": "問題の作り方を見る →",
       "platform.eyebrow": "TenkaCloud / OSS の演習・競技プラットフォーム",
       "platform.h1a":
-        '<span class="motion-line">クラウドの</span><span class="motion-line">トラブルを</span>',
-      "platform.h1b": "起きる前に<wbr>練習する。",
+        '<span class="motion-line">クラウドと</span><span class="motion-line">セキュリティを</span>',
+      "platform.h1b": "実践で学ぶ。",
       "platform.definition":
-        "攻撃を受けるネットショップを守る。サーバーを動かし続ける。うまくいったかは、得点で分かります。一人でも、チーム対抗でも。無料で使えるオープンソースです。",
+        "自分たちの問題で、環境を動かして学ぶ OSS 基盤。演習の開催から回答・採点まで、ひとつにつながります。",
       "platform.primary": "ブラウザで遊んでみる →",
-      "platform.primaryNote": "登録もインストールも要りません。",
+      "platform.primaryNote":
+        "登録もインストールも要りません。大会がまるごと、ブラウザの中で動きます。",
       "platform.brewTitle": "Mac なら、すぐ入ります。",
       "platform.brewCopy": "コピー",
       "platform.brewNote":
         "Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。",
+      "platform.questionEyebrow": "たとえば、情報漏えい。",
+      "platform.questionLead":
+        "情報漏えいも、クラウドの構築・運用も。さまざまな課題を手を動かして学べます。",
+      "platform.whyEyebrow": "なぜ、実践なのか",
+      "platform.whyTitle":
+        '<span class="copy-phrase">クラウドの設定変更を</span><span class="copy-phrase">本番の前に練習する。</span>',
+      "platform.whyLead":
+        "セキュリティは必要。でも何から始めればいい？ 経験者は少なく、頼るには費用もかかる。教科書で学んだことを安全な演習の中で試し、結果から学び直せる場所が必要です。",
       "platform.chooseStep": "問題に挑む",
       "platform.chooseStepBody":
         "主催者が、受講者と目的に合う問題を選びます。基礎ゲーム、Challenge、Battle で学び方を変えられます。",
@@ -195,9 +201,21 @@
       "platform.feedbackStepBody":
         "回答やチェックポイントを提出し、採点・ヒント・得点の変化を振り返ります。もう一度試すことで、理解を確かめます。",
       "flow.title":
-        '<span class="copy-phrase">準備に追われずに、</span><span class="copy-phrase">社内の演習を</span><span class="copy-phrase">開ける。</span>',
-      "flow.score": "回答をその場で採点し、順位表に出します。",
+        '<span class="copy-phrase">演習を開催し、</span><span class="copy-phrase">回答・得点を管理。</span>',
+      "flow.legend": "演習の流れを見る",
+      "flow.practice": "02 環境で挑戦",
+      "flow.score": "03 回答・採点",
+      "flow.practiceTitle": "クラウドの操作を<br>自分のPCで。",
+      "flow.practiceBody":
+        "TenkaCloud Simulatorなら、対応するAPIやコンソールを実AWSへ接続せずに操作できます。作る、試す、結果を確かめる。失敗しても、もう一度。",
+      "flow.practiceMeta": "Simulator単体 / ローカル環境",
+      "flow.practiceLink": "Simulatorを見る →",
+      "flow.scoreTitle": "答えて、確かめる。<br>次の挑戦へ。",
+      "flow.scoreBody":
+        "回答を提出すると採点結果が返り、得点に反映。主催者も結果を確認し、研修や競技を進められます。",
+      "flow.scoreMeta": "参加者・主催者 / 回答と結果",
       "platform.tryEyebrow": "最初の一歩",
+      "platform.demoLink": "大会を始める →",
       "platform.feeNote":
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
       "platform.supportEyebrow": "始め方と費用",
@@ -206,9 +224,12 @@
       "platform.pricingLink": "料金と提供範囲を見る ↗",
       "platform.commercialSummary": "運営代行の提供範囲・料金・問い合わせ",
       "platform.finalTitle":
-        '<span class="copy-phrase">まずは、</span><span class="copy-phrase">3 分のゲームから。</span>',
-      "platform.finalBody": "登録もインストールも要りません。",
-      "platform.finalLink": "ゲームを選ぶ →",
+        '<span class="copy-phrase">本番で試せないことを</span><span class="copy-phrase">演習で学ぼう。</span>',
+      "platform.finalBody":
+        "Simulatorや実環境で、クラウドの構築・設定・トラブル対応を練習。自社のサービスに合わせた演習も作れます。",
+      "platform.finalLink": "ゲームで基礎から始める →",
+      "hero.h1a": "ニュースで聞く情報漏えい、",
+      "hero.h1b": "どうやって起こるの？",
       "hero.tagline": "3分で体験する、セキュリティインシデント。",
       "nav.homeHref": "./index.ja.html",
       "nav.skip": "本文へ移動",
@@ -266,6 +287,7 @@
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
       "mailGame.href": "./games/index.ja.html",
+      "play.href": "/play/?lang=ja",
       "play.helloWorldHref": "/play/?play=hello-world&lang=ja",
       "play.cryptoBattleHref": "/play/?play=crypto-battle&lang=ja",
 
@@ -361,7 +383,7 @@
     },
     en: {
       "nav.product": "Product",
-      "nav.games": "Games",
+      "nav.games": "Learn through games",
       "nav.problems": "Problems",
       "nav.extend": "Author problems",
       "nav.docs": "Docs",
@@ -372,6 +394,8 @@
       "nav.contact": "Contact",
       "nav.github": "GitHub",
 
+      "motion.pause": "Pause motion",
+      "motion.play": "Play motion",
       "platform.youtube": "Watch on YouTube ↗",
       "platform.filmEyebrow": "Watch in one minute",
       "platform.filmTitle":
@@ -380,23 +404,19 @@
         "Recorded in a local environment. The video has Japanese titles, music and sound effects.",
       "platform.pricingHref": "./pricing.en.html",
       "pricingPage.title": "Pricing and service scope",
-      "flow.guide": "See how to run an event →",
-      "flow.guideHref": "/docs/operate/run-an-event/",
-      "flow.sheet": "What TenkaCloud does for you",
-      "flow.setupLabel": "Setup",
-      "flow.setup": "Creates an environment for each team.",
-      "flow.scoreLabel": "Scoring and ranking",
-      "flow.cleanLabel": "Cleanup",
-      "flow.clean": "Removes all environments when you say so.",
-      "flow.lead": "Pick the problems and the teams, and start. TenkaCloud does the heavy lifting.",
+      "flow.lead":
+        "Hosts prepare problems and teams. Participants work in an exercise environment and submit answers, then check the grading results.",
+      "platform.filmLead":
+        "See how participants join, how hosts run exercises, and where Simulator fits.",
       "pricingPage.lead":
         "The open-source platform is free. These services help you set up and run exercises.",
       "pricingPage.compare": "Compare plans ↓",
       "pricingPage.scope": "Explore service scope ↓",
-      "platform.customTitle":
-        '<span class="copy-phrase">Turn your own incidents</span><span class="copy-phrase">into exercises.</span>',
+      "platform.customTitle": "Create your own<br>problems.",
       "platform.customBody":
-        "Write the story, the hints and the answer around your own services. Your team practices on the setup it really runs.",
+        "Write the brief, hints and answers, then challenge your team. Answers, grading and rankings turn the exercise into a hands-on competition.",
+      "platform.customOps":
+        "Hosts can also deploy and tear down supported problem environments from the admin console.",
       "platform.customExample": "Ways to use your own problems",
       "platform.customTopic": "Built around your own services",
       "platform.customSituationLabel": "Incident response training",
@@ -410,16 +430,25 @@
         "Check configurations and decisions against internal rules as you solve problems.",
       "platform.customGuide": "See how to write a problem →",
       "platform.eyebrow": "TenkaCloud / Open-source practice and competition platform",
-      "platform.h1a": '<span class="motion-line">Practice cloud trouble</span>',
-      "platform.h1b": "before it happens to you.",
+      "platform.h1a": '<span class="motion-line">Cloud and security,</span>',
+      "platform.h1b": "learned by doing.",
       "platform.definition":
-        "Defend an online shop under attack. Keep a server running. Your score tells you whether it worked. Alone or team against team, with free and open-source software.",
+        "An open-source platform for hands-on cloud and security learning. Bring your own problems, run an exercise, and see participants’ answers and scores.",
       "platform.primary": "Play in your browser →",
-      "platform.primaryNote": "No account, nothing to install.",
+      "platform.primaryNote":
+        "No account and no installation. A whole competition runs inside your browser.",
       "platform.brewTitle": "On a Mac, it installs in one line.",
       "platform.brewCopy": "Copy",
       "platform.brewNote":
         "Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.",
+      "platform.questionEyebrow": "For example: a data leak.",
+      "platform.questionLead":
+        "From data leaks to cloud infrastructure and operations: learn by working through real tasks.",
+      "platform.whyEyebrow": "Why hands-on practice",
+      "platform.whyTitle":
+        '<span class="copy-phrase">Practice configuration changes</span><span class="copy-phrase">before production.</span>',
+      "platform.whyLead":
+        "Security matters. But where do you start? Experienced people are scarce and costly. Put textbook knowledge to work in a safe exercise, see what happens, and learn from the result.",
       "platform.chooseStep": "Choose a problem",
       "platform.chooseStepBody":
         "Organizers choose problems for their learners and goals: basic games, Challenges or Battles.",
@@ -430,9 +459,21 @@
       "platform.feedbackStepBody":
         "Submit answers or checkpoints, then review scoring, hints and score changes. Try again to check your understanding.",
       "flow.title":
-        '<span class="copy-phrase">Run a training day</span><span class="copy-phrase">without building one.</span>',
-      "flow.score": "Checks each answer right away and shows the ranking.",
+        '<span class="copy-phrase">Run an exercise.</span><span class="copy-phrase">Track answers and scores.</span>',
+      "flow.legend": "Explore the exercise workflow",
+      "flow.practice": "02 Practice",
+      "flow.score": "03 Submit & score",
+      "flow.practiceTitle": "Practice cloud operations.<br>On your own computer.",
+      "flow.practiceBody":
+        "TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.",
+      "flow.practiceMeta": "STANDALONE SIMULATOR / LOCAL ENVIRONMENT",
+      "flow.practiceLink": "Explore Simulator →",
+      "flow.scoreTitle": "Submit. Check the result.<br>Take the next challenge.",
+      "flow.scoreBody":
+        "Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.",
+      "flow.scoreMeta": "PARTICIPANT & HOST / ANSWERS AND RESULTS",
       "platform.tryEyebrow": "Start here",
+      "platform.demoLink": "Start a competition →",
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
       "platform.supportEyebrow": "Getting started and costs",
@@ -442,9 +483,12 @@
       "platform.pricingLink": "Pricing and scope ↗",
       "platform.commercialSummary": "Operated-event scope, pricing and contact",
       "platform.finalTitle":
-        '<span class="copy-phrase">Start with</span><span class="copy-phrase">a three-minute game.</span>',
-      "platform.finalBody": "No account, nothing to install.",
-      "platform.finalLink": "Choose a game →",
+        '<span class="copy-phrase">Practice what you can’t</span><span class="copy-phrase">try in production.</span>',
+      "platform.finalBody":
+        "Practice cloud setup, configuration and troubleshooting with supported Simulator or real-environment problems. Create exercises around your own services, too.",
+      "platform.finalLink": "Start with the learning games →",
+      "hero.h1a": "Data breaches make the news. ",
+      "hero.h1b": "How do they happen?",
       "hero.tagline": "Experience a security incident in three minutes.",
       "nav.homeHref": "./?lang=en",
       "nav.skip": "Skip to content",
@@ -502,6 +546,7 @@
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
       "mailGame.href": "./games/",
+      "play.href": "/play/?lang=en",
       "play.helloWorldHref": "/play/?play=hello-world&lang=en",
       "play.cryptoBattleHref": "/play/?play=crypto-battle&lang=en",
 
