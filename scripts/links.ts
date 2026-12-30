@@ -51,17 +51,28 @@ export function htmlFiles(root: string): string[] {
     .sort();
 }
 
+function missingProblem(path: string, query: URLSearchParams, ids?: ReadonlySet<string>): boolean {
+  if (!ids || !["/play/", "/play", "/play/index.html"].includes(path)) return false;
+  return query.getAll("play").some((id) => !ids.has(id));
+}
+
 /**
  * The addresses in the pages below `root` that lead nowhere inside the site.
  * `elsewhere` names the parts that this folder does not hold.
  */
-export function brokenLinks(root: string, elsewhere: readonly string[] = []): string[] {
+export function brokenLinks(
+  root: string,
+  elsewhere: readonly string[] = [],
+  playableIds?: ReadonlySet<string>,
+): string[] {
   const pages = new Map(htmlFiles(root).map((path) => [path, readHtml(join(root, path))]));
   const leadsNowhere = (page: string, link: string) => {
     if (/^(?:data|mailto|javascript|blob):/.test(link)) return false;
     const url = new URL(link, `${SITE}/${page}`);
     const path = decodeURIComponent(url.pathname);
-    if (url.origin !== SITE || elsewhere.some((part) => path.startsWith(part))) return false;
+    if (url.origin !== SITE) return false;
+    if (missingProblem(path, url.searchParams, playableIds)) return true;
+    if (elsewhere.some((part) => path.startsWith(part))) return false;
     const file = fileFor(root, path);
     if (!file) return true;
     const section = decodeURIComponent(url.hash.slice(1));
