@@ -208,7 +208,7 @@ ${args.article}
 </main>
 </div>
 <footer class="docs-footer">
-  <div class="wrap">© 2026 合同会社BULL · TenkaCloud · Apache License 2.0 · <a href="${docsUrl(null, args.locale)}">${chrome.docsHome}</a> · <a href="${chrome.homeHref}">${chrome.home}</a></div>
+  <div class="wrap">© 2026 TenkaCloud · Apache License 2.0 · <a href="${docsUrl(null, args.locale)}">${chrome.docsHome}</a> · <a href="${chrome.homeHref}">${chrome.home}</a></div>
 </footer>
 </body>
 </html>
