@@ -33,6 +33,15 @@ test("the build reports links to a problem missing from the release", () => {
   ]);
 });
 
+test("no footer names the company", () => {
+  for (const path of htmlFiles(SITE)) {
+    const { document } = new JSDOM(readFileSync(join(SITE, path), "utf8")).window;
+    for (const footer of document.querySelectorAll("footer")) {
+      expect(footer.textContent, path).not.toContain("BULL");
+    }
+  }
+});
+
 test("no file is too large for Cloudflare Pages", () => {
   const large = readdirSync(SITE, { recursive: true, encoding: "utf8" }).filter(
     (path) => statSync(join(SITE, path)).size > 25 * 1024 * 1024,
