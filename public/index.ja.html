@@ -110,10 +110,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="./styles/chrome.css?v=a81149c56a" />
+<link rel="stylesheet" href="./styles/chrome.css?v=44d1f0ed9e" />
 <!-- /site styles -->
 <link rel="stylesheet" href="./styles/main.css?v=53b3f245a8" />
-<link rel="stylesheet" href="./styles/platform.css?v=5e8a14d02d" />
+<link rel="stylesheet" href="./styles/platform.css?v=04222e0eb2" />
 </head>
 <body class="platform-landing">
 <a class="landing-skip" href="#main-start" data-i18n="nav.skip">本文へ移動</a>
@@ -129,13 +129,13 @@
       TenkaCloud
     </a>
     <div class="nav-links">
-      <a href="#platform" data-i18n="nav.product">プロダクト</a>
+      <a class="wide-only" href="#platform" data-i18n="nav.product">プロダクト</a>
       <a href="./games/index.ja.html" data-i18n-href="mailGame.href" data-i18n="nav.games">ゲームで学ぶ</a>
       <a href="./docs/index.ja.html" data-i18n="nav.docs">ドキュメント</a>
       <a href="./pricing.html" data-i18n-href="platform.pricingHref" target="_blank" rel="noopener noreferrer" data-i18n="nav.pricing">料金</a>
       <a href="./presentations/" data-i18n="nav.presentations">発表資料</a>
       <a href="#contact" data-i18n="nav.contact">お問い合わせ</a>
-      <a href="https://github.com/susumutomita/TenkaCloud" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      <a class="wide-only" href="https://github.com/susumutomita/TenkaCloud" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
     </div>
     <div class="nav-right">
       <div class="lang-switch" role="group" aria-label="Language">
@@ -156,31 +156,35 @@
 <div class="wrap">
 <div class="hero-copy">
 <p id="main-start" tabindex="-1" class="hero-preview" data-i18n="platform.eyebrow">TenkaCloud / OSS の演習・競技プラットフォーム</p>
-<h1><span data-i18n="platform.h1a"><span class="motion-line">クラウドと</span><span class="motion-line">セキュリティを</span></span><em data-i18n="platform.h1b">実践で学ぶ。</em>
+<h1><span data-i18n="platform.h1a"><span class="motion-line">クラウドの</span><span class="motion-line">トラブルを</span></span><em data-i18n="platform.h1b">起きる前に<wbr>練習する。</em>
 </h1>
-<p class="sub" data-i18n="platform.definition">自分たちの問題で、環境を動かして学ぶ OSS 基盤。演習の開催から回答・採点まで、ひとつにつながります。</p>
+<p class="sub" data-i18n="platform.definition">攻撃を受けるネットショップを守る。サーバーを動かし続ける。うまくいったかは、得点で分かります。一人でも、チーム対抗でも。無料で使えるオープンソースです。</p>
 <div class="platform-hero-actions"><a class="platform-primary" href="/play/?play=hello-world&amp;lang=ja" data-i18n-href="play.helloWorldHref" data-cta="play" data-i18n="platform.primary">ブラウザで遊んでみる →</a>
-<p class="platform-muted" data-i18n="platform.primaryNote">登録もインストールも要りません。大会がまるごと、ブラウザの中で動きます。</p>
+<p class="platform-muted" data-i18n="platform.primaryNote">登録もインストールも要りません。</p>
 <div class="platform-brew" id="install"><p class="platform-brew-title" data-i18n="platform.brewTitle">Mac なら、すぐ入ります。</p>
 <div class="platform-brew-command"><pre id="brew-command">brew install susumutomita/tap/tenkacloud
 tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-target="brew-command" data-i18n="platform.brewCopy">コピー</button></div>
 <p class="platform-muted"><span data-i18n="platform.brewNote">Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。</span> <a href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="brew-guide">起動ガイドへ →</a></p></div>
 </div>
-<div class="platform-preview" aria-hidden="true"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none"></video></div><p class="hero-secondary"><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-cta="watch-60s"><span data-i18n="hero.cta_video">▶ 1分で見る</span></a>
+<p class="hero-secondary"><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-cta="watch-60s"><span data-i18n="hero.cta_video">▶ 1分で見る</span></a>
 <button type="button" id="install-app" class="platform-install" data-i18n="install.button" hidden>アプリとしてインストール</button><span id="install-app-status" role="status"></span></p></div></div></section>
 
-<section class="platform-section platform-film-section" id="film" aria-labelledby="film-title"><div class="wrap"><h2 id="film-title" data-i18n="platform.filmTitle"><span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span></h2><p class="platform-lead" data-i18n="platform.filmLead"><span class="copy-phrase">参加者・主催者の画面と、</span><span class="copy-phrase">Simulatorの使い方を紹介します。</span></p><figure class="platform-film"><video controls playsinline preload="none" poster="./assets/lp-motion/film.jpg" aria-labelledby="film-title"><source src="/videos/lp/tenkacloud-60s.mp4?v=54d2534496" type="video/mp4"></video><figcaption><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-i18n="platform.youtube">YouTube で見る ↗</a><span data-i18n="platform.filmNote">ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。</span></figcaption></figure></div></section>
-<section class="platform-section platform-workflow" id="how-it-works" data-entry-gallery aria-labelledby="workflow-title"><div class="wrap">
-<h2 id="workflow-title" data-i18n="flow.title"><span class="copy-phrase">演習を開催し、</span><span class="copy-phrase">回答・得点を管理。</span></h2><p class="platform-lead" data-i18n="flow.lead">主催者が問題とチームを用意し、参加者は環境を操作して回答。採点結果を確認しながら演習を進められます。</p>
-<div class="platform-entry-toolbar"><fieldset class="platform-entry-picker"><legend data-i18n="flow.legend">演習の流れを見る</legend><div class="platform-entry-options"><label><input type="radio" name="workflow-scene" value="0" checked><span data-i18n="flow.practice">01 環境で挑戦</span></label>
-<label><input type="radio" name="workflow-scene" value="1"><span data-i18n="flow.score">02 回答・採点</span></label>
-</div></fieldset><button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">動きを止める</span><span data-motion-play data-i18n="motion.play" hidden>動きを再生</span></button></div><div data-entry-stage><article data-entry-panel="0" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="https://github.com/susumutomita/TenkaCloudSimulator#readme" aria-labelledby="workflow-practice-title"><video data-ambient-video data-src="/assets/lp-motion/simulator.mp4?v=41f98ddb11" poster="./assets/lp-motion/simulator.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.practiceMeta">Simulator単体 / ローカル環境</p><h3 id="workflow-practice-title" data-i18n="flow.practiceTitle">クラウドの操作を<br>自分のPCで。</h3><p data-i18n="flow.practiceBody">TenkaCloud Simulatorなら、対応するAPIやコンソールを実AWSへ接続せずに操作できます。作る、試す、結果を確かめる。失敗しても、もう一度。</p><a href="https://github.com/susumutomita/TenkaCloudSimulator#readme" data-i18n="flow.practiceLink">Simulatorを見る →</a></div></div></article><article data-entry-panel="1" class="platform-workflow-panel"><div class="platform-entry-scene"><a class="platform-entry-media" href="/play/?lang=ja" data-i18n-href="play.href" aria-labelledby="workflow-score-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="flow.scoreMeta">参加者・主催者 / 回答と結果</p><h3 id="workflow-score-title" data-i18n="flow.scoreTitle">答えて、確かめる。<br>次の挑戦へ。</h3><p data-i18n="flow.scoreBody">回答を提出すると採点結果が返り、得点に反映。主催者も結果を確認し、研修や競技を進められます。</p><a href="/play/?lang=ja" data-i18n-href="play.href" data-cta="play" data-i18n="platform.demoLink">大会を始める →</a></div></div></article></div></div></section>
+<section class="platform-section platform-film-section" id="film" aria-labelledby="film-title"><div class="wrap"><h2 id="film-title" data-i18n="platform.filmTitle"><span class="copy-phrase">1分でわかる</span><span class="copy-phrase">TenkaCloud</span></h2><figure class="platform-film"><video controls playsinline preload="none" poster="./assets/lp-motion/film.jpg" aria-labelledby="film-title"><source src="/videos/lp/tenkacloud-60s.mp4?v=54d2534496" type="video/mp4"></video><figcaption><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-i18n="platform.youtube">YouTube で見る ↗</a><span data-i18n="platform.filmNote">ローカル環境で収録した操作画面です。動画は音楽と効果音付きです。</span></figcaption></figure></div></section>
+<section class="platform-section platform-workflow" id="how-it-works" aria-labelledby="workflow-title">
+<div class="wrap platform-custom-layout">
+<div><h2 id="workflow-title" data-i18n="flow.title"><span class="copy-phrase">準備に追われずに、</span><span class="copy-phrase">社内の演習を</span><span class="copy-phrase">開ける。</span></h2>
+<p class="platform-lead" data-i18n="flow.lead">問題とチームを選んで始めます。手間のかかる作業は TenkaCloud が受け持ちます。</p>
+<a href="/docs/operate/run-an-event/index.ja.html" data-i18n-href="flow.guideHref" data-i18n="flow.guide">大会の開き方を見る →</a></div>
+<figure class="platform-problem-sheet"><figcaption data-i18n="flow.sheet">TenkaCloud がすること</figcaption>
+<dl><div><dt data-i18n="flow.setupLabel">環境の用意</dt><dd data-i18n="flow.setup">チームごとに、問題の環境を作ります。</dd></div>
+<div><dt data-i18n="flow.scoreLabel">採点と順位</dt><dd data-i18n="flow.score">回答をその場で採点し、順位表に出します。</dd></div>
+<div><dt data-i18n="flow.cleanLabel">片づけ</dt><dd data-i18n="flow.clean">終わったら、作った環境をまとめて消せます。</dd></div></dl>
+</figure></div></section>
 
 <section class="platform-section platform-custom" id="custom-problems" aria-labelledby="custom-title">
 <div class="wrap platform-custom-layout">
-<div><h2 id="custom-title" data-i18n="platform.customTitle">オリジナル問題を<br>作れます。</h2>
-<p class="platform-lead" data-i18n="platform.customBody">問題文・ヒント・正解を用意し、チームで挑戦。回答・採点・ランキングを使って、競技形式で実践的に学べます。</p>
-<p class="platform-custom-operations" data-i18n="platform.customOps">対応する問題環境のデプロイと撤収も、主催者画面から実行できます。</p>
+<div><h2 id="custom-title" data-i18n="platform.customTitle"><span class="copy-phrase">自社で起きた</span><span class="copy-phrase">障害を</span><span class="copy-phrase">練習問題に</span><span class="copy-phrase">できる。</span></h2>
+<p class="platform-lead" data-i18n="platform.customBody">自社のサービスに合わせて、問題文、ヒント、正解を書けます。チームは、いつもの構成で練習できます。</p>
 <a href="./docs/manual/problem-author/index.ja.html" data-i18n-href="extend.cta3Href" data-i18n="platform.customGuide">問題の作り方を見る →</a></div>
 <figure class="platform-problem-sheet"><figcaption data-i18n="platform.customExample">オリジナル問題の活用例</figcaption>
 <h3 data-i18n="platform.customTopic">自社のサービスを題材に</h3>
@@ -189,26 +193,7 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <div><dt data-i18n="platform.customFirstLabel">企業ポリシーに沿った演習</dt><dd data-i18n="platform.customFirst">社内ルールに沿った設定や判断を問題を解きながら確認。</dd></div></dl>
 </figure></div></section>
 
-<section class="platform-section" id="practice-question" aria-labelledby="practice-question-title">
-<div class="wrap">
-<span class="platform-chapter-index" aria-hidden="true">01</span>
-<p class="eyebrow" data-i18n="platform.questionEyebrow">たとえば、情報漏えい。</p>
-<h2 id="practice-question-title"><span data-i18n="hero.h1a">ニュースで聞く情報漏えい、</span><br><span data-i18n="hero.h1b">どうやって起こるの？</span></h2>
-<p class="platform-lead" data-i18n="platform.questionLead">情報漏えいも、クラウドの構築・運用も。さまざまな課題を手を動かして学べます。</p>
-</div>
-</section>
-
-<section class="platform-section platform-soft" id="why">
-<div class="wrap">
-<span class="platform-chapter-index" aria-hidden="true">02</span>
-<p class="eyebrow" data-i18n="platform.whyEyebrow">なぜ、実践なのか</p>
-<h2  data-i18n="platform.whyTitle"><span class="copy-phrase">クラウドの設定変更を</span><span class="copy-phrase">本番の前に練習する。</span></h2>
-<p class="platform-lead" data-i18n="platform.whyLead">セキュリティは必要。でも何から始めればいい？ 経験者は少なく、頼るには費用もかかる。教科書で学んだことを安全な演習の中で試し、結果から学び直せる場所が必要です。</p>
-
-</div>
-</section>
-
-<section class="platform-section platform-final"><div class="wrap"><h2  data-i18n="platform.finalTitle"><span class="copy-phrase">本番で試せないことを</span><span class="copy-phrase">演習で学ぼう。</span></h2><p class="platform-lead" data-i18n="platform.finalBody">Simulatorや実環境で、クラウドの構築・設定・トラブル対応を練習。自社のサービスに合わせた演習も作れます。</p><a class="platform-primary" href="./games/index.ja.html" data-i18n-href="mailGame.href" data-i18n="platform.finalLink">ゲームで基礎から始める →</a><div class="platform-closing-links"><a href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo">起動ガイドへ →</a><span class="platform-price-link" id="pricing"><a href="./pricing.html" data-i18n-href="platform.pricingHref" target="_blank" rel="noopener noreferrer" data-i18n="platform.pricingLink" data-cta="get-quote">料金と提供範囲を見る ↗</a></span><span id="contact"><a href="https://forms.gle/djVprYmq3hFgJA7P9" target="_blank" rel="noopener noreferrer" data-i18n="contact.form">お問い合わせフォーム</a></span></div></div></section>
+<section class="platform-section platform-final"><div class="wrap"><h2  data-i18n="platform.finalTitle"><span class="copy-phrase">まずは、</span><span class="copy-phrase">3 分のゲームから。</span></h2><p class="platform-lead" data-i18n="platform.finalBody">登録もインストールも要りません。</p><a class="platform-primary" href="./games/index.ja.html" data-i18n-href="mailGame.href" data-i18n="platform.finalLink">ゲームを選ぶ →</a><div class="platform-closing-links"><a href="/docs/getting-started/index.ja.html" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo">起動ガイドへ →</a><span class="platform-price-link" id="pricing"><a href="./pricing.html" data-i18n-href="platform.pricingHref" target="_blank" rel="noopener noreferrer" data-i18n="platform.pricingLink" data-cta="get-quote">料金と提供範囲を見る ↗</a></span><span id="contact"><a href="https://forms.gle/djVprYmq3hFgJA7P9" target="_blank" rel="noopener noreferrer" data-i18n="contact.form">お問い合わせフォーム</a></span></div></div></section>
 
 </main>
 
@@ -263,16 +248,14 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
         <a href="./terms.html"><span data-i18n="footer.terms">利用規約</span></a> ·
         <a href="./legal.html"><span data-i18n="footer.tokushoho">特定商取引法に基づく表記</span></a>
       </span>
-      <span>v0.2.0 · ja · en</span>
     </div>
   </div>
 </footer>
 <!-- /site footer -->
 
-<script src="./platform-motion.js?v=bc5a8bc619" defer></script>
-<script defer src="./entry-scenes.js?v=996ba16de2"></script>
+<script src="./platform-motion.js?v=13101c13d1" defer></script>
 <script src="./install-app.js?v=72a90298d3" defer></script>
-<script src="./app.js?v=8dd4fb7b69" defer></script>
+<script src="./app.js?v=f16bc4f324" defer></script>
 
 </body>
 </html>

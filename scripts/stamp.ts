@@ -27,13 +27,10 @@ const ASSETS = [
   "styles/pricing.css",
   "presentations/library.css",
   "app.js",
-  "entry-scenes.js",
   "install-app.js",
   "platform-motion.js",
   "pricing-page.js",
   "videos/lp/tenkacloud-60s.mp4",
-  "assets/lp-motion/participant.mp4",
-  "assets/lp-motion/simulator.mp4",
 ];
 export const PAGES = [
   "index.html",
