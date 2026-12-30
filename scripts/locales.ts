@@ -65,7 +65,8 @@ function replaceI18nAttribute(
     `(<[\\w:-]+\\b(?=[^>]*\\bdata-i18n-${attribute}="${escapedKey}")[^>]*?\\s${attribute}=")[^"]*(")`,
     "g",
   );
-  return html.replace(pattern, (_match, opening, closing) => `${opening}${value}${closing}`);
+  const escaped = value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  return html.replace(pattern, (_match, opening, closing) => `${opening}${escaped}${closing}`);
 }
 
 function replaceTagContent(html: string, tag: string, value: string): string {
@@ -240,7 +241,7 @@ export function generateEnglishLanding(): string {
   return html;
 }
 
-function translatePage(html: string, locale: "ja" | "en"): string {
+export function translatePage(html: string, locale: "ja" | "en"): string {
   const i18n = extractObject<Record<"ja" | "en", Record<string, TranslationValue>>>(
     readFileSync(appPath, "utf8"),
     "I18N",
@@ -285,6 +286,10 @@ if (import.meta.main) {
     { path: join(root, "public/pricing.html"), generated: generatePricingPage("ja") },
     { path: join(root, "public/pricing.en.html"), generated: generatePricingPage("en") },
   ];
+  for (const locale of ["ja", "en"] as const) {
+    const path = join(root, "public/games", locale === "ja" ? "index.ja.html" : "index.html");
+    pages.push({ path, generated: translatePage(readFileSync(path, "utf8"), locale) });
+  }
   for (const { path, generated } of pages) {
     if (checking) {
       const actual: string = readFileSync(path, { encoding: "utf8" });
