@@ -378,6 +378,8 @@
       "mailGame.cta": "ゲーム一覧へ →",
       "mailGame.href": "./games/index.ja.html",
       "play.href": "/play/?lang=ja",
+      "play.helloWorldHref": "/play/?play=hello-world&lang=ja",
+      "play.cryptoBattleHref": "/play/?play=crypto-battle&lang=ja",
 
       stats: [
         {
@@ -774,6 +776,8 @@
       "mailGame.cta": "Browse games →",
       "mailGame.href": "./games/",
       "play.href": "/play/?lang=en",
+      "play.helloWorldHref": "/play/?play=hello-world&lang=en",
+      "play.cryptoBattleHref": "/play/?play=crypto-battle&lang=en",
 
       stats: [
         {

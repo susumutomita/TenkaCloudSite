@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { brokenLinks, htmlFiles } from "../scripts/links";
-import { generateEnglishLanding, generatePricingPage } from "../scripts/locales";
+import { generateEnglishLanding, generatePricingPage, translatePage } from "../scripts/locales";
 import {
   assetVersion,
   currentVersions,
@@ -23,6 +23,14 @@ const FROM_TENKACLOUD = ["/docs/", "/play/", "/keep-it-cold/"];
 
 test("no link leads nowhere", () => {
   expect(brokenLinks(SITE, FROM_TENKACLOUD)).toEqual([]);
+});
+
+test("the build reports links to a problem missing from the release", () => {
+  const onlyHelloWorld = new Set(["hello-world"]);
+  expect(brokenLinks(SITE, FROM_TENKACLOUD, onlyHelloWorld)).toEqual([
+    "games/index.html: /play/?play=crypto-battle&lang=en",
+    "games/index.ja.html: /play/?play=crypto-battle&lang=ja",
+  ]);
 });
 
 test("no file is too large for Cloudflare Pages", () => {
@@ -102,24 +110,52 @@ describe("the front page, the prices and the games, in both languages", () => {
   });
 
   test("each game card shows and opens the game in the language of the page", () => {
-    const games = ["play", "mail-detective", "cloud-master", "keep-it-cold"];
+    const games = [
+      "hello-world",
+      "crypto-battle",
+      "mail-detective",
+      "cloud-master",
+      "keep-it-cold",
+    ];
     for (const path of ["games/index.ja.html", "games/index.html"]) {
       const document = page(path);
       const { lang } = document.documentElement;
-      expect(document.querySelectorAll(".talk-card")).toHaveLength(games.length);
-      for (const game of games) {
-        const href = `../${game}/?lang=${lang}`;
-        const card = document.querySelector(`h3 a[href="${href}"]`)?.closest(".talk-card");
-        const preview = card?.querySelector("a.game-preview");
+      const cards = document.querySelectorAll(".talk-card");
+      expect(cards).toHaveLength(games.length);
+      for (const [index, game] of games.entries()) {
+        const href = index < 2 ? `/play/?play=${game}&lang=${lang}` : `../${game}/?lang=${lang}`;
+        const card = cards[index];
+        const preview = card.querySelector("a.game-preview");
         const image = preview?.querySelector("img");
+        expect(card.querySelector("h3 a")?.getAttribute("href")).toBe(href);
         expect(preview?.getAttribute("href"), href).toBe(href);
-        expect(card?.querySelector(".talk-open")?.getAttribute("href")).toBe(href);
+        const action = card.querySelector("a.talk-open");
+        expect(action?.getAttribute("href")).toBe(href);
+        expect(action?.textContent).toBe(lang === "ja" ? "遊ぶ →" : "Play →");
+        expect(card.querySelector(".talk-meta")?.textContent).toMatch(/^.+ · .+$/);
+        expect(card.querySelector(".talk-description")?.textContent).toMatch(/^[^。.]+[。.]$/);
         expect(preview?.getAttribute("tabindex")).toBe("-1");
         expect(preview?.getAttribute("aria-hidden")).toBe("true");
         expect(image?.getAttribute("alt")).toBe("");
         expect(image?.getAttribute("src")).toBe(`../assets/games/${game}-${lang}.webp`);
         expect([image?.width, image?.height]).toEqual([1056, 600]);
       }
+    }
+  });
+
+  test("the primary button opens Hello World and both competition links keep the chooser", () => {
+    for (const path of ["index.ja.html", "index.html"]) {
+      const document = page(path);
+      const { lang } = document.documentElement;
+      expect(document.querySelector('[data-i18n="platform.primary"]')?.getAttribute("href")).toBe(
+        `/play/?play=hello-world&lang=${lang}`,
+      );
+      const demos = document.querySelectorAll('[data-i18n="platform.demoLink"]');
+      expect(demos).toHaveLength(2);
+      for (const demo of demos) expect(demo.getAttribute("href")).toBe(`/play/?lang=${lang}`);
+      expect(document.querySelector('[data-i18n="nav.games"]')?.getAttribute("href")).toBe(
+        lang === "ja" ? "./games/index.ja.html" : "./games/",
+      );
     }
   });
 
@@ -170,6 +206,13 @@ describe("caches", () => {
     expect(read("index.html")).toBe(generateEnglishLanding());
     expect(read("pricing.html")).toBe(generatePricingPage("ja"));
     expect(read("pricing.en.html")).toBe(generatePricingPage("en"));
+    for (const [path, lang] of [
+      ["games/index.ja.html", "ja"],
+      ["games/index.html", "en"],
+    ] as const) {
+      const html = read(path);
+      expect(html).toBe(translatePage(html, lang));
+    }
   });
 });
 

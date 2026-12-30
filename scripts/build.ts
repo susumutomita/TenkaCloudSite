@@ -72,6 +72,15 @@ async function addPlay(): Promise<void> {
   add(join(directory, "page"), "play");
 }
 
+/** Only stacks and battles can be selected with the release's `?play=` links. */
+function playableIds(): Set<string> {
+  type Problem = { problemId: string };
+  const catalog: { stacks: Problem[]; battles: Problem[] } = JSON.parse(
+    readFileSync(join(DIST, "play/catalog.txt"), "utf8"),
+  );
+  return new Set([...catalog.stacks, ...catalog.battles].map((problem) => problem.problemId));
+}
+
 /** The exercise with the machines that run it, from the archive that the script names. */
 function addKeepItCold(): void {
   run("bash", ["scripts/landing/stamp-pages-assets.sh"], ROOT);
@@ -97,6 +106,6 @@ await addPlay();
 if (!options.quick) addKeepItCold();
 
 const missing = options.quick ? ["/keep-it-cold/"] : [];
-const broken = brokenLinks(DIST, missing);
+const broken = brokenLinks(DIST, missing, playableIds());
 if (broken.length > 0) throw new Error(`Links that lead nowhere:\n${broken.join("\n")}`);
 console.log(`The site is in ${DIST}.`);
