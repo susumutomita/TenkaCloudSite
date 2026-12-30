@@ -75,7 +75,7 @@ function setup({ reduced = false, unsupported = false, canvas = true } = {}) {
     },
   });
   window.eval(read("entry-scenes.js"));
-  const root = window.document.querySelector<HTMLElement>("#try");
+  const root = window.document.querySelector<HTMLElement>("#how-it-works");
   if (!root) throw new Error("Missing entry gallery");
   const choose = (index: number) => {
     const input = root.querySelector<HTMLInputElement>(`input[value="${index}"]`);
@@ -87,18 +87,15 @@ function setup({ reduced = false, unsupported = false, canvas = true } = {}) {
 }
 
 describe("entry screen selection and motion", () => {
-  it("changes the selected semantic screen immediately and keeps independent galleries independent", () => {
+  it("changes the selected semantic screen immediately", () => {
     const page = setup();
     page.choose(1);
     expect(page.root.dataset.entryScene).toBe("1");
     expect(page.root.querySelectorAll("[data-entry-current]")).toHaveLength(1);
     expect(page.root.querySelector<HTMLElement>('[data-entry-panel="0"]')?.hidden).toBeTruthy();
     expect(page.root.querySelector<HTMLElement>('[data-entry-panel="1"]')?.hidden).toBe(false);
-    expect(
-      page.window.document.querySelector<HTMLElement>("#how-it-works")?.dataset.entryScene,
-    ).toBe("0");
     expect(page.root.querySelector("[data-entry-current] a")?.getAttribute("href")).toContain(
-      "games/",
+      "/play/",
     );
     page.window.close();
   });
@@ -113,7 +110,7 @@ describe("entry screen selection and motion", () => {
       expect(canvas.height).toBeLessThanOrEqual(640);
     }
     const old = [...page.jobs];
-    page.choose(2);
+    page.choose(0);
     expect(old.every((job) => job.cancelled)).toBe(true);
     expect(page.root.querySelectorAll("[data-transition-layer]")).toHaveLength(1);
     page.jobs.forEach((job) => {
@@ -121,7 +118,7 @@ describe("entry screen selection and motion", () => {
     });
     await new Promise<void>((resolve) => setImmediate(resolve));
     expect(page.root.querySelectorAll("[data-transition-layer]")).toHaveLength(0);
-    expect(page.root.dataset.entryScene).toBe("2");
+    expect(page.root.dataset.entryScene).toBe("0");
     page.window.close();
   });
   for (const mode of ["reduced", "unsupported", "paused"] as const) {
@@ -138,11 +135,11 @@ describe("entry screen selection and motion", () => {
   it("keeps motion on content-height changes and cancels when the gallery width changes", () => {
     const page = setup();
     page.choose(1);
-    page.resizes[1]?.([{ contentRect: { width: 0, height: 900 } }]);
+    page.resizes[0]?.([{ contentRect: { width: 0, height: 900 } }]);
     expect(page.root.querySelector("[data-entry-stage]")?.getAttribute("data-transition")).toBe(
       "moving",
     );
-    page.resizes[1]?.([{ contentRect: { width: 390, height: 900 } }]);
+    page.resizes[0]?.([{ contentRect: { width: 390, height: 900 } }]);
     expect(page.root.querySelectorAll("[data-transition-layer]")).toHaveLength(0);
     expect(page.jobs.every((job) => job.cancelled)).toBe(true);
     page.window.close();
@@ -160,9 +157,10 @@ describe("entry screen selection and motion", () => {
   });
   it("reveals find/hash destinations, prints every screen, and restores the reader’s selection", () => {
     const page = setup();
-    page.window.location.hash = "security-minigames";
+    page.choose(1);
+    page.window.location.hash = "workflow-practice-title";
     page.window.dispatchEvent(new page.window.Event("hashchange"));
-    expect(page.root.dataset.entryScene).toBe("1");
+    expect(page.root.dataset.entryScene).toBe("0");
     page.window.dispatchEvent(new page.window.Event("beforeprint"));
     expect(
       [...page.root.querySelectorAll<HTMLElement>("[data-entry-panel]")].every(
@@ -170,11 +168,11 @@ describe("entry screen selection and motion", () => {
       ),
     ).toBe(true);
     page.window.dispatchEvent(new page.window.Event("afterprint"));
-    expect(page.root.querySelector<HTMLElement>('[data-entry-panel="0"]')?.hidden).toBeTruthy();
+    expect(page.root.querySelector<HTMLElement>('[data-entry-panel="1"]')?.hidden).toBeTruthy();
     page.root
-      .querySelector('[data-entry-panel="2"]')
+      .querySelector('[data-entry-panel="1"]')
       ?.dispatchEvent(new page.window.Event("beforematch"));
-    expect(page.root.dataset.entryScene).toBe("2");
+    expect(page.root.dataset.entryScene).toBe("1");
     page.window.close();
   });
   it("explains Simulator’s subset and leaves the approved legal and pricing details intact", () => {
@@ -183,8 +181,6 @@ describe("entry screen selection and motion", () => {
     expect(doc.querySelector("#how-it-works")?.textContent).toContain("対応するAPIやコンソール");
     expect(doc.querySelector(".hero .hero-trust")).toBeNull();
     expect(doc.querySelector("footer")?.textContent).toContain("Apache License 2.0");
-    expect(doc.querySelector("#try h2")?.textContent).not.toContain("今、試せること");
-    expect(doc.querySelector("#try .platform-price-link")).toBeNull();
     expect(doc.querySelector('.platform-price-link a[target="_blank"]')?.getAttribute("href")).toBe(
       "./pricing.html",
     );

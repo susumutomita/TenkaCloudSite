@@ -143,10 +143,6 @@
 
       "motion.pause": "動きを止める",
       "motion.play": "動きを再生",
-      "platform.demoBody":
-        "サーバーも、画面も、模擬の AWS も、ページの中で動きます。参加者として問題を解くことも、主催者として大会を開くこともできます。",
-      "platform.gameBody": "セキュリティの基礎をブラウザーで。",
-      "platform.localShort": "問題を選んで、チームを招待。",
       "platform.youtube": "YouTube で見る ↗",
       "platform.filmEyebrow": "1分で見る",
       "platform.filmTitle":
@@ -156,8 +152,6 @@
       "pricingPage.title": "料金と提供範囲",
       "flow.lead":
         "主催者が問題とチームを用意し、参加者は環境を操作して回答。採点結果を確認しながら演習を進められます。",
-      "entry.gameTitle":
-        '<span class="copy-phrase">セキュリティの基礎を</span><span class="copy-phrase">ゲームで学ぶ。</span>',
       "platform.filmLead":
         '<span class="copy-phrase">参加者・主催者の画面と、</span><span class="copy-phrase">Simulatorの使い方を紹介します。</span>',
       "pricingPage.lead": "OSS本体は無料。演習の構築や当日運営を任せたい方へ。",
@@ -189,7 +183,6 @@
       "platform.brewCopy": "コピー",
       "platform.brewNote":
         "Homebrew で入れて、2 行目で起動します。Linux も同じです。AWS アカウントは要りません。一部の問題には Docker なども要ります。",
-      "platform.choose": "ゲームで基礎を学ぶ・演習を始める ↓",
       "platform.questionEyebrow": "たとえば、情報漏えい。",
       "platform.questionLead":
         "情報漏えいも、クラウドの構築・運用も。さまざまな課題を手を動かして学べます。",
@@ -221,21 +214,8 @@
       "flow.scoreBody":
         "回答を提出すると採点結果が返り、得点に反映。主催者も結果を確認し、研修や競技を進められます。",
       "flow.scoreMeta": "参加者・主催者 / 回答と結果",
-      "entry.legend": "試したいことを選ぶ",
-      "entry.demo": "大会を遊ぶ",
-      "entry.game": "基礎を学ぶ",
-      "entry.host": "演習を開く",
       "platform.tryEyebrow": "最初の一歩",
-      "platform.tryTitle":
-        '<span class="copy-phrase">ゲームで基礎を学ぶ。</span><span class="copy-phrase">チームで演習する。</span>',
-      "platform.demoStatus": "登録不要 / 実物の画面",
-      "platform.demoTitle":
-        '<span class="copy-phrase"><span class="copy-word">大会を</span><span class="copy-word">まるごと、</span></span><span class="copy-phrase"><span class="copy-word">ブラウザの</span><span class="copy-word">中で。</span></span>',
       "platform.demoLink": "大会を始める →",
-      "platform.gameStatus": "ブラウザー / AWS・登録不要",
-      "platform.localStatus": "自分のPC / AWS不要",
-      "platform.localTitle":
-        '<span class="copy-phrase">チームの演習を</span><span class="copy-phrase">自分のPCで開く。</span>',
       "platform.feeNote":
         "OSS 本体のライセンス料は無料です。AWS などの環境利用料は別で、運営代行は任意の有料サービスです。",
       "platform.supportEyebrow": "始め方と費用",
@@ -306,7 +286,6 @@
       "mailGame.h": "ゲームで遊ぶ",
       "mailGame.p":
         "まず遊んで、気づいたらもう一度。ブラウザーで試せる基礎ゲームを集めました。AWS・登録不要です。",
-      "mailGame.cta": "ゲーム一覧へ →",
       "mailGame.href": "./games/index.ja.html",
       "play.href": "/play/?lang=ja",
       "play.helloWorldHref": "/play/?play=hello-world&lang=ja",
@@ -417,10 +396,6 @@
 
       "motion.pause": "Pause motion",
       "motion.play": "Play motion",
-      "platform.demoBody":
-        "The server, the screens and a simulated AWS all run inside the page. Solve problems as a team, or run the event as its organizer.",
-      "platform.gameBody": "Security basics, in your browser.",
-      "platform.localShort": "Choose problems. Invite your team.",
       "platform.youtube": "Watch on YouTube ↗",
       "platform.filmEyebrow": "Watch in one minute",
       "platform.filmTitle":
@@ -431,8 +406,6 @@
       "pricingPage.title": "Pricing and service scope",
       "flow.lead":
         "Hosts prepare problems and teams. Participants work in an exercise environment and submit answers, then check the grading results.",
-      "entry.gameTitle":
-        '<span class="copy-phrase">Learn security basics.</span><span class="copy-phrase">Through games.</span>',
       "platform.filmLead":
         "See how participants join, how hosts run exercises, and where Simulator fits.",
       "pricingPage.lead":
@@ -468,7 +441,6 @@
       "platform.brewCopy": "Copy",
       "platform.brewNote":
         "Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.",
-      "platform.choose": "Learn the basics or run an exercise ↓",
       "platform.questionEyebrow": "For example: a data leak.",
       "platform.questionLead":
         "From data leaks to cloud infrastructure and operations: learn by working through real tasks.",
@@ -500,21 +472,8 @@
       "flow.scoreBody":
         "Submit an answer and see the grading result and score. Hosts can follow the results as the training or competition progresses.",
       "flow.scoreMeta": "PARTICIPANT & HOST / ANSWERS AND RESULTS",
-      "entry.legend": "Choose what to try",
-      "entry.demo": "Play a competition",
-      "entry.game": "Learn basics",
-      "entry.host": "Host an exercise",
       "platform.tryEyebrow": "Start here",
-      "platform.tryTitle":
-        '<span class="copy-phrase">Learn through games.</span><span class="copy-phrase">Run exercises with your team.</span>',
-      "platform.demoStatus": "NO SIGNUP / THE REAL SCREENS",
-      "platform.demoTitle":
-        '<span class="copy-phrase">Play a whole competition.</span><span class="copy-phrase">In your browser.</span>',
       "platform.demoLink": "Start a competition →",
-      "platform.gameStatus": "Browser / no AWS or signup",
-      "platform.localStatus": "Your PC / no AWS account",
-      "platform.localTitle":
-        '<span class="copy-phrase">Host a team exercise.</span><span class="copy-phrase">On your own computer.</span>',
       "platform.feeNote":
         "The OSS license is free. Environment costs, including AWS, are separate. Operated events are an optional paid service.",
       "platform.supportEyebrow": "Getting started and costs",
@@ -586,7 +545,6 @@
       "mailGame.h": "Play a game",
       "mailGame.p":
         "Play, notice something, and try again. Explore browser-based foundation games. No AWS account or registration.",
-      "mailGame.cta": "Browse games →",
       "mailGame.href": "./games/",
       "play.href": "/play/?lang=en",
       "play.helloWorldHref": "/play/?play=hello-world&lang=en",

@@ -33,8 +33,6 @@ const ASSETS = [
   "pricing-page.js",
   "videos/lp/tenkacloud-60s.mp4",
   "assets/lp-motion/participant.mp4",
-  "assets/lp-motion/organizer.mp4",
-  "assets/lp-motion/game.mp4",
   "assets/lp-motion/simulator.mp4",
 ];
 export const PAGES = [

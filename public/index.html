@@ -114,7 +114,7 @@
 <link rel="stylesheet" href="./styles/chrome.css?v=a81149c56a" />
 <!-- /site styles -->
 <link rel="stylesheet" href="./styles/main.css?v=53b3f245a8" />
-<link rel="stylesheet" href="./styles/platform.css?v=6812c551d1" />
+<link rel="stylesheet" href="./styles/platform.css?v=5e8a14d02d" />
 </head>
 <body class="platform-landing">
 <a class="landing-skip" href="#main-start" data-i18n="nav.skip">Skip to content</a>
@@ -166,7 +166,6 @@
 <div class="platform-brew-command"><pre id="brew-command">brew install susumutomita/tap/tenkacloud
 tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-target="brew-command" data-i18n="platform.brewCopy">Copy</button></div>
 <p class="platform-muted"><span data-i18n="platform.brewNote">Homebrew installs it, and the second line starts it. The same works on Linux. No AWS account is needed. Some problems also need Docker or other tools.</span> <a href="/docs/getting-started/" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="brew-guide">Open the startup guide →</a></p></div>
-<a href="#try" data-i18n="platform.choose">Learn the basics or run an exercise ↓</a>
 </div>
 <div class="platform-preview" aria-hidden="true"><video class="platform-background-video" data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none"></video></div><p class="hero-secondary"><a href="https://youtu.be/k3087kMJmgI" target="_blank" rel="noopener noreferrer" data-cta="watch-60s"><span data-i18n="hero.cta_video">▶ Watch in one minute</span></a>
 <button type="button" id="install-app" class="platform-install" data-i18n="install.button" hidden>Install as an app</button><span id="install-app-status" role="status"></span></p></div></div></section>
@@ -206,29 +205,6 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <p class="eyebrow" data-i18n="platform.whyEyebrow">Why hands-on practice</p>
 <h2  data-i18n="platform.whyTitle"><span class="copy-phrase">Practice configuration changes</span><span class="copy-phrase">before production.</span></h2>
 <p class="platform-lead" data-i18n="platform.whyLead">Security matters. But where do you start? Experienced people are scarce and costly. Put textbook knowledge to work in a safe exercise, see what happens, and learn from the result.</p>
-
-</div>
-</section>
-
-<section class="platform-section" id="try" data-entry-gallery>
-<div class="wrap">
-<span class="platform-chapter-index" aria-hidden="true">03</span>
-
-<h2 id="try-title" data-i18n="platform.tryTitle"><span class="copy-phrase">Learn through games.</span><span class="copy-phrase">Run exercises with your team.</span></h2>
-
-<div class="platform-entry-toolbar">
-<fieldset class="platform-entry-picker"><legend data-i18n="entry.legend">Choose what to try</legend><div class="platform-entry-options">
-<label><input type="radio" name="entry-scene" value="0" checked><span data-i18n="entry.demo">Play a competition</span></label>
-<label><input type="radio" name="entry-scene" value="1"><span data-i18n="entry.game">Learn basics</span></label>
-<label><input type="radio" name="entry-scene" value="2"><span data-i18n="entry.host">Host an exercise</span></label>
-</div></fieldset>
-<button type="button" class="platform-entry-pause" data-motion-toggle hidden><span data-motion-pause data-i18n="motion.pause">Pause motion</span><span data-motion-play data-i18n="motion.play" hidden>Play motion</span></button>
-</div>
-<div class="platform-start-list" data-entry-stage>
-<article class="platform-start-option" data-entry-panel="0"><div class="platform-entry-scene"><a class="platform-entry-media" href="/play/?lang=en" data-i18n-href="play.href" aria-labelledby="entry-demo-title"><video data-ambient-video data-src="/assets/lp-motion/participant.mp4?v=e8d2438279" poster="./assets/lp-motion/participant.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.demoStatus">NO SIGNUP / THE REAL SCREENS</p><h3 id="entry-demo-title" data-i18n="platform.demoTitle"><span class="copy-phrase">Play a whole competition.</span><span class="copy-phrase">In your browser.</span></h3><p data-i18n="platform.demoBody">The server, the screens and a simulated AWS all run inside the page. Solve problems as a team, or run the event as its organizer.</p><a href="/play/?lang=en" data-i18n-href="play.href" data-cta="play" data-i18n="platform.demoLink">Start a competition →</a></div></div></article>
-<article class="platform-start-option" data-entry-panel="1" id="security-minigames"><div class="platform-entry-scene"><a class="platform-entry-media" href="./games/" data-i18n-href="mailGame.href" aria-labelledby="entry-game-title"><video data-ambient-video data-src="/assets/lp-motion/game.mp4?v=bd46212461" poster="./assets/lp-motion/game.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.gameStatus">Browser / no AWS or signup</p><h3 id="entry-game-title" data-i18n="entry.gameTitle"><span class="copy-phrase">Learn security basics.</span><span class="copy-phrase">Through games.</span></h3><p data-i18n="platform.gameBody">Security basics, in your browser.</p><a href="./games/" data-i18n-href="mailGame.href" data-i18n="mailGame.cta">Browse games →</a></div></div></article>
-<article class="platform-start-option" data-entry-panel="2"><div class="platform-entry-scene"><a class="platform-entry-media" href="/docs/getting-started/" data-i18n-href="hero.startHref" aria-labelledby="entry-host-title"><video data-ambient-video data-src="/assets/lp-motion/organizer.mp4?v=2500ab19ef" poster="./assets/lp-motion/organizer.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div class="platform-entry-copy"><p class="platform-option-meta" data-i18n="platform.localStatus">Your PC / no AWS account</p><h3 id="entry-host-title" data-i18n="platform.localTitle"><span class="copy-phrase">Host a team exercise.</span><span class="copy-phrase">On your own computer.</span></h3><p data-i18n="platform.localShort">Choose problems. Invite your team.</p><a href="/docs/getting-started/" data-i18n-href="hero.startHref" data-i18n="hero.cta_demo" data-cta="local-start">Open the startup guide →</a></div></div></article>
-</div>
 
 </div>
 </section>
@@ -297,7 +273,7 @@ tenkacloud</pre><button type="button" class="platform-brew-copy" data-copy-targe
 <script src="./platform-motion.js?v=bc5a8bc619" defer></script>
 <script defer src="./entry-scenes.js?v=996ba16de2"></script>
 <script src="./install-app.js?v=72a90298d3" defer></script>
-<script src="./app.js?v=be3f4ca460" defer></script>
+<script src="./app.js?v=8dd4fb7b69" defer></script>
 
 </body>
 </html>

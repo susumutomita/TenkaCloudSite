@@ -71,7 +71,7 @@ describe("clickable exercise scenes and clear first impressions", () => {
       expect(
         doc.querySelector('.platform-price-link a[target="_blank"]')?.getAttribute("href"),
       ).toContain("pricing");
-      for (const selector of ["#workflow-title", "#try-title", ".platform-final h2"]) {
+      for (const selector of ["#workflow-title", ".platform-final h2"]) {
         expect(doc.querySelector(selector)?.textContent).not.toMatch(
           /問題を選ぶ。操作する|操作デモ・ゲーム|一人でも、チームでも|まずは、TenkaCloud の流れ/,
         );
@@ -88,7 +88,6 @@ it("keeps every primary English heading translated after copy changes", () => {
     "#film-title",
     "#workflow-title",
     "#why h2",
-    "#try-title",
     ".platform-final h2",
   ]) {
     const heading = doc.querySelector(selector)?.textContent;
@@ -232,25 +231,6 @@ describe("pricing motion is optional and leaves financial content readable", () 
       expect(page.window.document.querySelectorAll("[hidden]")).toHaveLength(0);
       page.window.close();
     });
-});
-
-// The 1316px split-screen column is narrower than the first Japanese phrase.
-it("keeps the sample heading words intact when its phrase wraps", () => {
-  const dom = new JSDOM(read("index.ja.html"));
-  const style = dom.window.document.createElement("style");
-  style.textContent = read("styles/platform.css");
-  dom.window.document.head.append(style);
-  const title = dom.window.document.querySelector("#entry-demo-title");
-  if (!title) throw new Error("Sample heading is missing");
-  const words = [...title.querySelectorAll(".copy-word")];
-  expect(words.map((word) => word.textContent)).toEqual([
-    "大会を",
-    "まるごと、",
-    "ブラウザの",
-    "中で。",
-  ]);
-  for (const word of words) expect(dom.window.getComputedStyle(word).whiteSpace).toBe("nowrap");
-  expect(title?.textContent).toBe("大会をまるごと、ブラウザの中で。");
 });
 
 it("removes the unused workflow promotion in both locales", () => {

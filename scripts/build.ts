@@ -17,6 +17,7 @@ import { parseArgs } from "node:util";
 import source from "../tenkacloud.json";
 import { renderDocs } from "./docs";
 import { brokenLinks } from "./links";
+import { withHomeLink } from "./play";
 
 const ROOT = join(import.meta.dir, "..");
 const DIST = join(ROOT, "dist");
@@ -103,6 +104,8 @@ rmSync(DIST, { recursive: true, force: true });
 cpSync(join(ROOT, "public"), DIST, { recursive: true });
 await renderDocs(manuals, join(DIST, "docs"));
 await addPlay();
+const play = join(DIST, "play/index.html");
+writeFileSync(play, withHomeLink(readFileSync(play, "utf8")));
 if (!options.quick) addKeepItCold();
 
 const missing = options.quick ? ["/keep-it-cold/"] : [];

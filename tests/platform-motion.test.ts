@@ -97,8 +97,10 @@ describe("LP motion controls", () => {
     expect(page.playing.size).toBe(0);
     expect(page.videos[0]?.dataset.playback).toBe("poster");
     expect(
-      page.window.document.querySelector("#try .platform-entry-media")?.getAttribute("href"),
-    ).toContain("/play/");
+      page.window.document
+        .querySelector("#how-it-works .platform-entry-media")
+        ?.getAttribute("href"),
+    ).toContain("TenkaCloudSimulator");
     page.dom.window.close();
   });
 });
@@ -117,8 +119,10 @@ describe("visual entries and separate pricing", () => {
       const name = locale === "ja" ? "index.ja.html" : "index.html";
       const doc = new JSDOM(read(name)).window.document;
       expect(
-        doc.querySelectorAll("#try .platform-entry-media video[muted][playsinline][poster]"),
-      ).toHaveLength(3);
+        doc.querySelectorAll(
+          "#how-it-works .platform-entry-media video[muted][playsinline][poster]",
+        ),
+      ).toHaveLength(2);
       for (const media of doc.querySelectorAll(".platform-entry-media")) {
         expect(
           doc.getElementById(media.getAttribute("aria-labelledby") ?? "")?.textContent,

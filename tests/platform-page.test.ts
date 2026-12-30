@@ -24,9 +24,11 @@ describe("platform message", () => {
         "brew install susumutomita/tap/tenkacloud\ntenkacloud",
       );
       expect(order.indexOf("film")).toBeLessThan(order.indexOf("why"));
-      expect(order.indexOf("why")).toBeLessThan(order.indexOf("try"));
-      expect(document.querySelectorAll(".platform-start-option")).toHaveLength(3);
-      expect(document.querySelector("#try")?.textContent).toMatch(/セキュリティ|security|cloud/i);
+      // The ways in: play in the browser at the top, the games at the bottom.
+      expect(hero?.querySelector("a.platform-primary")?.getAttribute("href")).toContain("/play/");
+      expect(
+        document.querySelector(".platform-final a.platform-primary")?.getAttribute("href"),
+      ).toContain("games/");
     });
 
     it(`${file} folds nothing away and keeps the way to contact us`, () => {
