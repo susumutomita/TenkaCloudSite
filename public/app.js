@@ -203,8 +203,8 @@
       "flow.title":
         '<span class="copy-phrase">演習を開催し、</span><span class="copy-phrase">回答・得点を管理。</span>',
       "flow.legend": "演習の流れを見る",
-      "flow.practice": "02 環境で挑戦",
-      "flow.score": "03 回答・採点",
+      "flow.practice": "01 環境で挑戦",
+      "flow.score": "02 回答・採点",
       "flow.practiceTitle": "クラウドの操作を<br>自分のPCで。",
       "flow.practiceBody":
         "TenkaCloud Simulatorなら、対応するAPIやコンソールを実AWSへ接続せずに操作できます。作る、試す、結果を確かめる。失敗しても、もう一度。",
@@ -461,8 +461,8 @@
       "flow.title":
         '<span class="copy-phrase">Run an exercise.</span><span class="copy-phrase">Track answers and scores.</span>',
       "flow.legend": "Explore the exercise workflow",
-      "flow.practice": "02 Practice",
-      "flow.score": "03 Submit & score",
+      "flow.practice": "01 Practice",
+      "flow.score": "02 Submit & score",
       "flow.practiceTitle": "Practice cloud operations.<br>On your own computer.",
       "flow.practiceBody":
         "TenkaCloud Simulator lets you practice supported APIs and console workflows without connecting to real AWS. Create, test, inspect the result, and try again.",
