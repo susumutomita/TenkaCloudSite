@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/susumutomita/TenkaCloud",
-  "manuals": "d3f714e6800a772292961356ec5887cdf91d71e6",
+  "manuals": "137837fd7ad14c2cfc7685b50e36a3201bf4b4eb",
   "page": {
-    "release": "v3.2.0",
-    "sha256": "ca173c3dc54a113ef02958dcf18966cf449c867aad41b3d6ac11feb9851ca9ca"
+    "release": "v3.3.0",
+    "sha256": "b0775fd0f075174da8966908db7bb641e657ad306c3889f466194f41a87a16ba"
   }
 }
