@@ -2,7 +2,7 @@
 
 The two problem cards in [issue #18](https://github.com/susumutomita/TenkaCloudSite/issues/18) use screenshots captured in Chromium on 2026-12-30 from a local build of the pinned TenkaCloud v3.2.0 page. The other three games use six [original screenshots](https://github.com/susumutomita/TenkaCloudSite/tree/3a61e42141e63cff7f27f6bebc9d706384adaa52/records/thumbnails-proposal) from [issue #15](https://github.com/susumutomita/TenkaCloudSite/issues/15), taken on [tenkacloud.com](https://tenkacloud.com/) at [13737ae](https://github.com/susumutomita/TenkaCloudSite/tree/13737ae739ce793cac878719dfca2fbf19475319) on 2026-12-28.
 
-Open each link at the viewport width shown. For the first two rows, open the problem list from the participant home page and select the named problem. The links rely on how v3.2.0 handles `?play=`. Check them again when changing `page.release`. The build checks catalog membership, but only a browser test can confirm that the release opens the selected problem.
+Open each link at the viewport width shown. For the first two rows, open the problem list from the participant home page and select the named problem. From v3.3.0 on, the links of these two rows open the problem at once, without the list. Check them again when changing `page.release`: the build checks catalog membership, but only a browser test can confirm that the release opens the selected problem. The pictures still match v3.3.0 (checked 2027-01-01).
 
 | Page | Version | Width | Scene |
 | --- | --- | ---: | --- |

@@ -120,7 +120,11 @@ export function readPage(
       /\]\(\/docs\/(?!assets\/)([^)#?]*?)\/?([#?][^)]*)?\)/g,
       (_match, path: string, rest = "") => `](${docsUrl(path || null, locale)}${rest})`,
     );
-  const unknown = /<[A-Z][A-Za-z]*[\s>/]/.exec(markdown);
+  // An example may contain the same characters, such as a here document (`<<EOF`).
+  const text = markdown
+    .replace(/^[ \t]*(`{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, "")
+    .replace(/`[^`\n]*`/g, "");
+  const unknown = /<[A-Z][A-Za-z]*[\s>/]/.exec(text);
   if (unknown) throw new Error(`${slug} (${locale}): no such component: ${unknown[0]}`);
   return { slug, title, markdown };
 }
